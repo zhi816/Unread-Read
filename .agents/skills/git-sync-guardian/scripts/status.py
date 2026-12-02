@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""status.py: Repository status inspector for Unread-Read.
+"""status.py: Repository status inspector for Unread-Read (main repo + private pic/ repo).
 
 Does not silently swallow `git fetch` errors: if fetching remote state fails,
 prints a clear warning and exits with code 1 so agents never mistake stale refs for fresh ones.
@@ -10,7 +10,7 @@ import subprocess
 import sys
 from datetime import datetime
 
-REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))
+from repos import PIC_ROOT, PIC_URL, REPOS
 
 
 def run_git(cwd, *args):
@@ -35,8 +35,8 @@ def checked_git_out(cwd, description, *args, default='unknown'):
     return default, False
 
 
-def inspect_repo(repo_path, allow_offline=False):
-    print(f'[Unread-Read] {repo_path}')
+def inspect_repo(label, repo_path, allow_offline=False):
+    print(f'[{label}] {repo_path}')
     if not os.path.isdir(os.path.join(repo_path, '.git')):
         print(f'    ERROR: Git directory not detected at {repo_path}')
         return False
@@ -108,7 +108,15 @@ def main():
     print(f"Timestamp: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print('==================================================')
 
-    ok = inspect_repo(REPO_ROOT, args.allow_offline)
+    ok = True
+    for label, path in REPOS:
+        if path == PIC_ROOT and not os.path.isdir(os.path.join(path, '.git')):
+            print(f'[{label}] {path}')
+            print('    WARNING: 私有圖片倉庫尚未 clone（參考圖、候選圖與實測輸出不在本機）。')
+            print('    執行 sync.py 會自動 clone；或手動執行：')
+            print(f'      git clone {PIC_URL} pic')
+            continue
+        ok = inspect_repo(label, path, args.allow_offline) and ok
 
     print('==================================================')
     if not ok:

@@ -2,6 +2,5 @@
 Thumbs.db
 *.tmp
 
-# 外部參考圖為他人作品，只留本機使用，不推上 GitHub（說明見 prompts/references/README.md）
-prompts/references/*
-!prompts/references/README.md
+# 私有圖片層：pic/ 是獨立的私有倉庫 zhi816/Unread-Read-pic（參考圖、候選圖、實測輸出），不進公開主倉庫
+pic/

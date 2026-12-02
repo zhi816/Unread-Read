@@ -22,6 +22,7 @@
 | `docs/log.md` | 操作歷史紀錄（只追加，不刪改） | 寫入前先執行 `log_time.py`，寫完即提交 |
 | `docs/issues.md` | 問題與風格漂移追蹤清單（`UR-NNN`） | 就地改狀態，不得刪除條目 |
 | `docs/todo.md` | 未完成工作、待確認事項與交接清單（`TD-NNN`） | 完成或經同意放棄時直接刪除條目 |
+| `pic/` | 私有圖片倉庫 `zhi816/Unread-Read-pic`（外部參考圖、候選圖、實測輸出），主倉庫 `.gitignore` 排除 | 以 `safe_commit_push.py --pic` 另行提交；外部參考圖不得複製進主倉庫 |
 | `assets/` | 存放實際生成之母圖（Key Visual）、海報、圖卡與封面成品 | 建議依 `assets/posters/`、`assets/cards/`、`assets/covers/` 分類 |
 | `.agents/skills/git-sync-guardian/` | 版本同步與安全提交工具鏈 | 跨工具標準技能（`.claude/skills/` 為轉介檔） |
 
@@ -45,7 +46,7 @@
 
 ### 1. 接手脈絡（Handoff）
 開工前依序執行：
-1. `python3 .agents/skills/git-sync-guardian/scripts/status.py`（確認本機與遠端狀態；落後時先執行 `sync.py`）。
+1. `python3 .agents/skills/git-sync-guardian/scripts/status.py`（同時確認主倉庫與 `pic/` 私有圖片倉庫；落後或 `pic/` 尚未 clone 時先執行 `sync.py`）。
 2. `git log --oneline -10`（查看近期提交）。
 3. 完整閱讀 `docs/todo.md` 與 `docs/issues.md` 中 `open` 條目。
 4. 需要近期細節時執行 `python3 .agents/skills/git-sync-guardian/scripts/log_tail.py -n 3`（不須整份讀取 `docs/log.md`）。
@@ -98,4 +99,5 @@
 2. **只提交自己的修改**：嚴禁 `git add -A` 或 `git add .`，必須逐一列出相對檔案路徑。
 3. **共用檔逐條暫存**：`docs/log.md`（`--agent`）、`docs/issues.md`（`--issue UR-NNN`）、`docs/todo.md`（`--todo TD-NNN`）由腳本自動逐條組出暫存內容。
 4. **寫入日誌即提交**：工作完成並追加 `docs/log.md` 後，應於同一回合提交並推送（使用者要求暫緩時除外）。
-5. **只更新待辦免寫日誌**：若本次僅新增或更新 `docs/todo.md`（無實質成品變更），可直接提交，不須另寫日誌。
+5. **雙倉庫分工**：主倉庫只收定稿成品；外部參考圖、候選圖與實測輸出放 `pic/` 私有倉庫，另以 `safe_commit_push.py --pic` 提交。細則見 `SKILL.md` 鐵律第 5 條。
+6. **只更新待辦免寫日誌**：若本次僅新增或更新 `docs/todo.md`（無實質成品變更），可直接提交，不須另寫日誌。

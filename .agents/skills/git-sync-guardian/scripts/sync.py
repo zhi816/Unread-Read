@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""sync.py: Safe pre-flight synchronization for Unread-Read.
+"""sync.py: Safe pre-flight synchronization for Unread-Read (main repo + private pic/ repo).
+
+The private image repo is cloned into pic/ automatically when it is missing.
 
 Uses `git merge --autostash` to preserve uncommitted local edits from other agents,
 and auto-merges append-only conflicts in docs/log.md via merge_log.py.
@@ -9,8 +11,7 @@ import subprocess
 import sys
 from datetime import datetime
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, '..', '..', '..', '..'))
+from repos import PIC_ROOT, PIC_URL, REPOS, SCRIPT_DIR
 
 
 def run_git(cwd, *args):
@@ -95,8 +96,18 @@ def merge_remote(cwd, ff_only=False):
     return True
 
 
-def sync_repo(repo_path):
-    print(f'>>> Checking Unread-Read ({repo_path})...')
+def clone_pic():
+    print(f'>>> Unread-Read-pic not found at {PIC_ROOT}; cloning {PIC_URL} ...')
+    res = subprocess.run(['git', 'clone', PIC_URL, PIC_ROOT])
+    if res.returncode != 0:
+        print('    ERROR: 無法 clone 私有圖片倉庫（確認已登入可讀取 zhi816/Unread-Read-pic 的 GitHub 帳號）。', file=sys.stderr)
+        return False
+    print('    Cloned private image repo into pic/.')
+    return True
+
+
+def sync_repo(label, repo_path):
+    print(f'>>> Checking {label} ({repo_path})...')
     if not os.path.isdir(os.path.join(repo_path, '.git')):
         print(f'    ERROR: Git directory not found at {repo_path}.', file=sys.stderr)
         return False
@@ -144,7 +155,18 @@ def main():
     print(f"Timestamp: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print('==================================================')
 
-    if not sync_repo(REPO_ROOT):
+    ok = True
+    for label, path in REPOS:
+        if path == PIC_ROOT and not os.path.isdir(os.path.join(path, '.git')):
+            if os.path.exists(path) and os.listdir(path):
+                print(f'    ERROR: {path} 已存在但不是 Git 倉庫；請先移走該資料夾再重跑。', file=sys.stderr)
+                ok = False
+                continue
+            if not clone_pic():
+                ok = False
+            continue
+        ok = sync_repo(label, path) and ok
+    if not ok:
         sys.exit(1)
 
     print('==================================================')

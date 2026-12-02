@@ -83,7 +83,7 @@
 
 ## 附圖使用法（每次生圖時附在對話中，不放進 Instructions）
 
-參考圖存放於本機 [`prompts/references/`](../references/README.md)（不入庫）。每次只附 **2 張**：1 張 L 組（線條怎麼畫）＋ 1 張 A 或 B 組（字怎麼排）。
+參考圖存放於私有圖片倉庫 `pic/references/`（`zhi816/Unread-Read-pic`，執行 `sync.py` 即自動 clone 到主倉庫的 `pic/`；分組說明見該資料夾 `README.md`）。實測輸出請存到 `pic/tests/09/`。每次只附 **2 張**：1 張 L 組（線條怎麼畫）＋ 1 張 A 或 B 組（字怎麼排）。
 
 | 版型 | 建議附圖 |
 |---|---|

@@ -61,3 +61,11 @@
   - 新增 `prompts/experiments/09-contour-field-typographic-system.md`：整片出血等高線場、三層字級（巨字／中字／僅拉丁與數字之微字）、字圖咬合二選一、網格截止白欄，並附每次生圖之參考圖附圖法與防抄字說明。
   - 新增 `prompts/references/README.md` 記錄參考圖分組（L／A／B）與排除理由；外部參考圖僅存本機，於 `.gitignore` 排除。
   - 於 `docs/discussion-notes.md` 新增階段 D 紀錄並更新待驗證清單。
+
+## [2026-12-02 21:55] rule | 建立私有圖片倉庫 pic/ 並讓同步工具同時處理雙倉庫
+- **執行代理**：Claude Code
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：
+  - 依使用者決定比照 Epoch-Kairos 之 Mine-RAW 架構，建立私有倉庫 `zhi816/Unread-Read-pic`，clone 於主倉庫 `pic/`（主倉庫 `.gitignore` 排除）；將 8 張外部參考圖與 3 張 `NO.01` 候選圖移入 `pic/references/`、`pic/candidates/`，並建立 `pic/tests/` 供各版實測輸出。主倉庫移除 `prompts/references/README.md`（改存於私有倉庫）。
+  - `git-sync-guardian` 新增 `scripts/repos.py` 集中倉庫位置；`status.py`、`sync.py` 改為同時檢查與合流兩個倉庫，`pic/` 缺失時 `sync.py` 自動 clone；`safe_commit_push.py` 新增 `--pic` 於私有倉庫提交。已於模擬新機器驗證自動 clone。
+  - `SKILL.md` 新增鐵律第 5 條「雙倉庫分工」，`AGENTS.md` 目錄表與協作協定同步更新；`09` 附圖使用法與 `docs/discussion-notes.md` 改指向 `pic/`。
