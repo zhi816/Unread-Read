@@ -52,3 +52,12 @@
 - **執行代理**：Antigravity by Google DeepMind
 - **模型版本**：Gemini 4 Hydrogen
 - **具體變更**：依實測輸出與模型規劃文本診斷（`波紋摺疊＋階梯狀錯位＋多原型混搭`導致右側生成鋸齒斑馬折紙雜訊），修訂 `prompts/experiments/08-line-displacement-system.md`：拔除摺疊／階梯錯位與線條粗硬折斷條款，改強制「平滑連續、互不相交細線＋柔和半調點陣」且每次嚴格單選一項原型；同步更新 `docs/discussion-notes.md` 補充該輪診斷紀錄。
+
+## [2026-12-02 21:47] prompt | 依使用者參考圖建立 09 等高線場與巨字咬合系統
+- **執行代理**：Claude Code
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：
+  - 診斷 `01`–`08` 成品不滿意主因為版面（字圖分家、字級對比不足、白名單拿掉資訊層、禁止置中過度），非插圖畫法。
+  - 新增 `prompts/experiments/09-contour-field-typographic-system.md`：整片出血等高線場、三層字級（巨字／中字／僅拉丁與數字之微字）、字圖咬合二選一、網格截止白欄，並附每次生圖之參考圖附圖法與防抄字說明。
+  - 新增 `prompts/references/README.md` 記錄參考圖分組（L／A／B）與排除理由；外部參考圖僅存本機，於 `.gitignore` 排除。
+  - 於 `docs/discussion-notes.md` 新增階段 D 紀錄並更新待驗證清單。

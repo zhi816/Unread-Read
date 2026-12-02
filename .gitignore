@@ -1,3 +1,7 @@
 .DS_Store
 Thumbs.db
 *.tmp
+
+# 外部參考圖為他人作品，只留本機使用，不推上 GitHub（說明見 prompts/references/README.md）
+prompts/references/*
+!prompts/references/README.md
