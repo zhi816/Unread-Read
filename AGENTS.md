@@ -33,10 +33,10 @@
 所有生圖風格規則、色彩預算（65% 未漂白棉紙白 `#EFECE6` / 25% 炭墨黑 `#171717` / 10% 單一學科重點色）與反面禁忌，一律以 [`prompts/system-instructions.md`](./prompts/system-instructions.md) 為準：
 
 - 物理 Physics：`#FF4F00`（國際信號橙）
-- 數學 Mathematics：`#1B4DFF`（群青鈷藍）
-- 心理學 Psychology：`#2D6A4F`（鼠尾草墨綠）
-- 哲學 Philosophy：`#7A1F2B`（勃艮第深酒紅）
-- 綜合總覽 Archive：`#1F2A44`（深炭藍）
+- 數學 Mathematics：`#2662FE`（亮鈷藍）
+- 心理學 Psychology：`#0FA05C`（翡翠綠）
+- 哲學 Philosophy：`#D80C65`（胭脂洋紅）
+- 綜合總覽 Archive：`#8843DB`（電光紫）
 
 若於生圖實測中發現風格漂移（例如出現 3D 塑膠光澤、文字過多或色票跑掉），應將問題現象與修正策略登記於 `docs/issues.md`，並同步更新 `prompts/system-instructions.md`，方便後續整理作業步驟三之「製作流程說明」。
 

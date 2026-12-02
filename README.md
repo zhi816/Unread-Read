@@ -21,10 +21,10 @@
   - `25%` 消光炭墨黑 `#171717`
   - `10%` 單一學科重點色：
     - 物理 Physics：`#FF4F00`（國際信號橙）
-    - 數學 Mathematics：`#1B4DFF`（群青鈷藍）
-    - 心理學 Psychology：`#2D6A4F`（鼠尾草墨綠）
-    - 哲學 Philosophy：`#7A1F2B`（勃艮第深酒紅）
-    - 綜合總覽 Archive：`#1F2A44`（深炭藍）
+    - 數學 Mathematics：`#2662FE`（亮鈷藍）
+    - 心理學 Psychology：`#0FA05C`（翡翠綠）
+    - 哲學 Philosophy：`#D80C65`（胭脂洋紅）
+    - 綜合總覽 Archive：`#8843DB`（電光紫）
 - **狀態標記**：每張成品角落附上極簡檔案印章 `[ ] UNREAD` / `[×] READ`（或 `STATUS: UNREAD` / `STATUS: READ`）
 
 ---

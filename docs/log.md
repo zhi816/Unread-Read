@@ -69,3 +69,10 @@
   - 依使用者決定比照 Epoch-Kairos 之 Mine-RAW 架構，建立私有倉庫 `zhi816/Unread-Read-pic`，clone 於主倉庫 `pic/`（主倉庫 `.gitignore` 排除）；將 8 張外部參考圖與 3 張 `NO.01` 候選圖移入 `pic/references/`、`pic/candidates/`，並建立 `pic/tests/` 供各版實測輸出。主倉庫移除 `prompts/references/README.md`（改存於私有倉庫）。
   - `git-sync-guardian` 新增 `scripts/repos.py` 集中倉庫位置；`status.py`、`sync.py` 改為同時檢查與合流兩個倉庫，`pic/` 缺失時 `sync.py` 自動 clone；`safe_commit_push.py` 新增 `--pic` 於私有倉庫提交。已於模擬新機器驗證自動 clone。
   - `SKILL.md` 新增鐵律第 5 條「雙倉庫分工」，`AGENTS.md` 目錄表與協作協定同步更新；`09` 附圖使用法與 `docs/discussion-notes.md` 改指向 `pic/`。
+
+## [2026-12-02 22:27] rule | 依 09 首輪實測重新校準四學科與總覽重點色
+- **執行代理**：Claude Code
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：
+  - 保存 09 首輪《渾沌》2:3 實測圖至私有倉庫 `pic/tests/09/01-poster-01.jpg`。
+  - 依使用者回饋（酒紅、墨綠偏暗，與物理橙不一致），以 OKLCH 亮度與彩度量測後改訂色票：數學 `#2662FE`、心理學 `#0FA05C`、哲學 `#D80C65`、綜合總覽 `#8843DB`，物理 `#FF4F00` 不變；更新 `AGENTS.md`、`README.md`、`books/reading-list.md`、`prompts/system-instructions.md`、`prompts/experiments/09-contour-field-typographic-system.md`，並於 `docs/discussion-notes.md` 階段 D 記錄量測依據。
