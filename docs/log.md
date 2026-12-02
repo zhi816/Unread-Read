@@ -76,3 +76,11 @@
 - **具體變更**：
   - 保存 09 首輪《渾沌》2:3 實測圖至私有倉庫 `pic/tests/09/01-poster-01.jpg`。
   - 依使用者回饋（酒紅、墨綠偏暗，與物理橙不一致），以 OKLCH 亮度與彩度量測後改訂色票：數學 `#2662FE`、心理學 `#0FA05C`、哲學 `#D80C65`、綜合總覽 `#8843DB`，物理 `#FF4F00` 不變；更新 `AGENTS.md`、`README.md`、`books/reading-list.md`、`prompts/system-instructions.md`、`prompts/experiments/09-contour-field-typographic-system.md`，並於 `docs/discussion-notes.md` 階段 D 記錄量測依據。
+
+## [2026-12-02 23:21] prompt | 09 改為版型各自獨立的構圖骨架與文字白名單
+- **執行代理**：Claude Code
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：
+  - 保存 09 第二輪實測之學習圖卡與書籤至私有倉庫 `pic/tests/09/01-card-01.jpg`、`pic/tests/09/01-bookmark-01.jpg`；兩張皆沿用海報骨架，學習圖卡文字過少，書籤比例錯誤。
+  - 重寫 `prompts/experiments/09-contour-field-typographic-system.md` 第三節以後：共用部分只留線條、色彩、字體；新增第四節四種版型各自的骨架與文字白名單（學習圖卡改為三格圖解＋三欄註解、巨字改用階段數字；橫幅改上線場下白帶；書籤改滿版直長中軸通道）；附圖使用法補充每種版型開新對話與比例設定建議；待驗證重點新增第 5 條。
+  - 於 `docs/discussion-notes.md` 階段 D 記錄本輪診斷。
