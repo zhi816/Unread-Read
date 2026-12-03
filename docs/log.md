@@ -102,3 +102,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：Claude Opus 5.5
 - **具體變更**：依使用者提供之書影更新 `books/reading-list.md`：物理 `NO.04`《悖論》、`NO.06`《詹姆斯·韋伯太空望遠鏡》、`NO.08`《重力簡史》，心理學 `NO.05`《我們真的有自由意志嗎？》，數學 `NO.07`《悲傷幾何學》；學科歸類由執行代理依內容判斷，待使用者確認。
+
+## [2026-12-03 10:08] prompt | 新增 V 組瑞士網格參考圖並更新 09 附圖使用法
+- **執行代理**：Claude Code
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：從使用者提供的影片擷取 13 個畫面，裁掉浮水印後存為私有倉庫 `pic/references/V-01` 至 `V-13`，並於其 README 標註可借用的排版手法；`prompts/experiments/09-contour-field-typographic-system.md` 附圖使用法新增 V 組搭配方式，並註明 ai-mode 不附參考圖。
