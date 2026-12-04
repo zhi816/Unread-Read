@@ -1,0 +1,68 @@
+"""把 pic/tests/09 的生圖整理成「版型／書／版本」資料夾（2026-12-04 使用者決定先分版型再分書）。
+
+用法：python3 prompts/tools/sort_images.py [--dry-run]
+
+結構：
+  pic/tests/09/海報/07-悲傷幾何學/新版/poster-1-1.png
+  pic/tests/09/學習圖卡/07-悲傷幾何學/新版/card-k1-1.png（提示詞 .prompt.txt 跟著圖）
+  pic/tests/09/橫幅/…、書籤/…；舊版放「舊版」，渾沌最早定稿放「母圖」，chaos-k 放「範本-2026-12-03」
+  pic/tests/09/rejected/（文字錯誤，平放，檔名含書與錯處）
+  pic/tests/09/實驗合輯/01-渾沌/（chaos-sheets）、總覽/（拼圖）
+
+跑圖腳本仍輸出到 pic/tests/09/<key>/（暫存），每批跑完重跑本腳本歸位；可重複執行。
+已進 git 的檔案用 git mv 保留歷史，新檔用一般搬移。
+"""
+import os, sys, glob, shutil, subprocess
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PIC = os.path.join(ROOT, 'pic'); T = os.path.join(PIC, 'tests', '09')
+BOOKS = {'chaos': '01-渾沌', 'nietzsche': '02-當尼采哭泣', 'time': '03-時間的秩序', 'paradox': '04-悖論',
+         'freewill': '05-自由意志', 'webb': '06-韋伯太空望遠鏡', 'grief': '07-悲傷幾何學', 'gravity': '08-重力簡史'}
+TYPES = {'poster': '海報', 'card': '學習圖卡', 'banner': '橫幅', 'bookmarks': '書籤', 'bookmark': '書籤'}
+DRY = '--dry-run' in sys.argv
+moved = 0
+
+def tracked(p):
+    return subprocess.run(['git', '-C', PIC, 'ls-files', '--error-unmatch', os.path.relpath(p, PIC)],
+                          capture_output=True).returncode == 0
+
+def move(src, dst):
+    global moved
+    if os.path.abspath(src) == os.path.abspath(dst): return
+    if os.path.exists(dst): print('已存在，略過：', os.path.relpath(dst, T)); return
+    moved += 1
+    if DRY: print(os.path.relpath(src, T), '->', os.path.relpath(dst, T)); return
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    if tracked(src): subprocess.run(['git', '-C', PIC, 'mv', os.path.relpath(src, PIC), os.path.relpath(dst, PIC)], check=True)
+    else: shutil.move(src, dst)
+
+def type_dir(name):
+    return TYPES.get(name.split('-')[0])
+
+def sort_dir(src_dir, book, version):
+    for f in sorted(glob.glob(os.path.join(src_dir, '*'))):
+        if os.path.isdir(f): continue
+        t = type_dir(os.path.basename(f))
+        if not t: print('無法判斷版型，留在原處：', os.path.relpath(f, T)); continue
+        move(f, os.path.join(T, t, book, version, os.path.basename(f)))
+    if not DRY and os.path.isdir(src_dir) and not os.listdir(src_dir): os.rmdir(src_dir)
+
+for key, book in BOOKS.items():
+    sort_dir(os.path.join(T, key), book, '新版')
+    sort_dir(os.path.join(T, key + '-v1'), book, '舊版')
+
+# 渾沌的特殊來源
+for f in glob.glob(os.path.join(T, '01-*.jpg')):
+    t = TYPES.get(os.path.basename(f).split('-')[1])
+    if t: move(f, os.path.join(T, t, '01-渾沌', '母圖', os.path.basename(f)))
+for f in glob.glob(os.path.join(T, 'chaos-k', '*')):
+    move(f, os.path.join(T, '學習圖卡', '01-渾沌', '範本-2026-12-03', os.path.basename(f)))
+for f in glob.glob(os.path.join(T, 'chaos-sheets', '*')):
+    move(f, os.path.join(T, '實驗合輯', '01-渾沌', os.path.basename(f)))
+for f in glob.glob(os.path.join(T, 'overview', '*')):
+    move(f, os.path.join(T, '總覽', os.path.basename(f)))
+if not DRY:
+    for d in ('chaos-k', 'chaos-sheets', 'overview', 'app'):
+        p = os.path.join(T, d)
+        if os.path.isdir(p) and not os.listdir(p): os.rmdir(p)
+print(moved, 'files', '(dry run)' if DRY else 'moved')

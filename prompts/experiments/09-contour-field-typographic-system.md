@@ -113,7 +113,7 @@
 
 ## 附圖使用法（每次生圖時附在對話中，不放進 Instructions）
 
-參考圖存放於私有圖片倉庫 `pic/references/`（`zhi816/Unread-Read-pic`，執行 `sync.py` 即自動 clone 到主倉庫的 `pic/`；分組說明見該資料夾 `README.md`）。實測輸出請存到 `pic/tests/09/`。每次只附 **2 張**：1 張 L 組（線條怎麼畫）＋ 1 張 A 或 B 組（字怎麼排）。
+參考圖存放於私有圖片倉庫 `pic/references/`（`zhi816/Unread-Read-pic`，執行 `sync.py` 即自動 clone 到主倉庫的 `pic/`；分組說明見該資料夾 `README.md`）。實測輸出存到 `pic/tests/09/`，依「版型／書／版本」分資料夾（如 `海報/07-悲傷幾何學/新版/`），跑完以 `prompts/tools/sort_images.py` 歸位、`make_gallery.py` 更新總覽。每次只附 **2 張**：1 張 L 組（線條怎麼畫）＋ 1 張 A 或 B 組（字怎麼排）。
 
 | 版型 | 建議附圖 |
 |---|---|

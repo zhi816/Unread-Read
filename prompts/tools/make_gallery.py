@@ -2,7 +2,7 @@
 
 用法：python3 prompts/tools/make_gallery.py
 輸出：
-- pic/tests/09/index.html：在 Mac 上用瀏覽器開啟。按書、版本（新版／舊版 v1／rejected）、版型分組，
+- pic/tests/09/index.html：在 Mac 上用瀏覽器開啟。依「版型／書／版本」分組（與資料夾一致），另列 rejected，
   點縮圖看原圖；每張可勾選「OK」，勾選存在瀏覽器裡，按「複製勾選清單」貼給 Claude。
 - pic/tests/09/INDEX.md：同樣分組的 Markdown 版，在 GitHub（含手機 App）的私有倉庫頁面可直接看。
 圖片新增或移動後重跑本腳本即可。
@@ -11,57 +11,45 @@ import os, glob, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 T = os.path.join(ROOT, 'pic', 'tests', '09')
-BOOKS = [('chaos', 'NO.01 渾沌'), ('nietzsche', 'NO.02 當尼采哭泣'), ('time', 'NO.03 時間的秩序'),
-         ('paradox', 'NO.04 悖論'), ('freewill', 'NO.05 我們真的有自由意志嗎？'), ('webb', 'NO.06 詹姆斯·韋伯太空望遠鏡'),
-         ('grief', 'NO.07 悲傷幾何學'), ('gravity', 'NO.08 重力簡史')]
-TYPES = [('poster', '海報 2:3'), ('card', '學習圖卡 3:4'), ('k', '學習圖卡 3:4'), ('banner', '橫幅 16:9'),
-         ('bookmarks', '書籤'), ('bookmark', '書籤'), ('bm', '書籤'), ('sheet', '實驗合輯')]
+TYPES = ['海報', '學習圖卡', '橫幅', '書籤']
+VORDER = ['新版', '母圖', '範本-2026-12-03', '舊版']
 IMG = ('.png', '.jpg', '.jpeg', '.webp')
 
-def imgs(pattern):
-    return sorted(p for p in glob.glob(os.path.join(T, pattern)) if p.lower().endswith(IMG))
+def imgs(d):
+    return sorted(p for p in glob.glob(os.path.join(d, '*')) if p.lower().endswith(IMG))
 
-def type_of(name):
-    n = name.split('/')[-1]
-    for k in ['01-'] + [b + '-' for b, _ in BOOKS]:  # 渾沌母圖 01-poster-01.jpg；rejected 的 <書>-poster-…
-        if n.startswith(k): n = n[len(k):]; break
-    for t, label in TYPES:
-        if n.startswith(t + '-') or n.startswith(t): return label
-    return '其他'
-
-def groups(key):
-    g = []
-    if key == 'chaos':
-        g.append(('新版（依分析 md）', imgs('chaos/*')))
-        g.append(('知識卡（2026-12-03，使用者指定的範本）', imgs('chaos-k/*')))
-        g.append(('母圖與書籤（最早定稿）', imgs('01-*')))
-        g.append(('早期實驗合輯', imgs('chaos-sheets/*')))
-    else:
-        g.append(('新版（依分析 md）', imgs(f'{key}/*')))
-        g.append(('舊版 v1', imgs(f'{key}-v1/*')))
-    g.append(('rejected（文字錯誤，檔名寫出錯處）', imgs(f'rejected/{key}-*')))
-    return [(t, l) for t, l in g if l]
-
-def by_type(files):
-    out = {}
-    for f in files: out.setdefault(type_of(os.path.relpath(f, T)), []).append(f)
-    order = ['海報 2:3', '學習圖卡 3:4', '橫幅 16:9', '書籤', '實驗合輯', '其他']
-    return [(k, out[k]) for k in order if k in out]
+def sections():
+    """[(版型, [(書, [(版本, [檔])])])]，另附 rejected 與實驗合輯。"""
+    out = []
+    for t in TYPES:
+        books = []
+        for b in sorted(os.listdir(os.path.join(T, t))) if os.path.isdir(os.path.join(T, t)) else []:
+            vs = [v for v in os.listdir(os.path.join(T, t, b)) if os.path.isdir(os.path.join(T, t, b, v))]
+            vs.sort(key=lambda v: VORDER.index(v) if v in VORDER else 99)
+            vl = [(v, imgs(os.path.join(T, t, b, v))) for v in vs]
+            vl = [(v, f) for v, f in vl if f]
+            if vl: books.append((b, vl))
+        if books: out.append((t, books))
+    extra = [('rejected（文字錯誤，檔名寫出錯處）', [('', [('', imgs(os.path.join(T, 'rejected')))])]),
+             ('實驗合輯', [(b, [('', imgs(os.path.join(T, '實驗合輯', b)))]) for b in sorted(os.listdir(os.path.join(T, '實驗合輯')))] if os.path.isdir(os.path.join(T, '實驗合輯')) else [])]
+    return out + [(t, [(b, [(v, f) for v, f in vl if f]) for b, vl in bl]) for t, bl in extra if any(f for b, vl in bl for v, f in vl)]
 
 def main():
-    H, M, total = [], ['# 方案九生圖總覽', '', '由 `prompts/tools/make_gallery.py` 產生；在 Mac 上開 `index.html` 可勾選。', ''], 0
-    nav = ' '.join(f'<a href="#{k}">{html.escape(z)}</a>' for k, z in BOOKS)
-    for key, zh in BOOKS:
-        H.append(f'<h2 id="{key}">{html.escape(zh)}</h2>'); M.append(f'## {zh}')
-        for title, files in groups(key):
-            H.append(f'<h3>{html.escape(title)}（{len(files)}）</h3>'); M.append(f'### {title}（{len(files)}）')
-            for tl, fs in by_type(files):
-                H.append(f'<h4>{tl}</h4><div class="grid">'); M.append(f'**{tl}**'); M.append('')
+    H, M, total = [], ['# 方案九生圖總覽', '', '由 `prompts/tools/make_gallery.py` 產生，依「版型／書／版本」分組；在 Mac 上開 `index.html` 可勾選。', ''], 0
+    secs = sections()
+    nav = ' '.join(f'<a href="#t{i}">{html.escape(t)}</a>' for i, (t, _) in enumerate(secs))
+    for i, (t, books) in enumerate(secs):
+        H.append(f'<h2 id="t{i}">{html.escape(t)}</h2>'); M.append(f'## {t}')
+        for b, vl in books:
+            if b: H.append(f'<h3>{html.escape(b)}</h3>'); M.append(f'### {b}')
+            for v, fs in vl:
+                if v: H.append(f'<h4>{html.escape(v)}（{len(fs)}）</h4>'); M.append(f'**{v}**（{len(fs)}）')
+                H.append('<div class="grid">'); M.append('')
                 for f in fs:
                     r = os.path.relpath(f, T); e = html.escape(r); total += 1
                     H.append(f'<figure><a href="{e}" target="_blank"><img loading="lazy" src="{e}"></a>'
                              f'<figcaption><label><input type="checkbox" data-f="{e}"> OK</label> {html.escape(os.path.basename(r))}</figcaption></figure>')
-                    M.append(f'<img src="{r}" width="180" title="{r}">')
+                    M.append(f'<img src="{r.replace(" ", "%20")}" width="180" title="{r}">')
                 H.append('</div>'); M.append('')
     page = f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>生圖總覽</title><style>

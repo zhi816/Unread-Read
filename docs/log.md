@@ -142,3 +142,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：Claude Opus 5.5
 - **具體變更**：新增 `prompts/tools/make_gallery.py`，掃描 `pic/tests/09/` 產生 `index.html`（按書、新版／舊版 v1／rejected、版型分組，可勾選 OK 並複製清單）與 `INDEX.md`（GitHub 上可看）。圖卡因過於抽象暫停生成，待使用者確認新的圖卡主圖規則（具體物件或圖解、引線對應部位、步驟小圖具體化）。
+
+## [2026-12-04 15:13] asset | pic 生圖改為「版型／書／版本」資料夾結構
+- **執行代理**：Claude Code
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：依使用者決定（先分版型再分書；定稿複製到主倉庫 assets/），新增 `prompts/tools/sort_images.py`，把 `pic/tests/09/` 的 253 個檔案（含提示詞）以 git mv 整理為 `海報｜學習圖卡｜橫幅｜書籤/NN-書名/新版｜舊版｜母圖/`，渾沌知識卡範本、早期實驗合輯、拼圖總覽各自歸位，rejected 維持平放。跑圖腳本仍輸出到 `tests/09/<key>/`，每批跑完重跑本腳本歸位。`make_gallery.py` 改為同樣分組；09 規範、`books/01-chaos.md`、UR-003、pic README 的路徑同步更新。另含重力新版海報 3 張。
