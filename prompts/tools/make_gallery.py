@@ -30,6 +30,7 @@ def sections():
             vl = [(v, f) for v, f in vl if f]
             if vl: books.append((b, vl))
         if books: out.append((t, books))
+    # rejected/未選/ 不列入（使用者否決的圖不和新圖放一起）；只列根目錄的文字錯誤圖
     extra = [('rejected（文字錯誤，檔名寫出錯處）', [('', [('', imgs(os.path.join(T, 'rejected')))])]),
              ('實驗合輯', [(b, [('', imgs(os.path.join(T, '實驗合輯', b)))]) for b in sorted(os.listdir(os.path.join(T, '實驗合輯')))] if os.path.isdir(os.path.join(T, '實驗合輯')) else [])]
     return out + [(t, [(b, [(v, f) for v, f in vl if f]) for b, vl in bl]) for t, bl in extra if any(f for b, vl in bl for v, f in vl)]

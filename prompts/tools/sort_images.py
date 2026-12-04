@@ -6,7 +6,8 @@
   pic/tests/09/海報/07-悲傷幾何學/新版/poster-1-1.png
   pic/tests/09/學習圖卡/07-悲傷幾何學/新版/card-k1-1.png（提示詞 .prompt.txt 跟著圖）
   pic/tests/09/橫幅/…、書籤/…；舊版放「舊版」，渾沌最早定稿放「母圖」，chaos-k 放「範本-2026-12-03」
-  pic/tests/09/rejected/（文字錯誤，平放，檔名含書與錯處）
+  pic/tests/09/rejected/（根目錄平放：文字錯誤，檔名含書與錯處；未選/：選片時沒選中的圖，見 reject_unpicked.py）
+  學習圖卡的「新版／舊版」指版式（2026-12-04 使用者決定兩種並存）：新版＝三張多文字卡 card-k1..3，舊版＝單概念三格卡 card-N
   pic/tests/09/實驗合輯/01-渾沌/（chaos-sheets）、總覽/（拼圖）
 
 跑圖腳本仍輸出到 pic/tests/09/<key>/（暫存），每批跑完重跑本腳本歸位；可重複執行。
@@ -29,7 +30,10 @@ def tracked(p):
 def move(src, dst):
     global moved
     if os.path.abspath(src) == os.path.abspath(dst): return
-    if os.path.exists(dst): print('已存在，略過：', os.path.relpath(dst, T)); return
+    if os.path.exists(dst):  # 同名重跑：加 -r2、-r3…，不覆蓋舊圖
+        base, ext = os.path.splitext(dst); k = 2
+        while os.path.exists(f'{base}-r{k}{ext}'): k += 1
+        dst = f'{base}-r{k}{ext}'
     moved += 1
     if DRY: print(os.path.relpath(src, T), '->', os.path.relpath(dst, T)); return
     os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -44,7 +48,10 @@ def sort_dir(src_dir, book, version):
         if os.path.isdir(f): continue
         t = type_dir(os.path.basename(f))
         if not t: print('無法判斷版型，留在原處：', os.path.relpath(f, T)); continue
-        move(f, os.path.join(T, t, book, version, os.path.basename(f)))
+        v = version
+        if t == '學習圖卡':  # 圖卡的新版／舊版指版式：card-k* 是三張多文字卡（新版），card-N 是單概念三格卡（舊版）
+            v = '新版' if os.path.basename(f).startswith('card-k') else '舊版'
+        move(f, os.path.join(T, t, book, v, os.path.basename(f)))
     if not DRY and os.path.isdir(src_dir) and not os.listdir(src_dir): os.rmdir(src_dir)
 
 for key, book in BOOKS.items():
