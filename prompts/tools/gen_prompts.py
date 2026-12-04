@@ -2,7 +2,8 @@
 
 用法：python3 prompts/tools/gen_prompts.py <輸出資料夾> [key ...]
 - 每本書的提示詞寫到 <輸出資料夾>/<key>/poster-1..8.txt、banner-1..6.txt、bookmarks-1..3.txt。
-- 學習圖卡內文太長且每張不同，由 md 第四節逐字整理成提示詞，不由本腳本產生。
+- 學習圖卡：md 第四節有「### 卡 N｜骨架：主題」時，另寫 card-k1..3.txt；每個「- **欄位**」轉成一段，
+  「／」換成換行，主圖代號（M1…）對回第二節視覺隱喻庫的畫面描述。第四節只列檔案路徑的書（如 01）略過。
 - 外國作者只寫 author_en（不寫中文譯名），author_zh 留空或省略。
 - 不依賴 PyYAML：只支援 `key: 值`、`key: [a, b]` 與 `  - 項目` 三種寫法。
 """
@@ -73,9 +74,72 @@ def bookmarks(b, i):
             f'左：{l}\n中：{c}\n右：{r}\n\n【文字】只能出現：{b["zh"]}、{b["split"][0]}、{b["split"][1]}、{b["en"]}、{b["en"].upper()}、{b["azh"]}、{b["no"]}  STATUS: UNREAD。\n\n') + STYLE.format(**b)
 
 def dedupe(t):
-    """外國作者不寫中文譯名時 azh == aen，把相鄰重複的「X」「X」與、X、X 收成一個。"""
+    """把相鄰重複的「X」「X」與 、X、X（或 ：X、X）收成一個。
+    例：外國作者不寫中文譯名時 azh == aen；巨字與書名同字（悖論）。"""
     t = re.sub(r'(「[^「」]+」)(\s*)\1', r'\1', t)
-    return re.sub(r'、([^、。]+)、\1(?=[、。])', r'、\1', t)
+    return re.sub(r'([、：])([^、。：]+)、\2(?=[、。])', r'\1\2', t)
+
+SUBJ = {'#FF4F00': '物理', '#2662FE': '數學', '#0FA05C': '心理學', '#D80C65': '哲學'}
+CARD_HEAD = ('請直接生成一張直式知識卡圖片（這一行說明不要印在圖上）。\n【整體風格（不可改）】\n'
+  '直式 3:4 知識圖卡，純白底 #FFFFFF。整張只用三種顏色：炭墨黑 #171717 的細線與文字、純白、{subj}學科重點色{cname} {color}'
+  '（只占畫面約 10%，用在標題關鍵字、編號圓點、主圖中最重要的一條線）。\n'
+  '主圖一律用「等高線場」畫法：由許多等距、平行、粗細一致的黑色細線構成，物體的形狀由線條的疏密與轉彎浮現出來，像地形圖或指紋，不用陰影、不用漸層、不用灰階填色。\n'
+  '線條畫法沿用附圖（我們的系列海報），顏色改用{cname}；不要沿用附圖的版面，也不要複製附圖上的任何文字。不要復古紙張、米黃底色、彩色插畫、照片或寫實素描。\n'
+  '這是一張「文字很多」的知識卡：要有清楚的標題區、多組小標加兩行內文的說明區塊、細引線、編號、底部資料欄。小字要排得整齊，像博物館圖鑑或科學期刊附圖。\n'
+  '字體：標題用粗黑體，小標用中黑體，內文用細黑體，全部是繁體中文。下面列出的文字要一字不差照寫，不要自己增加其他中文字；數字與英文可照寫。\n\n')
+CARD_LAYOUT = {
+  '講原理': '像博物館解剖圖的結構：一個大主體放在畫面中央偏左，左右兩側各三組引線註解，右上角一個小目錄，右下角一個方框插圖，左下角一欄小字資料，底部一條比例尺。',
+  '拆步驟': '頂部一條黑底白字的標題橫幅；左側上下排列六個編號步驟，每步有一個小示意圖；右側一張大圖貫穿全高，用細引線對到各步驟；底部一條提示欄。',
+  '做圖鑑': '頂部標題；中段一個 3 x 2 的標本格，每格有編號、中文名、英文名、一個等高線小圖、兩行說明；下方一條四格的演化序列，以箭頭連接；底部資料欄。'}
+CARD_HINT = {
+  '引線註解': '（每組：中黑體小標一行，細黑體內文兩行，用細黑線連到主圖，小標前加{cname}編號圓點）',
+  '六步驟': '（每步：{cname}編號圓點、中黑體小標、細黑體內文兩行、右邊一個等高線小示意圖）',
+  '3 x 2 標本格': '（每格：{cname}編號、中黑體中文名、細英文名、等高線小圖、細黑體兩行說明）'}
+
+def motif_table(t):
+    sec = re.search(r'## 二、視覺隱喻庫.*?(?=\n## )', t, re.S)
+    return {m.group(1): (m.group(2).strip(), m.group(3).strip()) for m in
+            re.finditer(r'^\| (M\d+) ([^|]+?) \| ([^|]+?) \|', sec.group(0) if sec else '', re.M)}
+
+def item(line):
+    """01 標題｜英文｜小圖：…｜第一行，／第二行。 → 多行文字"""
+    parts = [x.strip() for x in line.split('｜')]
+    head, body = parts[0], parts[-1] if len(parts) > 1 else ''
+    extra = [x for x in parts[1:-1] if not x.startswith('小圖')]
+    pic = [x for x in parts[1:-1] if x.startswith('小圖')]
+    head = '　'.join([head] + extra) + (f'（{pic[0]}）' if pic else '')
+    return head + ('\n' + body.replace('／', '\n') if body else '')
+
+def cards(md, b):
+    t = open(md, encoding='utf-8').read()
+    sec = re.search(r'## 四、學習圖卡內文.*?(?=\n## )', t, re.S)
+    if not sec: return []
+    mot, out = motif_table(t), []
+    for m in re.finditer(r'^### 卡 (\d)｜(講原理|拆步驟|做圖鑑)：.*?\n(.*?)(?=^### |\Z)', sec.group(0), re.S | re.M):
+        sk, body = m.group(2), m.group(3)
+        fields = []
+        for line in body.splitlines():
+            f = re.match(r'^- \*\*(.+?)\*\*(.*)$', line)
+            if f: fields.append([f.group(1), f.group(2), []]); continue
+            g = re.match(r'^\s+- (.+)$', line)
+            if g and fields: fields[-1][2].append(g.group(1).strip())
+        P = [CARD_HEAD.format(subj=SUBJ.get(b['color'], ''), **b), f'【版面】{CARD_LAYOUT[sk]}\n']
+        for k, rest, subs in fields:
+            note, txt = '', rest
+            pm = re.match(r'^（(.+?)）：(.*)$', rest)
+            if pm: note, txt = f'（{pm.group(1)}）', pm.group(2)
+            else: txt = rest.lstrip('：')
+            mm = re.match(r'^(M\d+)\s*\S*?(（[^）]*）|，[^。]*)?。?$', txt.strip())
+            if k in ('主圖', '右側大圖') and mm and mm.group(1) in mot:
+                name, desc = mot[mm.group(1)]
+                txt = f'{name.split()[-1] if " " in name else name}：{desc}。' + ('用細引線對到各步驟。' if k == '右側大圖' else '')
+            hint = CARD_HINT.get(k, '').format(**b)
+            block = f'【{k}】{note}{hint}'
+            if txt.strip(): block += ('\n' if note or hint or '／' in txt else '') + txt.strip().replace('／', '\n')
+            for sline in subs: block += '\n' + item(sline)
+            P.append(block + '\n')
+        out.append('\n'.join(P))
+    return out
 
 def main():
     out = sys.argv[1]; only = sys.argv[2:]; n = 0
@@ -88,6 +152,7 @@ def main():
         for i in range(8): open(f'{d}/poster-{i+1}.txt', 'w', encoding='utf-8').write(dedupe(poster(b, i))); n += 1
         for i in range(6): open(f'{d}/banner-{i+1}.txt', 'w', encoding='utf-8').write(dedupe(banner(b, i))); n += 1
         for i in range(3): open(f'{d}/bookmarks-{i+1}.txt', 'w', encoding='utf-8').write(dedupe(bookmarks(b, i))); n += 1
+        for i, c in enumerate(cards(md, b)): open(f'{d}/card-k{i+1}.txt', 'w', encoding='utf-8').write(c); n += 1
         print(key, 'ok')
     print(n, 'prompts')
 
