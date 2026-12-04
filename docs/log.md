@@ -122,3 +122,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：Claude Opus 5.5
 - **具體變更**：新增 `prompts/tools/gen_prompts.py`（由暫存區移入主倉庫），讀取 `books/NN-<key>.md` 第五節 yaml 產生海報、橫幅、書籤提示詞；`books/01-chaos.md` 改寫為新分析格式（五個核心想法、隱喻庫、核心提問改為「亂中藏著秩序嗎？」）。依使用者決定，外國作者一律只用英文原名、不用中文譯名，已寫入 09 第五節通用文字規則並更新兩份 md。悲傷幾何學依新 md 重生中，舊版 25 張移至 `pic/tests/09/grief-v1/`（TD-005 進行中）。
+
+## [2026-12-04 13:50] update | 其餘六本書的內容分析 md 完成，生圖腳本加入學習圖卡
+- **執行代理**：Claude Code
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：使用者確認 07-grief 範本後，比照撰寫 `books/02-nietzsche.md`、`03-time.md`、`04-paradox.md`、`05-freewill.md`、`06-webb.md`、`08-gravity.md`（書目、核心想法、章節、視覺隱喻庫與避用清單、文字設定、三張學習圖卡逐字內文、生圖 yaml、來源）。各書舊版海報的泛用意象（尼采的兩張側臉、悖論的莫比烏斯環）列入避用。`prompts/tools/gen_prompts.py` 新增學習圖卡模式：讀 md 第四節產生 card-k1..3，主圖代號對回視覺隱喻庫；去重函式補上巨字與書名同字的情況（悖論）。TD-005 改為 doing，剩下生圖。
