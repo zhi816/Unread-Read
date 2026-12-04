@@ -14,3 +14,9 @@
 - **完成條件**：首頁可於本機雙擊與 GitHub Pages 正常開啟並瀏覽全部書目封面，點入單書可呈現多比例圖卡與 `UNREAD / READ` 狀態，視覺沿用 [prompts/system-instructions.md](../prompts/system-instructions.md)。
 - **關聯**：TD-002
 - **來源**：2026-11-25 登記，Antigravity by Google DeepMind。
+
+### TD-004 | waiting | assets | 以多文字知識卡格式重做 NO.01–NO.08 的學習圖卡
+- **內容**：09 第四節 B 已改為多文字知識卡（講原理／拆步驟／做圖鑑）。現有各書 8 張圖卡是舊的三格簡版，需替每本書寫出逐字內文後重新生成；只附該書 2:3 海報當畫風參考，走 Gemini Web（Plus 或 Pro，保留 Pro 約 20% 額度給使用者）。
+- **完成條件**：每本書至少三張（三種骨架各一張）、逐字核對無錯字，存入 `pic/tests/09/<書>/` 並提交 pic 倉庫。
+- **等待**：使用者決定每本書張數與先做哪幾本。
+- **來源**：2026-12-04，Claude Code。

@@ -107,3 +107,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：Claude Opus 5.5
 - **具體變更**：從使用者提供的影片擷取 13 個畫面，裁掉浮水印後存為私有倉庫 `pic/references/V-01` 至 `V-13`，並於其 README 標註可借用的排版手法；`prompts/experiments/09-contour-field-typographic-system.md` 附圖使用法新增 V 組搭配方式，並註明 ai-mode 不附參考圖。
+
+## [2026-12-04 08:53] prompt | 學習圖卡改為多文字知識卡骨架
+- **執行代理**：Claude Code
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：依使用者拍板（以 `pic/tests/09/chaos-k/` 三張渾沌知識卡為準），`prompts/experiments/09-contour-field-typographic-system.md` 第四節 B 由「三格圖解＋三欄註解」改為多文字知識卡：講原理（解剖圖式）、拆步驟（編號步驟）、做圖鑑（標本格）三種骨架輪替，文字白名單改為「提示中逐字列出的全部文字」；附圖使用法改為只附該書海報當畫風參考，並記下提示詞不可含「浮水印」。另登記 TD-004（以新格式重做 NO.01–NO.08 圖卡，等使用者決定張數）。同日稍早：ai-mode 夜間補跑完成悲傷幾何學、重力簡史、自由意志、韋伯各 25 張並重跑文字錯誤圖，已提交 pic 倉庫。
