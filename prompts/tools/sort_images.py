@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 PIC = os.path.join(ROOT, 'pic'); T = os.path.join(PIC, 'tests', '09')
 BOOKS = {'chaos': '01-渾沌', 'nietzsche': '02-當尼采哭泣', 'time': '03-時間的秩序', 'paradox': '04-悖論',
          'freewill': '05-自由意志', 'webb': '06-韋伯太空望遠鏡', 'grief': '07-悲傷幾何學', 'gravity': '08-重力簡史', 'eternity': '09-從永恆到此刻', 'bigpicture': '10-大圖景', 'calculus': '11-微積分的力量', 'shape': '12-幾何學的力量',
-         'executioner': '13-愛情劊子手', 'reasons': '14-活下去的理由', 'profundis': '15-自深深處', 'dorian': '16-道林格雷的畫像'}
+         'executioner': '13-愛情劊子手', 'reasons': '14-活下去的理由', 'profundis': '15-自深深處', 'dorian': '16-道林格雷的畫像', 'hat': '17-錯把妻子當帽子'}
 TYPES = {'poster': '海報', 'card': '學習圖卡', 'banner': '橫幅', 'bookmarks': '書籤', 'bookmark': '書籤'}
 DRY = '--dry-run' in sys.argv
 moved = 0

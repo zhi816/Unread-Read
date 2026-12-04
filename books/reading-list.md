@@ -22,6 +22,7 @@
 - [ ] `NO.05` 《我們真的有自由意志嗎？：認知神經科學之父葛詹尼加對意志的大哉問》（Who's in Charge?） — Michael S. Gazzaniga（葛詹尼加）｜核心命題：左腦解譯者事後替行為編故事；心智從神經網路湧現
 - [ ] `NO.13` 《愛情劊子手》（Love's Executioner） — Irvin D. Yalom｜核心命題：症狀底下是死亡、自由、孤獨、無意義四個存在難題
 - [ ] `NO.14` 《活下去的理由》（Reasons to Stay Alive） — Matt Haig｜核心命題：憂鬱會說謊，日常小事就是活下去的理由
+- [ ] `NO.17` 《錯把妻子當帽子》（The Man Who Mistook His Wife for a Hat） — Oliver Sacks｜核心命題：大腦一小塊受損，世界就換了樣子；病例背後是努力保住自我的人
 
 ## 哲學 Philosophy（重點色 `#D80C65`）
 - [ ] `NO.02` 《當尼采哭泣》（When Nietzsche Wept） — Irvin D. Yalom（歐文·亞隆）｜核心命題：尼采與布魯爾互為醫者，「談話治療」的雛形；成為你自己（2026-12-03 使用者決定歸入哲學）
