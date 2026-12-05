@@ -202,3 +202,8 @@
 - **具體變更**：
   - 使用者指正：海報有巨字與完整書名兩種風格，巨字和別本書重複不能當作不選一本書的理由。改為加做《從一到無窮大》（George Gamow，暴永寧譯，科學出版社），新增 `books/20-infinity.md`，主圖為莫比烏斯帶、一一配對的兩排點、棋盤上的麥粒、下降的樓梯、醉漢走路；巨字「無窮」，書名拆行「從一到／無窮大」。
   - `books/reading-list.md`、`sort_images.py`、`export_picks.py` 加入此書；產生 20 張提示詞，與 NO.18、NO.19 交錯排入物理佇列，書籤與圖卡優先（TD-006）。
+
+## [2026-12-05 15:01] asset | 核對並分類 66 張新圖，3 張文字錯誤移入 rejected，選片網頁更新
+- **執行代理**：Claude Code
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：逐字核對收件匣 69 張新圖（書 07、09-20 的海報、圖卡、橫幅、書籤）。3 張移入 pic/tests/09/rejected/：hat bookmarks-1（作者重複）、evolution bookmarks-1（作者重複）、infinity bookmarks-2（英文書名錯）。其餘 66 張以 sort_images.py 分類，選片網頁更新到 189 張（Version 7，補上 NO.18-20 的學科色）。pic 提交 2ae41b0。文字正確但畫風漂移、留給使用者判斷：grief poster-8 與 banner-5（柔光）、grief banner-6（投影）、dorian card-k2（寫實人像）、profundis banner-3（線框人形）。候選數（含舊書）：每格都在 8 張以上，物理圖卡與橫幅最少（各 8）。TD-006 繼續進行。
