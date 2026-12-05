@@ -232,3 +232,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：以 Google AI 模式（CDP 9334）查證 `books/all-books.md` 所有「待補」作者與部分書名（在生命最深處與人相遇：Ruthellen Josselson；瘋癲羅曼史：Frank Tallis；心智：E. Bruce Goldstein；虛無：Jeremy Webb 編；圖解機器學習：山口達輝、松田洋之；頓悟時刻：Gabor Csepregi）；依使用者口述新增數學書《微積分寶刀》兩冊（Colin Adams 等）與《普林斯頓微積分讀本》（Adrian Banner），數學共 10 筆。
+
+## [2026-12-05 20:32] init | 新增數學書 NO.23 數學之美；總書單移除已買欄
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：依使用者要求寫 `books/23-beauty.md`（吳軍，目錄與題材經 Google AI 模式查證：羅塞塔石碑、PageRank 投票網、維特比網格、托勒密本輪、新聞夾角），加入 `reading-list.md`、`all-books.md` 與兩個腳本的 BOOKS 對照，產生 25 份提示詞。使用者說 @ 只是打字習慣，`all-books.md` 移除「已買」欄。
