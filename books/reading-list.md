@@ -12,6 +12,8 @@
 - [ ] `NO.06` 《詹姆斯·韋伯太空望遠鏡》（James Webb Space Telescope Science Guide） — Boulder Media（大石文化）｜核心命題：以紅外線看見宇宙最早的光；重力透鏡放大遙遠星系
 - [ ] `NO.08` 《重力簡史》（The Ascent of Gravity） — Marcus Chown（馬可士·鍾）｜核心命題：從牛頓的蘋果到愛因斯坦的彎曲時空與重力波
 - [ ] `NO.09` 《從永恆到此刻》（From Eternity to Here） — Sean Carroll｜核心命題：時間之箭來自熵，宇宙從極低熵的過去出發
+- [ ] `NO.18` 《七堂極簡物理課》（Seven Brief Lessons on Physics） — Carlo Rovelli｜核心命題：二十世紀物理重畫了世界：時空會彎、能量一份一份、空間由顆粒組成
+- [ ] `NO.19` 《物理學的進化》（The Evolution of Physics） — Albert Einstein、Leopold Infeld｜核心命題：從機械觀走向場、相對論與量子；場才是真正重要的東西
 
 ## 數學 Mathematics（重點色 `#2662FE`）
 - [ ] `NO.07` 《悲傷幾何學》（Geometry of Grief） — Michael Frame（麥可·法瑞姆）｜核心命題：以碎形與幾何思考失去，悲傷在每個尺度自相似地重現
