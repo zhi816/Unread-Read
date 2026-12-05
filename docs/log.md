@@ -227,3 +227,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：為補數學書籤（目前 3 張，差 2 張），從總書單挑兩本畫面具體的數學書寫分析 md：`books/21-poincare.md`（春日真人，繩圈繞宇宙、球與甜甜圈、里奇流、瓶頸手術）、`books/22-friendship.md`（Steven Strogatz，三十年的信、追逐曲線、疊出方波）；加入 `reading-list.md`、`all-books.md` 與 `sort_images.py`、`export_picks.py` 的 BOOKS 對照；`gen_prompts.py` 產生兩本各 25 份提示詞。另補存第二次選片清單 `prompts/picks/2026-12-05.txt` 與 `2026-12-05-reviewed.txt`。
+
+## [2026-12-05 20:30] update | 總書單補齊作者，新增微積分寶刀兩冊與普林斯頓微積分讀本
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：以 Google AI 模式（CDP 9334）查證 `books/all-books.md` 所有「待補」作者與部分書名（在生命最深處與人相遇：Ruthellen Josselson；瘋癲羅曼史：Frank Tallis；心智：E. Bruce Goldstein；虛無：Jeremy Webb 編；圖解機器學習：山口達輝、松田洋之；頓悟時刻：Gabor Csepregi）；依使用者口述新增數學書《微積分寶刀》兩冊（Colin Adams 等）與《普林斯頓微積分讀本》（Adrian Banner），數學共 10 筆。
