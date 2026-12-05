@@ -32,10 +32,10 @@
 | 悲傷幾何學 | Michael Frame |  | NO.07 |  |
 | 微積分的力量 | Steven Strogatz | 是 | NO.11 | 與幾何學的力量同買套裝 |
 | 幾何學的力量 | Jordan Ellenberg | 是 | NO.12 | 書單誤寫作者為斯托加茲 |
-| 微積分的人生哲學 | Steven Strogatz | 是 |  | 尚未做圖 |
+| 微積分的人生哲學 | Steven Strogatz | 是 | NO.22 |  |
 | 數學之美（第3版） | 吳軍 | 是 |  | 尚未做圖 |
 | 數學與生活（修訂版） | 遠山啟 | 是 |  | 尚未做圖 |
-| 龐加萊猜想：追尋宇宙的形狀 | Donal O'Shea | 是 |  | 尚未做圖 |
+| 龐加萊猜想：追尋宇宙的形狀 | 春日真人（Masato Kasuga） | 是 | NO.21 | 改編自 NHK 紀錄片 |
 | 機器學習的數學基礎 | Marc Peter Deisenroth 等 | 是 |  | 尚未做圖 |
 
 ## 心理學 Psychology

@@ -20,6 +20,8 @@
 - [ ] `NO.07` 《悲傷幾何學》（Geometry of Grief） — Michael Frame（麥可·法瑞姆）｜核心命題：以碎形與幾何思考失去，悲傷在每個尺度自相似地重現
 - [ ] `NO.11` 《微積分的力量》（Infinite Powers） — Steven Strogatz｜核心命題：把難題切成無限多個小塊再拼回去（無窮原理）
 - [ ] `NO.12` 《幾何學的力量》（Shape） — Jordan Ellenberg｜核心命題：幾何是看出事物形狀的思考方式（吸管只有一個洞、梯度下降、選區劃分）
+- [ ] `NO.21` 《龐加萊猜想：追尋宇宙的形狀》（100年の難問はなぜ解けたのか） — 春日真人（Masato Kasuga）｜核心命題：繩圈能收回成一點，宇宙就是球形；里奇流讓形狀自己變圓
+- [ ] `NO.22` 《微積分的人生哲學》（The Calculus of Friendship） — Steven Strogatz｜核心命題：師生三十年通信，用數學題寫下兩個人的人生
 
 ## 心理學 Psychology（重點色 `#0FA05C`）
 - [ ] `NO.05` 《我們真的有自由意志嗎？：認知神經科學之父葛詹尼加對意志的大哉問》（Who's in Charge?） — Michael S. Gazzaniga（葛詹尼加）｜核心命題：左腦解譯者事後替行為編故事；心智從神經網路湧現
