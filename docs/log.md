@@ -207,3 +207,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：Claude Opus 5.5
 - **具體變更**：逐字核對收件匣 69 張新圖（書 07、09-20 的海報、圖卡、橫幅、書籤）。3 張移入 pic/tests/09/rejected/：hat bookmarks-1（作者重複）、evolution bookmarks-1（作者重複）、infinity bookmarks-2（英文書名錯）。其餘 66 張以 sort_images.py 分類，選片網頁更新到 189 張（Version 7，補上 NO.18-20 的學科色）。pic 提交 2ae41b0。文字正確但畫風漂移、留給使用者判斷：grief poster-8 與 banner-5（柔光）、grief banner-6（投影）、dorian card-k2（寫實人像）、profundis banner-3（線框人形）。候選數（含舊書）：每格都在 8 張以上，物理圖卡與橫幅最少（各 8）。TD-006 繼續進行。
+
+## [2026-12-05 20:13] asset | 第二次選片：匯出 117 張選中圖，66 張未選移入 rejected/未選
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：讀取選片網頁 db `picks` 共 117 張，以 `export_picks.py` 新匯出 70 張到 `assets/`（其餘先前已匯出）；以 `reject_unpicked.py` 將選片網頁上 189 張中看過未選的 66 張移到 pic `tests/09/rejected/未選/`（pic 提交 c91a347）。各格選中數（物理／數學／心理／哲學）：海報 7/7/7/13、圖卡 5/8/10/6、橫幅 7/8/8/8、書籤 9/3/5/6；僅數學書籤未達 5 張，已記入 TD-006 進度。
