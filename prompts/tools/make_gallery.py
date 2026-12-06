@@ -1,16 +1,16 @@
-"""產生 pic/tests/09 的圖片總覽，方便使用者挑選滿意的版本。
+"""產生 pic/archive/tests-09 的圖片總覽，方便使用者挑選滿意的版本。
 
 用法：python3 prompts/tools/make_gallery.py
 輸出：
-- pic/tests/09/index.html：在 Mac 上用瀏覽器開啟。依「版型／書／版本」分組（與資料夾一致），另列 rejected，
+- pic/archive/tests-09/index.html：在 Mac 上用瀏覽器開啟。依「版型／書／版本」分組（與資料夾一致），另列 rejected，
   點縮圖看原圖；每張可勾選「OK」，勾選存在瀏覽器裡，按「複製勾選清單」貼給 Claude。
-- pic/tests/09/INDEX.md：同樣分組的 Markdown 版，在 GitHub（含手機 App）的私有倉庫頁面可直接看。
+- pic/archive/tests-09/INDEX.md：同樣分組的 Markdown 版，在 GitHub（含手機 App）的私有倉庫頁面可直接看。
 圖片新增或移動後重跑本腳本即可。
 """
 import os, glob, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-T = os.path.join(ROOT, 'pic', 'tests', '09')
+T = os.path.join(ROOT, 'pic', 'archive', 'tests-09')
 TYPES = ['海報', '學習圖卡', '橫幅', '書籤']
 VORDER = ['新版', '母圖', '範本-2026-12-03', '舊版']
 IMG = ('.png', '.jpg', '.jpeg', '.webp')

@@ -17,7 +17,7 @@ description: >-
 
 ## 步驟一：建檔
 
-1. 在 `books/reading-list.md` 確認這本書的編號 `NO.XX` 與學科；學科顏色照 `prompts/system-instructions.md`（物理 `#FF4F00` 國際信號橙、數學 `#2662FE` 亮鈷藍、心理學 `#0FA05C` 翡翠綠、哲學 `#D80C65` 胭脂洋紅）。
+1. 在 `books/all-books.md` 確認這本書的編號 `NO.XX` 與學科；學科顏色照 `prompts/system-instructions.md`（物理 `#FF4F00` 國際信號橙、數學 `#2662FE` 亮鈷藍、心理學 `#0FA05C` 翡翠綠、哲學 `#D80C65` 胭脂洋紅）。
 2. 取一個英文小寫 `key`（例：`grief`），檔名 `books/NN-key.md`。
 3. 新書要同步加進 `prompts/tools/sort_images.py`、`export_picks.py` 的 `BOOKS` 對照（`key → NN-中文書名`）。
 
@@ -96,9 +96,9 @@ yaml 下方一行引言：使用者還沒讀完時寫「依……整理，尚未
 2. 跑圖：
    - **通道**：先用 Plus（CDP 9333）；Plus 額度用完才用 Pro（9335）。Pro 每週 75% 停，保留給使用者。
    - AI Mode 通道附他書參考圖時會照抄文字與版面，不附參考圖；附參考圖只用 Gemini 網頁版。
-   - **輸出位置**：圖先進 `pic/tests/09/<key>/`。
+   - **輸出位置**：圖先進 `pic/archive/tests-09/<key>/`。
 3. 逐字核對每一張：
-   - 有錯字、缺字、重複字：移到 `pic/tests/09/rejected/`，檔名寫出錯處，例如 `paradox-card-k2-缺02.png`。不刪除。
+   - 有錯字、缺字、重複字：移到 `pic/archive/tests-09/rejected/`，檔名寫出錯處，例如 `paradox-card-k2-缺02.png`。不刪除。
    - 抓圖異常（兩張檔案完全相同）：只留一份，該張重跑。
 4. 分類：`python3 prompts/tools/sort_images.py`，歸到 `版型/書/版本`。
    - 圖卡依檔名分新版（card-k）與舊版（card-N）。

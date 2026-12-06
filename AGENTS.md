@@ -15,17 +15,20 @@
 
 | 路徑 | 職責 | 修改原則 |
 |---|---|---|
-| `AGENTS.md` | 專案總規範、追蹤格式與 Git 協作鐵律 | 規範變更須寫日誌並經使用者確認 |
-| `prompts/system-instructions.md` | AI 專案指示（Style Anchor、色票、版型、禁忌）唯一真相來源 | 每次微調 Prompt 須記錄版本與原因 |
-| `books/reading-list.md` | 個人購書清單與狀態追蹤（`NO.XX`） | 依實際購書與閱讀狀態更新 |
-| `docs/discussion-notes.md` | 企劃背景、開源參考與設計決策紀錄 | 供回顧脈絡使用 |
+| `AGENTS.md` | 專案總規範、目錄架構、追蹤格式與 Git 協作鐵律（全專案唯一的目錄架構說明） | 規範變更須寫日誌並經使用者確認 |
+| `README.md` | 給人看的短總覽，不重複目錄架構 | 定位或規範大改時同步 |
+| `prompts/system-instructions.md` | 唯一通用提示詞：風格、四種圖片類型骨架、學科 > 圖片類型、參考圖用法；文末列 155 張參考圖庫 | 每次微調須記錄版本與原因 |
+| `prompts/tools/` | 輔助腳本（書籤三聯圖切單條、選片匯出與分類；舊腳本待 TD-009 取代） | 路徑或流程改變時同步 Skill |
+| `books/all-books.md` | 唯一書單：全部藏書、英文書名、作者、編號 `NO.XX`、閱讀狀態 | 依實際購書與閱讀狀態更新 |
+| `books/NN-key.md` | 單書內容 md（只寫內容，不寫畫法），由 book-analysis Skill 寫出 | 要改格式先改 Skill，再照 Skill 套用 |
+| `assets/` | 定稿成品，也是參考圖庫：`posters/`（2:3）、`cards/`（3:4）、`covers/`（16:9 橫幅）、`bookmarks/`（三張並排書籤） | 只收使用者選定的圖 |
+| `docs/process.md` | 製作流程說明（作業步驟三）：Agent 組成、下指令方式、風格修正過程 | 流程有重大改變時補充 |
 | `docs/log.md` | 操作歷史紀錄（只追加，不刪改） | 寫入前先執行 `log_time.py`，寫完即提交 |
 | `docs/issues.md` | 問題與風格漂移追蹤清單（`UR-NNN`） | 就地改狀態，不得刪除條目 |
 | `docs/todo.md` | 未完成工作、待確認事項與交接清單（`TD-NNN`） | 完成或經同意放棄時直接刪除條目 |
-| `pic/` | 私有圖片倉庫 `zhi816/Unread-Read-pic`（外部參考圖、候選圖、實測輸出），主倉庫 `.gitignore` 排除 | 以 `safe_commit_push.py --pic` 另行提交；外部參考圖不得複製進主倉庫 |
-| `assets/` | 存放實際生成之母圖（Key Visual）、海報、圖卡與封面成品 | 建議依 `assets/posters/`、`assets/cards/`、`assets/covers/` 分類 |
-| `.agents/skills/git-sync-guardian/` | 版本同步與安全提交工具鏈 | 跨工具標準技能（`.claude/skills/` 為轉介檔） |
-
+| `.agents/skills/book-analysis/` | 單書流程：查資料、寫單書 md、生圖、核對、選片 | 跨工具標準技能（`.claude/skills/` 為轉介檔） |
+| `.agents/skills/git-sync-guardian/` | 版本同步與安全提交工具鏈 | 同上 |
+| `pic/` | 私有圖片倉庫 `zhi816/Unread-Read-pic`，主倉庫 `.gitignore` 排除。`formal/` 為正式階段輸出（每張附提示詞與核對結果），`archive/` 為正式階段之前的實測圖與外部參考圖 | 以 `safe_commit_push.py --pic` 另行提交；外部參考圖不得複製進主倉庫；新資料夾用英文名 |
 ---
 
 ## 二、視覺與提示詞唯一真相來源

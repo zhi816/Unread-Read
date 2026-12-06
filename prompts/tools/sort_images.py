@@ -1,22 +1,22 @@
-"""把 pic/tests/09 的生圖整理成「版型／書／版本」資料夾（2026-12-04 使用者決定先分版型再分書）。
+"""把 pic/archive/tests-09 的生圖整理成「版型／書／版本」資料夾（2026-12-04 使用者決定先分版型再分書）。
 
 用法：python3 prompts/tools/sort_images.py [--dry-run]
 
 結構：
-  pic/tests/09/海報/07-悲傷幾何學/新版/poster-1-1.png
-  pic/tests/09/學習圖卡/07-悲傷幾何學/新版/card-k1-1.png（提示詞 .prompt.txt 跟著圖）
-  pic/tests/09/橫幅/…、書籤/…；舊版放「舊版」，渾沌最早定稿放「母圖」，chaos-k 放「範本-2026-12-03」
-  pic/tests/09/rejected/（根目錄平放：文字錯誤，檔名含書與錯處；未選/：選片時沒選中的圖，見 reject_unpicked.py）
+  pic/archive/tests-09/海報/07-悲傷幾何學/新版/poster-1-1.png
+  pic/archive/tests-09/學習圖卡/07-悲傷幾何學/新版/card-k1-1.png（提示詞 .prompt.txt 跟著圖）
+  pic/archive/tests-09/橫幅/…、書籤/…；舊版放「舊版」，渾沌最早定稿放「母圖」，chaos-k 放「範本-2026-12-03」
+  pic/archive/tests-09/rejected/（根目錄平放：文字錯誤，檔名含書與錯處；未選/：選片時沒選中的圖，見 reject_unpicked.py）
   學習圖卡的「新版／舊版」指版式（2026-12-04 使用者決定兩種並存）：新版＝三張多文字卡 card-k1..3，舊版＝單概念三格卡 card-N
-  pic/tests/09/實驗合輯/01-渾沌/（chaos-sheets）、總覽/（拼圖）
+  pic/archive/tests-09/實驗合輯/01-渾沌/（chaos-sheets）、總覽/（拼圖）
 
-跑圖腳本仍輸出到 pic/tests/09/<key>/（暫存），每批跑完重跑本腳本歸位；可重複執行。
+跑圖腳本仍輸出到 pic/archive/tests-09/<key>/（暫存），每批跑完重跑本腳本歸位；可重複執行。
 已進 git 的檔案用 git mv 保留歷史，新檔用一般搬移。
 """
 import os, sys, glob, shutil, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PIC = os.path.join(ROOT, 'pic'); T = os.path.join(PIC, 'tests', '09')
+PIC = os.path.join(ROOT, 'pic'); T = os.path.join(PIC, 'archive', 'tests-09')
 BOOKS = {'chaos': '01-渾沌', 'nietzsche': '02-當尼采哭泣', 'time': '03-時間的秩序', 'paradox': '04-悖論',
          'freewill': '05-自由意志', 'webb': '06-韋伯太空望遠鏡', 'grief': '07-悲傷幾何學', 'gravity': '08-重力簡史', 'eternity': '09-從永恆到此刻', 'bigpicture': '10-大圖景', 'calculus': '11-微積分的力量', 'shape': '12-幾何學的力量',
          'executioner': '13-愛情劊子手', 'reasons': '14-活下去的理由', 'profundis': '15-自深深處', 'dorian': '16-道林格雷的畫像', 'hat': '17-錯把妻子當帽子', 'lessons': '18-七堂極簡物理課', 'evolution': '19-物理學的進化', 'infinity': '20-從一到無窮大', 'poincare': '21-龐加萊猜想', 'friendship': '22-微積分的人生哲學', 'beauty': '23-數學之美'}

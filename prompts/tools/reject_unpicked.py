@@ -1,7 +1,7 @@
-"""選片後，把「看過但沒選」的圖移到 pic/tests/09/rejected/未選/，不再和新圖混在一起（2026-12-04 使用者決定）。
+"""選片後，把「看過但沒選」的圖移到 pic/archive/tests-09/rejected/未選/，不再和新圖混在一起（2026-12-04 使用者決定）。
 
 用法：python3 prompts/tools/reject_unpicked.py <選中清單> <看過清單> [--dry-run]
-- 兩個清單每行一個路徑，相對於 pic/tests/09；看過清單＝當次選片網頁上出現過的圖（之後才生成的新圖不受影響）。
+- 兩個清單每行一個路徑，相對於 pic/archive/tests-09；看過清單＝當次選片網頁上出現過的圖（之後才生成的新圖不受影響）。
 - 看過但不在選中清單的圖，連同同名的 .prompt.txt，搬到 rejected/未選/<版型>/<書>/<版本>/，保留原資料夾結構。
 - 母圖、範本-*（系統參考用）不搬。已進 git 的檔案用 git mv。
 - rejected/ 根目錄下的平放檔案是文字錯誤的圖（檔名寫出錯處）。
@@ -9,7 +9,7 @@
 import os, sys, glob, shutil, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PIC = os.path.join(ROOT, 'pic'); T = os.path.join(PIC, 'tests', '09')
+PIC = os.path.join(ROOT, 'pic'); T = os.path.join(PIC, 'archive', 'tests-09')
 KEEP = ('母圖', '範本')
 DRY = '--dry-run' in sys.argv
 

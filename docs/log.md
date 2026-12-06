@@ -339,3 +339,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：Claude Opus 5.5
 - **具體變更**：依使用者指示資料夾名稱不用中文，pic 倉庫 正式/ 改名為 formal/；pic/README 與 docs/issues.md 中 UR-004、UR-005 的路徑同步改為 pic/formal/。
+
+## [2026-12-06 15:24] docs | 整理專案架構：書單合併、製作流程說明、pic 歸檔
+- **執行代理**：Claude Code
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：依使用者同意的六項整理建議執行。一、books/reading-list.md 併入 books/all-books.md（新增英文書名欄，23 本有編號的書補上英文書名），刪除 reading-list.md，book-analysis Skill、git-sync-guardian 範例與閱讀狀態記憶改指 all-books.md。二、新增 docs/process.md（作業步驟三製作流程說明初稿：作業要求與題目、Agent 組成、下指令方式、階段 A–F 修正過程、漂移對照表、目前狀態），收進原 docs/discussion-notes.md 與 prompts/experiments/01–09 的重點後刪除兩者。三、登記 TD-009（正式階段生圖腳本取代舊的四支選片工具，排在四本書正式生圖時做）。四、刪除 prompts/picks/2026-12-06d.txt（與通用提示詞文末清單重複），通用提示詞與 TD-002 引用同步。五、README 縮成短總覽，目錄架構只寫在 AGENTS.md，AGENTS.md 目錄表依現況重寫。六、pic 倉庫 tests/09 移到 archive/tests-09、references 移到 archive/references，pic 第一層只剩 formal/ 與 archive/；四支舊腳本、book-analysis Skill 與 pic/README 的路徑同步更新。

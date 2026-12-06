@@ -8,45 +8,18 @@
 
 ## 專案定位
 
-1. **對學校作業**：建立一個專門產生**統一風格**作品的 AI 專案 Agent，能以同一套前沿平面設計美學，穩定產出**展覽海報（2:3）**、**概念學習圖卡（3:4）**、**書單封面（16:9）**與**藏書票插畫（1:1）**。
-2. **對日常生活**：用來記錄在各處（如拼多多）購入的物理、數學、心理學與哲學書籍，透過 `[ ] UNREAD`／`[×] READ` 檔案標籤視覺化追蹤閱讀狀態。
+1. **作業**：一個統一風格的 AI 圖像 Agent。一份通用提示詞，加上單書內容 md 與同學科、同類型的參考圖，穩定產出海報（2:3）、學習圖卡（3:4）、橫幅（16:9）與書籤（1:3）。
+2. **日常**：記錄購入的物理、數學、心理學與哲學書籍，每張圖印上 `NO.XX  STATUS: READ／UNREAD` 追蹤閱讀狀態。
 
----
+## 視覺規範速覽
 
-## 視覺規範速覽（Style Anchor）
+- **美學語言**：平滑黑色細線構成的線場、與線場咬合的巨字、瑞士網格排版。
+- **色彩預算 65 / 25 / 10**：純白 `#FFFFFF`、純黑 `#0A0A0A`、單一學科色（物理 `#FF4F00`、數學 `#2662FE`、心理學 `#0FA05C`、哲學 `#D80C65`）。
 
-- **美學語言**：平滑黑色細線構成的線場 × 與線場咬合的巨字 × 瑞士網格排版（詳見 `prompts/system-instructions.md`）
-- **色彩預算（65 / 25 / 10）**：
-  - `65%` 純白 `#FFFFFF`
-  - `25%` 純黑 `#0A0A0A`
-  - `10%` 單一學科重點色：
-    - 物理 Physics：`#FF4F00`（國際信號橙）
-    - 數學 Mathematics：`#2662FE`（亮鈷藍）
-    - 心理學 Psychology：`#0FA05C`（翡翠綠）
-    - 哲學 Philosophy：`#D80C65`（胭脂洋紅）
-    - 綜合總覽 Archive：`#8843DB`（電光紫）
-- **狀態標記**：每張成品角落附上極簡檔案印章 `[ ] UNREAD` / `[×] READ`（或 `STATUS: UNREAD` / `STATUS: READ`）
+## 從哪裡看起
 
----
-
-## 目錄結構
-
-```text
-Unread-Read/
-├── README.md                      # 專案總覽
-├── AGENTS.md                      # 專案維護規範與多 AI 協作協定
-├── .gitignore                     # Git 忽略規則
-├── .agents/
-│   └── skills/git-sync-guardian/  # 版本同步與逐條暫存工具鏈
-├── .claude/
-│   └── skills/git-sync-guardian/  # Claude Code 技能轉介檔
-├── docs/
-│   ├── discussion-notes.md        # 完整討論紀錄（參考 Skills、開源專案與設計決策）
-│   ├── log.md                     # 操作日誌（Append-only）
-│   ├── issues.md                  # 問題與風格修正清單（UR-NNN）
-│   └── todo.md                    # 待辦清單（TD-NNN）
-├── prompts/
-│   └── system-instructions.md     # 可直接貼進 ChatGPT 專案 / Gemini Gem 的 Agent 專案指示
-└── books/
-    └── reading-list.md            # 個人書單紀錄模板（物理 / 數學 / 心理學 / 哲學）
-```
+- 通用提示詞：[`prompts/system-instructions.md`](prompts/system-instructions.md)
+- 製作流程說明：[`docs/process.md`](docs/process.md)
+- 書單：[`books/all-books.md`](books/all-books.md)
+- 成品與參考圖庫：[`assets/`](assets/)
+- 目錄架構與維護規範：[`AGENTS.md`](AGENTS.md)

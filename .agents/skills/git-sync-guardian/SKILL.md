@@ -71,13 +71,13 @@ python3 .agents/skills/git-sync-guardian/scripts/stage_todo.py --next-id
 python3 .agents/skills/git-sync-guardian/scripts/stage_issues.py --next-id
 
 # 6. 原子提交並推送（明確列出自己的檔案）
-python3 .agents/skills/git-sync-guardian/scripts/safe_commit_push.py "feat: update reading list" --agent "Antigravity" -- books/reading-list.md docs/log.md
+python3 .agents/skills/git-sync-guardian/scripts/safe_commit_push.py "feat: update book list" --agent "Antigravity" -- books/all-books.md docs/log.md
 
 # 若同時更新問題或待辦，於 -- 之前指定 --issue / --todo
 python3 .agents/skills/git-sync-guardian/scripts/safe_commit_push.py "chore: complete TD-001" --agent "Antigravity" --todo TD-001 -- docs/todo.md docs/log.md
 
 # 7. 提交私有圖片倉庫 pic/（路徑相對於 pic/；主倉庫的日誌另外提交）
-python3 .agents/skills/git-sync-guardian/scripts/safe_commit_push.py "test: add 09 poster run" --pic --agent "Claude Code" -- tests/09/01-poster-01.jpg
+python3 .agents/skills/git-sync-guardian/scripts/safe_commit_push.py "test: add NO.07 poster" --pic --agent "Claude Code" -- formal/07-grief-poster-1.png
 ```
 
 ### 多 AI 共同作者標註（選用）
