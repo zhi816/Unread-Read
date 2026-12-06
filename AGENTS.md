@@ -30,7 +30,7 @@
 
 ## 二、視覺與提示詞唯一真相來源
 
-所有生圖風格規則、色彩預算（65% 未漂白棉紙白 `#EFECE6` / 25% 炭墨黑 `#171717` / 10% 單一學科重點色）與反面禁忌，一律以 [`prompts/system-instructions.md`](./prompts/system-instructions.md) 為準：
+所有生圖風格規則、色彩預算（65% 純白 `#FFFFFF` / 25% 純黑 `#0A0A0A` / 10% 單一學科重點色）與反面禁忌，一律以 [`prompts/system-instructions.md`](./prompts/system-instructions.md) 為準：
 
 - 物理 Physics：`#FF4F00`（國際信號橙）
 - 數學 Mathematics：`#2662FE`（亮鈷藍）
