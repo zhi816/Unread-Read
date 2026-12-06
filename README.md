@@ -15,7 +15,7 @@
 
 ## 視覺規範速覽（Style Anchor）
 
-- **美學語言**：雙色 Risograph 孔版印刷質感 × 瑞士國際主義網格排版（Swiss Grid）
+- **美學語言**：平滑黑色細線構成的線場 × 與線場咬合的巨字 × 瑞士網格排版（詳見 `prompts/system-instructions.md`）
 - **色彩預算（65 / 25 / 10）**：
   - `65%` 純白 `#FFFFFF`
   - `25%` 純黑 `#0A0A0A`
