@@ -344,3 +344,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：Claude Opus 5.5
 - **具體變更**：依使用者同意的六項整理建議執行。一、books/reading-list.md 併入 books/all-books.md（新增英文書名欄，23 本有編號的書補上英文書名），刪除 reading-list.md，book-analysis Skill、git-sync-guardian 範例與閱讀狀態記憶改指 all-books.md。二、新增 docs/process.md（作業步驟三製作流程說明初稿：作業要求與題目、Agent 組成、下指令方式、階段 A–F 修正過程、漂移對照表、目前狀態），收進原 docs/discussion-notes.md 與 prompts/experiments/01–09 的重點後刪除兩者。三、登記 TD-009（正式階段生圖腳本取代舊的四支選片工具，排在四本書正式生圖時做）。四、刪除 prompts/picks/2026-12-06d.txt（與通用提示詞文末清單重複），通用提示詞與 TD-002 引用同步。五、README 縮成短總覽，目錄架構只寫在 AGENTS.md，AGENTS.md 目錄表依現況重寫。六、pic 倉庫 tests/09 移到 archive/tests-09、references 移到 archive/references，pic 第一層只剩 formal/ 與 archive/；四支舊腳本、book-analysis Skill 與 pic/README 的路徑同步更新。
+
+## [2026-12-06 16:47] asset | 01 渾沌四種圖片類型正式生圖（每類附 9 張物理參考圖）
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：以通用提示詞加 `books/01-chaos.md` 全文，經 AI 模式 9334 生成海報、學習圖卡（知識 1）、橫幅與三種版式 1:3 書籤，輸出與提示詞存於 `pic/formal/01-chaos-*`，結果表追加於 `pic/formal/README.md`。附 17 張海報參考圖時上傳卡在約 10 張，使用者決定先暫時每類只附 9 張（各書平均挑選）。核對結果：學習圖卡、橫幅、書籤版式 2 與 3 文字全對；海報作者與刻度重複；書籤版式 1 書名漏「開創一門新科學」；四張主角都是勞倫茲吸子，線條交叉明顯。
