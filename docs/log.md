@@ -324,3 +324,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：Claude Opus 5.5
 - **具體變更**：依使用者指示整理專案，刪除清單經使用者勾選確認（git rm，歷史保留）。主倉庫：books/archive/（22 本舊格式 md 與 README）；prompts/picks/ 只留 2026-12-06d.txt（155 張定稿清單），刪其餘 10 份；prompts/tools/gen_prompts.py（依舊 md 格式，已不能用）；assets/ 裡不在參考圖庫的 4 張舊渾沌成品（01-chaos-poster、card、banner、bookmark）。pic 倉庫：tests/09/rejected/（309 張文字錯誤與沒選中的圖）、candidates/（3 張早期渾沌候選），pic/tests 由 599 MB 降為 237 MB。保留 prompts/experiments/（步驟三製作流程說明要用）、pic/references/ 與 tests/09 其餘資料夾。同步修改引用：book-analysis Skill 刪去以封存 md 為底的說明，TD-007 註明舊 md 已刪除，UR-002 改為 wontfix（圖已刪除），pic/README 刪去 candidates 一列。
+
+## [2026-12-06 15:17] update | 進入正式階段：pic/tests/通用提示詞/ 改名為 pic/正式/
+- **執行代理**：Claude Code
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：使用者表示專案已進入正式階段，測試資料夾應改名。pic 倉庫 tests/通用提示詞/ 改名為 正式/（07 四種圖片類型的輸出與提示詞），pic/README 新增 正式/ 一列並註明 tests/ 為正式階段之前的歷史紀錄；正式/README 改標題。docs/issues.md 中 UR-004、UR-005 的圖片路徑改為 pic/正式/。
