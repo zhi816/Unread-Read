@@ -20,6 +20,8 @@ def tracked(p):
     return subprocess.run(['git', '-C', PIC, 'ls-files', '--error-unmatch', os.path.relpath(p, PIC)], capture_output=True).returncode == 0
 
 def move(src, dst):
+    base, ext = os.path.splitext(dst); k = 2
+    while os.path.exists(dst): dst = f'{base}-第{k}次{ext}'; k += 1   # 同名舊圖已在未選（重新生成的圖）
     if DRY: print(os.path.relpath(src, T), '->', os.path.relpath(dst, T)); return
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     if tracked(src): subprocess.run(['git', '-C', PIC, 'mv', os.path.relpath(src, PIC), os.path.relpath(dst, PIC)], check=True)
