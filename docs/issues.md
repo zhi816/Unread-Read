@@ -11,10 +11,11 @@
 - **處理**：已更新 [prompts/system-instructions.md](../prompts/system-instructions.md) 與 [books/01-chaos.md](../books/01-chaos.md)，待選定 V1/V2/V3 構圖骨架後重產並驗證全稱字體清晰度。
 - **發現於**：docs/log.md [2026-11-25 19:31]（Antigravity by Google DeepMind）
 
-### UR-002 | open | assets/cards/01-chaos-card.jpg | 3:4 概念學習圖卡右下角關鍵字 | 中文字形微瑕
+### UR-002 | wontfix | assets/cards/01-chaos-card.jpg | 3:4 概念學習圖卡右下角關鍵字 | 中文字形微瑕
 - **問題**：`assets/cards/01-chaos-card.jpg` 下方第三欄關鍵字 `03 分岔` 的「岔」字底部「山」部多出一道橫筆劃；其餘版面、配色與軌跡分岔圖解均符合規範。
 - **建議解法**：後續若作為作業最終繳交圖卡，可局部修圖修正「岔」字或以 SVG／排版文字覆寫標籤層。
 - **發現於**：docs/log.md [2026-11-25 19:40]（Antigravity by Google DeepMind）
+- **處理**：2026-12-06 這張舊圖不在 155 張參考圖庫內，經使用者同意從 assets/ 刪除，不再修正。
 
 ### UR-003 | fixed | prompts/experiments/09-contour-field-typographic-system.md | 2:3 海報與 3:4 圖卡主圖 | 風格漂移
 - **問題**：以渾沌海報 `pic/tests/09/海報/01-渾沌/母圖/01-poster-01.jpg` 當參考圖生成其他書時，主圖被帶成渾沌的雙葉團塊，蓋掉各書的視覺隱喻（尼采海報 1、2，時間海報 1、3，自由意志海報 1、3 與圖卡 2 大圖）。

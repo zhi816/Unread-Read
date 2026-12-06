@@ -319,3 +319,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：Claude Opus 5.5
 - **具體變更**：使用者指出書籤參考圖不是 9:16，要求依參考圖重新規劃、不沿用舊提示詞，並先試單張 1:3。查核 155 張參考圖比例：海報 2:3、學習圖卡 3:4、橫幅 16:9 正確；書籤 32 張全為一張畫布並排三張 1:3。AI 模式比例測試：寫明「直長 1:3（寬 1、高 3）」回 592x1792。看過數學、物理、心理學、哲學的書籤參考圖後，重寫 prompts/system-instructions.md 第二節 D（單張 1:3、細黑框、頁尾、三種版式、書名只印 split 主書名、學科色一個小元素、主角取自單書 md）與四個學科的書籤描述，使用說明補上書籤比例寫法與附圖方式。新增 prompts/tools/cut_bookmark_strips.py（sips 加純 Python，把三聯圖切成單條）。21 張單條一次附上在 AI 模式逾時，改附 7 張三聯圖。07 三種版式各生一張：都是 592x1792、文字全對，版式 2 書名讀序不清。結果存 pic/tests/通用提示詞/。登記 UR-005（fixed）。
+
+## [2026-12-06 15:15] update | 整理專案：刪除舊 md、舊選片清單、舊腳本與不用的圖
+- **執行代理**：Claude Code
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：依使用者指示整理專案，刪除清單經使用者勾選確認（git rm，歷史保留）。主倉庫：books/archive/（22 本舊格式 md 與 README）；prompts/picks/ 只留 2026-12-06d.txt（155 張定稿清單），刪其餘 10 份；prompts/tools/gen_prompts.py（依舊 md 格式，已不能用）；assets/ 裡不在參考圖庫的 4 張舊渾沌成品（01-chaos-poster、card、banner、bookmark）。pic 倉庫：tests/09/rejected/（309 張文字錯誤與沒選中的圖）、candidates/（3 張早期渾沌候選），pic/tests 由 599 MB 降為 237 MB。保留 prompts/experiments/（步驟三製作流程說明要用）、pic/references/ 與 tests/09 其餘資料夾。同步修改引用：book-analysis Skill 刪去以封存 md 為底的說明，TD-007 註明舊 md 已刪除，UR-002 改為 wontfix（圖已刪除），pic/README 刪去 candidates 一列。
