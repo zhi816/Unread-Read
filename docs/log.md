@@ -334,3 +334,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：Claude Opus 5.5
 - **具體變更**：經使用者同意放棄並刪除 TD-005（依八本書舊分析 md 與 gen_prompts.py 重生全部圖片）；此流程已由「單書內容 md 加通用提示詞加同學科同類型全部參考圖」取代，gen_prompts.py 也已刪除。
+
+## [2026-12-06 15:18] update | pic/正式/ 改名為 pic/formal/
+- **執行代理**：Claude Code
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：依使用者指示資料夾名稱不用中文，pic 倉庫 正式/ 改名為 formal/；pic/README 與 docs/issues.md 中 UR-004、UR-005 的路徑同步改為 pic/formal/。
