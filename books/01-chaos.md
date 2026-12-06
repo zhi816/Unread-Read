@@ -1,12 +1,22 @@
-# NO.01｜《渾沌：開創一門新科學》（Chaos: Making a New Science）
+# NO.01｜《渾沌：開創一門新科學》
 
-- **作者**：James Gleick｜中譯：林和，天下文化｜原文 1987
-- **學科分類**：物理 Physics
-- **閱讀狀態**：`STATUS: UNREAD`
-- **一句話命題**：看似雜亂無章的現象底下藏著秩序；簡單的規則，也能生出無法預測的複雜。
-
-> 本分析依原書公開章節與常見導讀整理，尚未讀完全書；書名請以手上的版本為準，讀完後請修正或補充。
-> 本檔只寫查到的內容，不寫畫法；風格、構圖、顏色一律由 `prompts/system-instructions.md` 決定。
+```yaml
+no: NO.01
+key: chaos
+zh: 渾沌：開創一門新科學
+en: "Chaos: Making a New Science"
+author_en: James Gleick       # 圖上只用英文原名
+translator: 林和（天下文化）
+year: 1987
+subject: 物理
+subject_en: Physics
+color: "#FF4F00"              # 學科顏色：國際信號橙
+status: READ
+thesis: 看似雜亂無章的現象底下藏著秩序；簡單的規則，也能生出無法預測的複雜。
+theme: 渾沌                   # 圖上的主題字
+question: 亂中藏著秩序嗎？      # 圖上的核心提問
+split: [渾沌, 開創一門新科學]   # 書名分成兩段
+```
 
 ---
 
@@ -25,14 +35,11 @@
 5. **大自然的幾何：碎形**
    曼德博（Benoit Mandelbrot）問「英國的海岸線有多長？」——量得越細就越長。雲、山、海岸、棉花價格的起伏，都在不同尺度上重複相似的形狀。
 
-### 章節（原文版）
-序曲｜蝴蝶效應（The Butterfly Effect）｜革命（Revolution）｜生命的起伏（Life's Ups and Downs）｜大自然的幾何（A Geometry of Nature）｜奇異吸子（Strange Attractors）｜普適性（Universality）｜實驗家（The Experimenter）｜渾沌的圖像（Images of Chaos）｜動力系統小組（The Dynamical Systems Collective）｜內在的節律（Inner Rhythms）｜渾沌與超越（Chaos and Beyond）
-
-（中文章名為暫譯，請以中譯本目錄為準。）
+**章節**（原文版）：序曲｜蝴蝶效應（The Butterfly Effect）｜革命（Revolution）｜生命的起伏（Life's Ups and Downs）｜大自然的幾何（A Geometry of Nature）｜奇異吸子（Strange Attractors）｜普適性（Universality）｜實驗家（The Experimenter）｜渾沌的圖像（Images of Chaos）｜動力系統小組（The Dynamical Systems Collective）｜內在的節律（Inner Rhythms）｜渾沌與超越（Chaos and Beyond）（中文章名為暫譯，請以中譯本目錄為準。）
 
 ---
 
-## 二、可畫成圖的素材（只寫是什麼，不寫怎麼畫）
+## 二、可畫成圖的素材
 
 | 代號 | 素材 | 書中脈絡 | 章節 | 種類 |
 |---|---|---|---|---|
@@ -45,18 +52,7 @@
 
 ---
 
-## 三、文字素材
-
-- **主題字**：渾沌
-- **核心提問**：亂中藏著秩序嗎？
-- **書名拆行**：渾沌／開創一門新科學
-- **作者**：外國作者一律只用英文原名 James Gleick，不用中文譯名。
-
----
-
-## 四、知識內容（學習圖卡用，文字逐字照寫）
-
-> 文字改寫自 2026-12-03 的 chaos-k 三張（`pic/tests/09/學習圖卡/01-渾沌/範本-2026-12-03/`）。人名統一為「勞倫茲」；舊版卡 2 的分岔圖不符合數學實際，數值以 M4 為準。
+## 三、學習圖卡內文
 
 ### 知識 1｜原理：蝴蝶效應
 - **標題**：蝴蝶效應：／對初始條件的敏感依賴
@@ -102,23 +98,7 @@
 
 ---
 
-## 五、書目資料（腳本讀取用，修改上方內容時同步更新）
-
-```yaml
-key: chaos
-no: NO.01
-zh: 渾沌：開創一門新科學
-en: "Chaos: Making a New Science"
-author_en: James Gleick
-subject: 物理
-theme: 渾沌
-question: 亂中藏著秩序嗎？
-split: [渾沌, 開創一門新科學]
-```
-
----
-
-## 六、資料來源
+## 四、資料來源
 
 - 原書：James Gleick, *Chaos: Making a New Science*（Viking, 1987）章節結構
 - 誠品書店中譯本頁（譯者林和）：https://www.eslite.com/product/10012030542682583471002
