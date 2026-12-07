@@ -369,3 +369,8 @@
 - **執行代理**：Claude Code（桌面版）
 - **模型版本**：claude-opus-5-5
 - **具體變更**：依使用者要求，為 Google Flow（flow.google.com）開專用 Chrome（控制埠 9337，Pro 帳號，使用者自行登入），寫出 `flow.js`（新專案、選模型與比例、附參考圖、生圖、下載）並登記進子代理 Skill。以 NO.15 試生海報（Nano Banana 2.1，真 2:3，只錯刻度）與學習圖卡（Nano Banana Pro，只多印一次「重生」），成品與提示詞放 `pic/formal/`，核對結果記在 `pic/formal/README.md`。
+
+## [2026-12-07 21:59] asset | Google Flow 生成四本書正式圖一輪並建立 pic/flow/
+- **執行代理**：Claude Code
+- **模型版本**：Claude Opus 5.5（claude-opus-5-5）
+- **具體變更**：依使用者要求在私有圖片倉庫新增 `pic/flow/`，收 Google Flow（Pro 帳號，專用 Chrome 9337）生成的正式圖，與 `pic/formal/`（AI 模式）分開；先前放在 `formal/` 的兩張 Flow 試生圖移入。NO.01、NO.07、NO.17、NO.15 共生成 23 張，每張附同學科、同圖片類型的全部定稿當參考圖（使用者指示「能放多少就放多少」）。海報、圖卡、橫幅用 Nano Banana Pro，Pro 一次收過 18 張參考圖；書籤（1:4）用 Nano Banana 2.1，因為 Flow 的 Pro 不支援 1:4，而 2.1 每次最多 10 張參考圖。逐字核對：12 張書籤與 4 張橫幅文字全對，NO.07 圖卡全對；海報常錯在刻度重複或多印中文作者名，圖卡偶有重複或漏字。結果寫在 `pic/flow/README.md`，另做 AI 模式與 Flow 並排的對照網頁。NO.17、NO.15 的 Pro 版海報未生：約 21:40 起 Flow 模型選單不再出現 Pro，待恢復後補生。`AGENTS.md` 的 `pic/` 列補上 `formal/`、`flow/` 說明。
