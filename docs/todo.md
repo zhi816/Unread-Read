@@ -32,3 +32,8 @@
 - **內容**：寫一支正式階段的腳本，完成組提示詞（通用提示詞「指示」區塊加單書 md 全文）、選同學科同類型的全部參考圖、送 AI 模式或 Gemini 網頁版、下載、存進 `pic/aimode/` 這幾步。取代 `prompts/tools/` 的 `sort_images.py`、`make_gallery.py`、`reject_unpicked.py`、`export_picks.py`；這四支都綁定舊的 `pic/archive/tests-09/` 中文資料夾與舊書號對照表。只保留 `cut_bookmark_strips.py`，book-analysis Skill 的生圖、分類與選片步驟跟著改寫。
 - **完成條件**：一個指令就能替一本書生出四種圖片類型並存進 `pic/aimode/`；舊的四支腳本已刪除，Skill 步驟已更新。
 - **來源**：2026-12-06 登記，Claude Code。使用者同意整理建議第 3 項，排在四本書正式生圖時做。
+
+### TD-010 | doing | assets | 新版提示詞全平台補圖，等使用者選作業用圖
+- **內容**：2026-12-08 使用者指示「能跑的都先跑，不管哪個平台，之後我再選要當作業的圖」。已完成 AI 模式（`pic/aimode/` 的 `poster3`、`poster3b`、`card2`、`banner2`、`bookmark4`）與 Flow（`pic/flow/` 的 `v2`，海報因 2:3 選不到 Pro 未生）。尚缺：即夢（`pic/jimeng/`，剩約 80 積分，需刪減版提示詞與 1:4 自訂尺寸）、ChatGPT（`pic/chatgpt/`，免費方案）、Flow 海報。使用者選完後，未選的圖連同提示詞移到各資料夾的 `rejected/`。
+- **完成條件**：各平台能跑的都跑完並逐字核對；使用者選定作業用圖，未選的移入 `rejected/`，選定的依規則升格到 `assets/`。
+- **來源**：2026-12-08 登記，Claude Code。
