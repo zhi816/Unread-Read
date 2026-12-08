@@ -419,3 +419,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：依使用者指示，物理海報參考圖改附 5 張不帶刻度的定稿（17 張中其餘 12 張都有刻度），以 AI 模式重跑 NO.01 海報（`pic/formal/01-chaos-poster3b-aimode-ref5-1.png`）。Plus 帳號（9336）因筆記本清單蓋住上傳鈕而點擊逾時，改走主帳號（9334）。結果無刻度，但 author_en 印兩次、多一行拼錯的「Sciance」。
+
+## [2026-12-08 14:53] update | 圖片倉庫依工具分資料夾：formal/ 改名 aimode/
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：依使用者要求，私有圖片倉庫的生成圖一律依工具分資料夾：`pic/formal/`（內容全是 Google AI 模式的圖）改名 `pic/aimode/`，與 `flow/`、`jimeng/`、`chatgpt/` 並列；`pic/README.md` 與各資料夾 README 同步。主倉庫更新引用路徑：`AGENTS.md`、`docs/process.md`、`docs/todo.md`（TD-009）、`git-sync-guardian` 的 `SKILL.md` 與 `safe_commit_push.py` 範例。本日誌與 `docs/issues.md` 既有條目中的 `pic/formal/` 為歷史紀錄，不改寫。

@@ -29,6 +29,6 @@
 - **來源**：2026-12-06 登記，Claude Code。排在通用提示詞完成之後。
 
 ### TD-009 | open | skill | 正式階段生圖腳本取代舊的四支選片工具
-- **內容**：寫一支正式階段的腳本，完成組提示詞（通用提示詞「指示」區塊加單書 md 全文）、選同學科同類型的全部參考圖、送 AI 模式或 Gemini 網頁版、下載、存進 `pic/formal/` 這幾步。取代 `prompts/tools/` 的 `sort_images.py`、`make_gallery.py`、`reject_unpicked.py`、`export_picks.py`；這四支都綁定舊的 `pic/archive/tests-09/` 中文資料夾與舊書號對照表。只保留 `cut_bookmark_strips.py`，book-analysis Skill 的生圖、分類與選片步驟跟著改寫。
-- **完成條件**：一個指令就能替一本書生出四種圖片類型並存進 `pic/formal/`；舊的四支腳本已刪除，Skill 步驟已更新。
+- **內容**：寫一支正式階段的腳本，完成組提示詞（通用提示詞「指示」區塊加單書 md 全文）、選同學科同類型的全部參考圖、送 AI 模式或 Gemini 網頁版、下載、存進 `pic/aimode/` 這幾步。取代 `prompts/tools/` 的 `sort_images.py`、`make_gallery.py`、`reject_unpicked.py`、`export_picks.py`；這四支都綁定舊的 `pic/archive/tests-09/` 中文資料夾與舊書號對照表。只保留 `cut_bookmark_strips.py`，book-analysis Skill 的生圖、分類與選片步驟跟著改寫。
+- **完成條件**：一個指令就能替一本書生出四種圖片類型並存進 `pic/aimode/`；舊的四支腳本已刪除，Skill 步驟已更新。
 - **來源**：2026-12-06 登記，Claude Code。使用者同意整理建議第 3 項，排在四本書正式生圖時做。

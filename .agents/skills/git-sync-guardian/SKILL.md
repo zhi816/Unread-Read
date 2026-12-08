@@ -77,7 +77,7 @@ python3 .agents/skills/git-sync-guardian/scripts/safe_commit_push.py "feat: upda
 python3 .agents/skills/git-sync-guardian/scripts/safe_commit_push.py "chore: complete TD-001" --agent "Antigravity" --todo TD-001 -- docs/todo.md docs/log.md
 
 # 7. 提交私有圖片倉庫 pic/（路徑相對於 pic/；主倉庫的日誌另外提交）
-python3 .agents/skills/git-sync-guardian/scripts/safe_commit_push.py "test: add NO.07 poster" --pic --agent "Claude Code" -- formal/07-grief-poster-1.png
+python3 .agents/skills/git-sync-guardian/scripts/safe_commit_push.py "test: add NO.07 poster" --pic --agent "Claude Code" -- aimode/07-grief-poster-1.png
 ```
 
 ### 多 AI 共同作者標註（選用）

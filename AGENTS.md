@@ -28,7 +28,7 @@
 | `docs/todo.md` | 未完成工作、待確認事項與交接清單（`TD-NNN`） | 完成或經同意放棄時直接刪除條目 |
 | `.agents/skills/book-analysis/` | 單書流程：查資料、寫單書 md、生圖、核對、選片 | 跨工具標準技能（`.claude/skills/` 為轉介檔） |
 | `.agents/skills/git-sync-guardian/` | 版本同步與安全提交工具鏈 | 同上 |
-| `pic/` | 私有圖片倉庫 `zhi816/Unread-Read-pic`，主倉庫 `.gitignore` 排除。`formal/` 為正式階段輸出（AI 模式，每張附提示詞與核對結果），`flow/` 為 Google Flow（Nano Banana Pro）生成的同一批正式圖，`jimeng/` 為即夢（Seedream）試生圖，`chatgpt/` 為 ChatGPT 圖像生成試生圖，`archive/` 為正式階段之前的實測圖與外部參考圖 | 以 `safe_commit_push.py --pic` 另行提交；外部參考圖不得複製進主倉庫；新資料夾用英文名 |
+| `pic/` | 私有圖片倉庫 `zhi816/Unread-Read-pic`，主倉庫 `.gitignore` 排除。生成的圖依工具分資料夾：`aimode/`（Google AI 模式）、`flow/`（Google Flow）、`jimeng/`（即夢）、`chatgpt/`（ChatGPT），每張附提示詞，各資料夾 `README.md` 記錄核對結果；`archive/` 為正式階段之前的實測圖與外部參考圖 | 以 `safe_commit_push.py --pic` 另行提交；外部參考圖不得複製進主倉庫；新資料夾用英文名 |
 ---
 
 ## 二、視覺與提示詞唯一真相來源

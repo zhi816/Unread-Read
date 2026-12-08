@@ -30,7 +30,7 @@ def usage():
     print("  -- <path>    只會提交這些相對於倉庫根目錄的單一檔案路徑。不接受 '.'、'-A' 或資料夾。")
     print('')
     print(f'Example: python3 .agents/skills/git-sync-guardian/scripts/{prog} "docs: update book list" --agent "Antigravity" -- books/all-books.md docs/log.md')
-    print(f'Example: python3 .agents/skills/git-sync-guardian/scripts/{prog} "test: add NO.07 poster" --pic --agent "Claude Code" -- formal/07-grief-poster-1.png')
+    print(f'Example: python3 .agents/skills/git-sync-guardian/scripts/{prog} "test: add NO.07 poster" --pic --agent "Claude Code" -- aimode/07-grief-poster-1.png')
     sys.exit(1)
 
 
