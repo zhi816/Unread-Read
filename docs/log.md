@@ -424,3 +424,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：依使用者要求，私有圖片倉庫的生成圖一律依工具分資料夾：`pic/formal/`（內容全是 Google AI 模式的圖）改名 `pic/aimode/`，與 `flow/`、`jimeng/`、`chatgpt/` 並列；`pic/README.md` 與各資料夾 README 同步。主倉庫更新引用路徑：`AGENTS.md`、`docs/process.md`、`docs/todo.md`（TD-009）、`git-sync-guardian` 的 `SKILL.md` 與 `safe_commit_push.py` 範例。本日誌與 `docs/issues.md` 既有條目中的 `pic/formal/` 為歷史紀錄，不改寫。
+
+## [2026-12-08 16:13] asset | 新版提示詞全平台補圖：AI 模式圖卡橫幅、Flow v2；各工具資料夾加 rejected/
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：依使用者指示「能跑的都先跑，之後再選」。`pic/` 四個工具資料夾各加 `rejected/`（使用者不選的圖之後移入，不刪除）。AI 模式 Plus 補新版學習圖卡與橫幅 8 張（圖卡全對 1 / 4、橫幅 2 / 4）。Flow 以新版提示詞重生 24 張（檔名 `v2`），2:3 選不到 Nano Banana Pro，海報 4 張失敗，其餘 20 張成功（圖卡 1 / 4、橫幅 3 / 4、書籤 10 / 12）。學習圖卡的主要錯誤是自加 md 沒有的字（比例尺、關鍵詞編號、學科英文名、時間軸）。核對表見 `pic/aimode/README.md` 第四輪、`pic/flow/README.md` 第二輪。即夢、ChatGPT 尚未補跑。
