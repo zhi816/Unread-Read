@@ -34,6 +34,6 @@
 - **來源**：2026-12-06 登記，Claude Code。使用者同意整理建議第 3 項，排在四本書正式生圖時做。
 
 ### TD-010 | doing | assets | 新版提示詞全平台補圖，等使用者選作業用圖
-- **內容**：2026-12-08 使用者指示「能跑的都先跑，不管哪個平台，之後我再選要當作業的圖」。已完成 AI 模式（`pic/aimode/` 的 `poster3`、`poster3b`、`card2`、`banner2`、`bookmark4`）與 Flow（`pic/flow/` 的 `v2`，海報因 2:3 選不到 Pro 未生）。尚缺：即夢（`pic/jimeng/`，剩約 80 積分，需刪減版提示詞與 1:4 自訂尺寸）、ChatGPT（`pic/chatgpt/`，免費方案）、Flow 海報。使用者選完後，未選的圖連同提示詞移到各資料夾的 `rejected/`。
+- **內容**：2026-12-08 使用者指示「能跑的都先跑，不管哪個平台，之後我再選要當作業的圖」。已完成 AI 模式（`pic/aimode/` 的 `poster3`、`poster3b`、`card2`、`banner2`、`bookmark4`）、Flow（`pic/flow/` 的 `v2`，海報因 2:3 選不到 Pro 未生）、即夢（`pic/jimeng/` 的 `card2`、`banner2`、`bookmark22`，書籤最窄只到 972x2160，積分已用完，缺 NO.15 書籤版式 2；NO.07 書籤版式 3 下載逾時，待重新下載）。尚缺：ChatGPT（`pic/chatgpt/`，免費方案，其餘三本海報與其他類型）、Flow 海報。使用者選完後，未選的圖連同提示詞移到各資料夾的 `rejected/`。
 - **完成條件**：各平台能跑的都跑完並逐字核對；使用者選定作業用圖，未選的移入 `rejected/`，選定的依規則升格到 `assets/`。
 - **來源**：2026-12-08 登記，Claude Code。
