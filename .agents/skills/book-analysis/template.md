@@ -13,7 +13,7 @@ subject_en: Subject
 color: "#XXXXXX"              # 學科顏色：色名
 status: UNREAD                # UNREAD／READ
 thesis: 一句話說出這本書最核心的主張
-theme: 主題字                  # 圖上的主題字，1–4 字
+theme: [主題字一, 二, 三]      # 巨字候選，3–4 個，每個 1–4 字，生圖時挑一個
 question: 核心提問？            # 圖上的核心提問，8–10 字
 split: [前段, 後段]             # 書名分成兩段
 ```

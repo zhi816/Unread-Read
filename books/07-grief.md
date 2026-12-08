@@ -13,7 +13,7 @@ subject_en: Mathematics
 color: "#2662FE"              # 學科顏色：亮鈷藍
 status: READ
 thesis: 失去是人生軌跡上回不去的斷層；換一個角度把人生投影成故事，同一道斷層會變小。
-theme: 悲傷                   # 圖上的主題字
+theme: [悲傷, 失去, 投影, 碎形]     # 巨字候選，生圖時挑一個
 question: 失去，能換個角度看嗎？  # 圖上的核心提問
 split: [悲傷, 幾何學]           # 書名分成兩段
 ```
