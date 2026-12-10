@@ -439,3 +439,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：依使用者指示各平台缺的自行補。Flow 模型選單的 Nano Banana Pro 已換成 Nano Banana 2.1 與 Nano Banana 3，四本書海報 v2 改用 Nano Banana 3、2:3 生成，四張文字全對（NO.01 仍有小號刻度，NO.17、NO.15 人形帶側臉輪廓），核對表見 `pic/flow/README.md`。AI 模式四種圖片類型皆已齊全，無須補。ChatGPT：完整提示詞約 8,600 字超過送出上限（約 8,200 字），改用即夢的刪減版；之後免費方案達到附件頻率上限，提示 2026-12-10 19:00 後再試，23 張尚未生成，工作檔放在 `~/.cache/unread-read-gpt/`。TD-010 已更新。
+
+## [2026-12-10 16:42] asset | 全平台選圖頁上線，海報選完並移出不要的
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：建立私有選圖網頁「Unread Read 全平台選圖」（https://claude.ai/artifact/95d7YPJDyhWBsKnqtqVMn7），收 `pic/aimode/`、`flow/`、`jimeng/`、`chatgpt/` 根目錄共 128 張圖，依海報、學習圖卡、橫幅、書籤分類，每張可按要或不要（存在網頁資料庫 `choices`）。使用者先選完海報：要 12 張、不要 12 張、未選 4 張。不要的 12 張連同同名提示詞、參考圖清單、回覆檔移入各工具資料夾的 `rejected/`，並在各 `rejected/README.md` 記錄。學習圖卡、橫幅、書籤待選（TD-010）。
