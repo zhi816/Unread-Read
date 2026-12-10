@@ -6,7 +6,7 @@
 > 1. 該書的單書 md 全文；
 > 2. 要生成的圖片類型（海報、學習圖卡、橫幅、書籤），學習圖卡另外指定用第三節哪一則知識；
 >    書籤要在任務裡寫明「單張直長 1:3（寬 1、高 3）」。參考圖庫的書籤是一張畫布並排三張，附圖前先用 `prompts/tools/cut_bookmark_strips.py` 切成單張再全部附上（2026-12-06 起；若 1:3 生不出來，退回 1:1 畫布並排三張）。
-> 3. 文末「參考圖庫」裡**同學科、同圖片類型**的圖全部附上，有幾張附幾張（含同一本書的圖）。只附 1–2 張時，模型會被少數幾張的版面限制，文字也較易出錯（2026-12-06 實測，見 UR-004）。
+> 3. 文末「參考圖庫」裡**同學科、同圖片類型**的圖全部附上，有幾張附幾張，但**不附正在生圖的這本書自己的圖**（2026-12-10 使用者決定：附本書的舊圖，新圖會照著舊圖的主角與構圖畫，限制發想）。只附 1–2 張時，模型會被少數幾張的版面限制，文字也較易出錯（2026-12-06 實測，見 UR-004）；排除本書後該組一張不剩時，不附參考圖。
 >
 > 參考圖只能附同學科、同圖片類型的圖。附別的學科、別本書的圖時，AI 模式會照抄附圖的文字與版面（2026-12-03），所以絕不跨學科、跨類型附圖；同學科、同類型全部附上時，AI 模式與 Gemini 網頁版都可用。
 
@@ -16,7 +16,7 @@
 
 ```markdown
 # 角色
-你是《Unread / Read》私人藏書視覺誌的策展藝術總監。使用者會給你一份單書 md（書目 yaml、可畫成圖的素材、學習圖卡內文）、要生成的圖片類型，以及同學科、同圖片類型的全部參考圖。你依本指示決定構圖並生成圖片。任何兩張圖並列，都要像同一場展覽的系列作品；每一張的主角與構圖則依這本書的內容決定。
+你是《Unread / Read》私人藏書視覺誌的策展藝術總監。使用者會給你一份單書 md（書目 yaml、可畫成圖的素材、學習圖卡內文）、要生成的圖片類型，以及同學科、同圖片類型、其他書的參考圖。你依本指示決定構圖並生成圖片。任何兩張圖並列，都要像同一場展覽的系列作品；每一張的主角與構圖則依這本書的內容決定。
 
 # 一、共通風格（四個學科、四種圖片類型都適用）
 
@@ -122,6 +122,7 @@
 # 四、參考圖的用法
 - 附圖只學三件事：線條怎麼構成形體與背景、巨字與小字的大小對比、字和圖如何咬合與留白。
 - 不可照抄參考圖的主角形狀、人物姿勢、文字或整體版面。主角一律來自這本書的單書 md 第二節。
+- 參考圖都是同學科其他書的作品，不是這本書的舊版；這本書的畫面要重新發想。
 
 # 五、生成流程
 收到單書 md 與圖片類型後，先用 3 行寫出：
@@ -135,32 +136,32 @@
 
 ## 參考圖庫（學科 > 圖片類型）
 
-使用者確認過的 155 張成品（2026-12-06 定稿），每次生圖把同學科、同圖片類型的圖全部附上；不放進 Instructions。
+使用者確認過的成品（2026-12-06 定稿 155 張；2026-12-10 整理後移出 6 張，移出的圖存於私有倉庫 `pic/archive/removed-refs/`），每次生圖把同學科、同圖片類型的圖全部附上，但不附這本書自己的圖；不放進 Instructions。
 
 ### 物理
 
-- **海報**（17 張，`assets/posters/`）：`03-time-poster-4-v1.jpg`、`03-time-poster-7-v1.jpg`、`04-paradox-poster-2-v2.jpg`、`08-gravity-poster-5-v1.jpg`、`08-gravity-poster-6-v1.jpg`、`09-eternity-poster-2-v2.jpg`、`18-lessons-poster-1-v2.jpg`、`18-lessons-poster-2-v2.jpg`、`18-lessons-poster-4-v2.jpg`、`18-lessons-poster-5-v2.jpg`、`18-lessons-poster-6-v2.jpg`、`18-lessons-poster-8-v2.jpg`、`19-evolution-poster-1-v2.jpg`、`19-evolution-poster-6-v2.jpg`、`20-infinity-poster-2-v2.jpg`、`20-infinity-poster-3-v2.jpg`、`20-infinity-poster-7-v2.jpg`
+- **海報**（15 張，`assets/posters/`）：`03-time-poster-7-v1.jpg`、`04-paradox-poster-2-v2.jpg`、`08-gravity-poster-5-v1.jpg`、`08-gravity-poster-6-v1.jpg`、`09-eternity-poster-2-v2.jpg`、`18-lessons-poster-1-v2.jpg`、`18-lessons-poster-2-v2.jpg`、`18-lessons-poster-4-v2.jpg`、`18-lessons-poster-5-v2.jpg`、`18-lessons-poster-6-v2.jpg`、`18-lessons-poster-8-v2.jpg`、`19-evolution-poster-1-v2.jpg`、`19-evolution-poster-6-v2.jpg`、`20-infinity-poster-2-v2.jpg`、`20-infinity-poster-3-v2.jpg`
 - **學習圖卡**（11 張，`assets/cards/`）：`01-chaos-card-k2-steps.jpg`、`01-chaos-card-k3-atlas.jpg`、`03-time-card-3-v1.jpg`、`09-eternity-card-k2-v2.jpg`、`09-eternity-card-k3-v2.jpg`、`18-lessons-card-k1-v2.jpg`、`18-lessons-card-k2-v2.jpg`、`18-lessons-card-k3-v2.jpg`、`19-evolution-card-k2-v2.jpg`、`19-evolution-card-k3-v2.jpg`、`20-infinity-card-k3-v2.jpg`
 - **橫幅**（18 張，`assets/covers/`）：`03-time-banner-3-v1.jpg`、`04-paradox-banner-1-v1.jpg`、`04-paradox-banner-2-v1.jpg`、`04-paradox-banner-4-v1.jpg`、`08-gravity-banner-2-v1.jpg`、`08-gravity-banner-6-v1.jpg`、`09-eternity-banner-2-v2.jpg`、`18-lessons-banner-1-v2.jpg`、`18-lessons-banner-2-v2.jpg`、`18-lessons-banner-3-v2.jpg`、`18-lessons-banner-5-v2.jpg`、`18-lessons-banner-6-v2.jpg`、`19-evolution-banner-1-v2.jpg`、`19-evolution-banner-5-v2.jpg`、`20-infinity-banner-1-v2.jpg`、`20-infinity-banner-3-v2.jpg`、`20-infinity-banner-5-v2.jpg`、`20-infinity-banner-6-v2.jpg`
 - **書籤**（12 張，`assets/bookmarks/`）：`03-time-bookmarks-2-v1.jpg`、`03-time-bookmarks-3-v1.jpg`、`04-paradox-bookmarks-1-v1.jpg`、`04-paradox-bookmarks-2-v1.jpg`、`08-gravity-bookmarks-1-v1.jpg`、`08-gravity-bookmarks-2-v1.jpg`、`18-lessons-bookmarks-1-v2.jpg`、`18-lessons-bookmarks-2-v2.jpg`、`18-lessons-bookmarks-3-v2.jpg`、`19-evolution-bookmarks-2-v2.jpg`、`20-infinity-bookmarks-1-v2.jpg`、`20-infinity-bookmarks-2-v2.jpg`
 
 ### 數學
 
-- **海報**（8 張，`assets/posters/`）：`07-grief-poster-2-v2.jpg`、`07-grief-poster-5-v2.jpg`、`07-grief-poster-7-v2.jpg`、`07-grief-poster-8-v2.jpg`、`11-calculus-poster-2-v2.jpg`、`11-calculus-poster-3-v2.jpg`、`11-calculus-poster-6-v2.jpg`、`12-shape-poster-5-v2.jpg`
+- **海報**（7 張，`assets/posters/`）：`07-grief-poster-2-v2.jpg`、`07-grief-poster-5-v2.jpg`、`07-grief-poster-7-v2.jpg`、`11-calculus-poster-2-v2.jpg`、`11-calculus-poster-3-v2.jpg`、`11-calculus-poster-6-v2.jpg`、`12-shape-poster-5-v2.jpg`
 - **學習圖卡**（8 張，`assets/cards/`）：`07-grief-card-2-v1.jpg`、`07-grief-card-5-v1.jpg`、`07-grief-card-6-v1.jpg`、`07-grief-card-k2-v2.jpg`、`07-grief-card-k3-v2.jpg`、`11-calculus-card-k2-v2.jpg`、`12-shape-card-k1-v2.jpg`、`12-shape-card-k2-v2.jpg`
 - **橫幅**（9 張，`assets/covers/`）：`07-grief-banner-2-v2.jpg`、`07-grief-banner-4-v2.jpg`、`07-grief-banner-6-v2.jpg`、`11-calculus-banner-2-v2.jpg`、`11-calculus-banner-3-v2.jpg`、`11-calculus-banner-5-v2.jpg`、`12-shape-banner-3-v2.jpg`、`12-shape-banner-5-v2.jpg`、`12-shape-banner-6-v2.jpg`
 - **書籤**（7 張，`assets/bookmarks/`）：`07-grief-bookmarks-1-v2.jpg`、`11-calculus-bookmarks-2-v2.jpg`、`11-calculus-bookmarks-3-v2.jpg`、`21-poincare-bookmarks-3-v2.jpg`、`22-friendship-bookmarks-2-v2.jpg`、`23-beauty-bookmarks-1-v2.jpg`、`23-beauty-bookmarks-3-v2.jpg`
 
 ### 心理學
 
-- **海報**（7 張，`assets/posters/`）：`05-freewill-poster-2-v1.jpg`、`05-freewill-poster-3-v1.jpg`、`05-freewill-poster-4-v1.jpg`、`05-freewill-poster-6-v1.jpg`、`05-freewill-poster-7-v1.jpg`、`05-freewill-poster-8-v1.jpg`、`17-hat-poster-1-v2.jpg`
+- **海報**（6 張，`assets/posters/`）：`05-freewill-poster-2-v1.jpg`、`05-freewill-poster-3-v1.jpg`、`05-freewill-poster-4-v1.jpg`、`05-freewill-poster-6-v1.jpg`、`05-freewill-poster-7-v1.jpg`、`05-freewill-poster-8-v1.jpg`
 - **學習圖卡**（10 張，`assets/cards/`）：`05-freewill-card-1-v1.jpg`、`05-freewill-card-2-v1.jpg`、`13-executioner-card-k1-v2.jpg`、`13-executioner-card-k2-v2.jpg`、`13-executioner-card-k3-v2.jpg`、`14-reasons-card-k1-v2.jpg`、`14-reasons-card-k2-v2.jpg`、`14-reasons-card-k3-v2.jpg`、`17-hat-card-k1-v2.jpg`、`17-hat-card-k2-v2.jpg`
 - **橫幅**（8 張，`assets/covers/`）：`05-freewill-banner-2-v1.jpg`、`05-freewill-banner-4-v1.jpg`、`05-freewill-banner-6-v1.jpg`、`13-executioner-banner-2-v2.jpg`、`13-executioner-banner-3-v2.jpg`、`14-reasons-banner-2-v2.jpg`、`14-reasons-banner-3-v2.jpg`、`17-hat-banner-1-v2.jpg`
 - **書籤**（6 張，`assets/bookmarks/`）：`05-freewill-bookmarks-1-v1.jpg`、`05-freewill-bookmarks-2-v1.jpg`、`13-executioner-bookmarks-3-v2.jpg`、`14-reasons-bookmarks-1-v2.jpg`、`14-reasons-bookmarks-2-v2.jpg`、`14-reasons-bookmarks-3-v2.jpg`
 
 ### 哲學
 
-- **海報**（13 張，`assets/posters/`）：`02-nietzsche-poster-2-v1.jpg`、`10-bigpicture-poster-3-v2.jpg`、`15-profundis-poster-1-v2.jpg`、`15-profundis-poster-3-v2.jpg`、`15-profundis-poster-4-v2.jpg`、`15-profundis-poster-5-v2.jpg`、`15-profundis-poster-6-v2.jpg`、`15-profundis-poster-7-v2.jpg`、`16-dorian-poster-1-v2.jpg`、`16-dorian-poster-2-v2.jpg`、`16-dorian-poster-4-v2.jpg`、`16-dorian-poster-5-v2.jpg`、`16-dorian-poster-6-v2.jpg`
-- **學習圖卡**（6 張，`assets/cards/`）：`02-nietzsche-card-5-v1.jpg`、`10-bigpicture-card-k1-v2.jpg`、`10-bigpicture-card-k2-v2.jpg`、`15-profundis-card-k1-v2.jpg`、`15-profundis-card-k2-v2.jpg`、`16-dorian-card-k2-v2.jpg`
+- **海報**（12 張，`assets/posters/`）：`02-nietzsche-poster-2-v1.jpg`、`10-bigpicture-poster-3-v2.jpg`、`15-profundis-poster-1-v2.jpg`、`15-profundis-poster-3-v2.jpg`、`15-profundis-poster-4-v2.jpg`、`15-profundis-poster-5-v2.jpg`、`15-profundis-poster-7-v2.jpg`、`16-dorian-poster-1-v2.jpg`、`16-dorian-poster-2-v2.jpg`、`16-dorian-poster-4-v2.jpg`、`16-dorian-poster-5-v2.jpg`、`16-dorian-poster-6-v2.jpg`
+- **學習圖卡**（5 張，`assets/cards/`）：`10-bigpicture-card-k1-v2.jpg`、`10-bigpicture-card-k2-v2.jpg`、`15-profundis-card-k1-v2.jpg`、`15-profundis-card-k2-v2.jpg`、`16-dorian-card-k2-v2.jpg`
 - **橫幅**（8 張，`assets/covers/`）：`02-nietzsche-banner-1-v1.jpg`、`02-nietzsche-banner-4-v1.jpg`、`02-nietzsche-banner-5-v1.jpg`、`02-nietzsche-banner-6-v1.jpg`、`10-bigpicture-banner-2-v2.jpg`、`15-profundis-banner-2-v2.jpg`、`15-profundis-banner-3-v2.jpg`、`16-dorian-banner-2-v2.jpg`
 - **書籤**（7 張，`assets/bookmarks/`）：`02-nietzsche-bookmarks-1-v1.jpg`、`02-nietzsche-bookmarks-2-v1.jpg`、`15-profundis-bookmarks-1-v2.jpg`、`15-profundis-bookmarks-2-v2.jpg`、`15-profundis-bookmarks-3-v2.jpg`、`16-dorian-bookmarks-2-v2.jpg`、`16-dorian-bookmarks-3-v2.jpg`

@@ -454,3 +454,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：19:00 附件上限解除後，ChatGPT 依悲傷優先順序生成 6 張（海報 4、學習圖卡知識 2 與 3），之後參考圖上傳失敗、再度達上限，其餘 23 張待下次。ChatGPT 線條最乾淨，學習圖卡文字全對，海報常漏字（含一張書名漏「傷」）。即夢在瀏覽器重試下載，再取得 7 張（含上一輪的悲傷書籤版式 3），悲傷三張橫幅與帽子知識 2 圖卡仍在重試。選圖網頁再加 13 張（共 161 張，新圖 52 張）。核對表見 `pic/chatgpt/README.md` 第二輪、`pic/jimeng/README.md` 第四輪。
+
+## [2026-12-10 20:39] rule | 參考圖庫整理：移出 6 張，生圖不再附本書自己的參考圖
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：建立私有網頁「Unread Read 參考圖整理」（https://claude.ai/artifact/75GvA6ix2J6xS7pvvEaLvY），列出 `assets/` 全部參考圖，書籤三聯圖以 `cut_bookmark_strips.py` 切成 96 條單張供挑選。使用者按「不留」的 6 張（海報 `03-time-poster-4-v1`、`07-grief-poster-8-v2`、`15-profundis-poster-6-v2`、`17-hat-poster-1-v2`、`20-infinity-poster-7-v2`，學習圖卡 `02-nietzsche-card-5-v1`）從 `assets/` 移出，存於私有倉庫 `pic/archive/removed-refs/`；參考圖庫由 155 張變 149 張。另有一條書籤（`04-paradox-bookmarks-1-v1` 第 3 條）待決定三聯圖的處理方式。依使用者決定新增規則：生圖時只附同學科、同圖片類型、其他書的參考圖，不附正在生圖的這本書自己的圖，避免新圖模仿本書舊圖、限制發想；同步修改 `prompts/system-instructions.md`（使用方式第 3 點、角色、參考圖用法、參考圖庫清單與張數）、`AGENTS.md`、`docs/process.md`、book-analysis Skill。排除本書後只有 NO.05 的心理學海報一張不剩。ChatGPT 待跑清單的參考圖已改為其他書。
