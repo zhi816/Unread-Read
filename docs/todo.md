@@ -34,6 +34,6 @@
 - **來源**：2026-12-06 登記，Claude Code。使用者同意整理建議第 3 項，排在四本書正式生圖時做。
 
 ### TD-010 | doing | assets | 新版提示詞全平台補圖，等使用者選作業用圖
-- **內容**：2026-12-08 使用者指示「能跑的都先跑，不管哪個平台，之後我再選要當作業的圖」；2026-12-09 再指示各平台缺的自行補，不必問。已完成 AI 模式（`pic/aimode/` 的 `poster3`、`poster3b`、`card2`、`banner2`、`bookmark4`）、Flow（`pic/flow/` 的 `v2` 全部 24 張，海報改用 Nano Banana 3）、即夢（`pic/jimeng/` 的 `card2`、`banner2`、`bookmark22`，積分用完，缺 NO.15 書籤版式 2；NO.07 書籤版式 3 下載逾時待重新下載）。尚缺 ChatGPT（`pic/chatgpt/`）：NO.01、NO.17、NO.15 海報，四本書的學習圖卡、橫幅與書籤共 23 張。免費方案附件達頻率上限，2026-12-10 19:00 後才能再附圖；刪減後的提示詞、參考圖清單與腳本放在 `~/.cache/unread-read-gpt/`（`run.sh` 依序跑，遇到上限即停）。使用者選完後，未選的圖連同提示詞移到各資料夾的 `rejected/`。
+- **內容**：2026-12-08 起使用者指示各平台能跑的都先跑、缺的自行補。2026-12-10 使用者在選圖網頁（https://claude.ai/artifact/95d7YPJDyhWBsKnqtqVMn7，db `choices`）選了一部分，「不要」的已移入各工具 `rejected/`；依保留數量補第五輪（悲傷幾何學為主，指定素材 M1/M4/M5/M6、學習圖卡知識 2 與 3），AI 模式、Flow、即夢、ChatGPT 共補 52 張新圖並已上選圖網頁。尚缺：即夢 4 張下載不到（悲傷 `banner3a/b/c`、帽子 `card3k2`）；ChatGPT 附件上限，待跑 23 張（清單 `~/.cache/unread-read-gpt/order.txt`，從 `07-grief-banner3a` 起）。使用者還要繼續選圖，選完把「不要」的移入 `rejected/`。
 - **完成條件**：各平台能跑的都跑完並逐字核對；使用者選定作業用圖，未選的移入 `rejected/`，選定的依規則升格到 `assets/`。
 - **來源**：2026-12-08 登記，Claude Code。
