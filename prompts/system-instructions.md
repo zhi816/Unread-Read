@@ -5,7 +5,7 @@
 > **使用方式**：把下方「指示」區塊整段貼入 Gemini Gem 或 ChatGPT 專案的 Instructions。每次生圖開新對話，附上：
 > 1. 該書的單書 md 全文；
 > 2. 要生成的圖片類型（海報、學習圖卡、橫幅、書籤），學習圖卡另外指定用第三節哪一則知識；
->    書籤要在任務裡寫明「單張直長 1:3（寬 1、高 3）」。參考圖庫的書籤是一張畫布並排三張，附圖前先用 `prompts/tools/cut_bookmark_strips.py` 切成單張再全部附上（2026-12-06 起；若 1:3 生不出來，退回 1:1 畫布並排三張）。
+>    書籤要在任務裡寫明「單張直長 1:3（寬 1、高 3）」。參考圖庫的書籤多數是一張畫布並排三張，附圖前先用 `prompts/tools/cut_bookmark_strips.py` 切成單張再全部附上（檔名結尾 `-s1`、`-s2` 的已是單條，工具會原樣複製）（2026-12-06 起；若 1:3 生不出來，退回 1:1 畫布並排三張）。
 > 3. 文末「參考圖庫」裡**同學科、同圖片類型**的圖全部附上，有幾張附幾張，但**不附正在生圖的這本書自己的圖**（2026-12-10 使用者決定：附本書的舊圖，新圖會照著舊圖的主角與構圖畫，限制發想）。只附 1–2 張時，模型會被少數幾張的版面限制，文字也較易出錯（2026-12-06 實測，見 UR-004）；排除本書後該組一張不剩時，不附參考圖。
 >
 > 參考圖只能附同學科、同圖片類型的圖。附別的學科、別本書的圖時，AI 模式會照抄附圖的文字與版面（2026-12-03），所以絕不跨學科、跨類型附圖；同學科、同類型全部附上時，AI 模式與 Gemini 網頁版都可用。
@@ -103,7 +103,7 @@
 
 ## 心理學 Psychology（#0FA05C 翡翠綠）
 
-**學科傾向**：主角是人和人身邊的東西：無五官的人形與頭部（頭由指紋般的同心螺旋構成）、行走或坐著的人、病例或故事裡的日常物件（帽子、椅子、信、盤子），以及從人身上流出、牽連到他人的線束。學科色常走過人形、連接兩個人或標出物件上的關鍵處。
+**學科傾向**：主角是人和人身邊的東西：無五官的人形與頭部、行走或坐著的人、病例或故事裡的日常物件（帽子、椅子、信、盤子），以及從人身上流出、牽連到他人的線束。學科色常走過人形、連接兩個人或標出物件上的關鍵處。
 
 - **海報**：一個側面頭像或人形由線場浮現，巨字疊在頭部旁；或一件關鍵物件的特寫佔滿畫面。
 - **學習圖卡**：物件圖鑑格（日常物品小圖）、步驟配小場景、病例人物的半身線場；小圖要對應素材裡真的出現的東西。
@@ -136,14 +136,14 @@
 
 ## 參考圖庫（學科 > 圖片類型）
 
-使用者確認過的成品（2026-12-06 定稿 155 張；2026-12-10 整理後移出 6 張，移出的圖存於私有倉庫 `pic/archive/removed-refs/`），每次生圖把同學科、同圖片類型的圖全部附上，但不附這本書自己的圖；不放進 Instructions。
+使用者確認過的成品（2026-12-06 定稿 155 張；2026-12-10 整理後移出 6 張，並把 `04-paradox-bookmarks-1-v1.jpg` 改成第 1、2 條單張，移出的圖存於私有倉庫 `pic/archive/removed-refs/`），每次生圖把同學科、同圖片類型的圖全部附上，但不附這本書自己的圖；不放進 Instructions。
 
 ### 物理
 
 - **海報**（15 張，`assets/posters/`）：`03-time-poster-7-v1.jpg`、`04-paradox-poster-2-v2.jpg`、`08-gravity-poster-5-v1.jpg`、`08-gravity-poster-6-v1.jpg`、`09-eternity-poster-2-v2.jpg`、`18-lessons-poster-1-v2.jpg`、`18-lessons-poster-2-v2.jpg`、`18-lessons-poster-4-v2.jpg`、`18-lessons-poster-5-v2.jpg`、`18-lessons-poster-6-v2.jpg`、`18-lessons-poster-8-v2.jpg`、`19-evolution-poster-1-v2.jpg`、`19-evolution-poster-6-v2.jpg`、`20-infinity-poster-2-v2.jpg`、`20-infinity-poster-3-v2.jpg`
 - **學習圖卡**（11 張，`assets/cards/`）：`01-chaos-card-k2-steps.jpg`、`01-chaos-card-k3-atlas.jpg`、`03-time-card-3-v1.jpg`、`09-eternity-card-k2-v2.jpg`、`09-eternity-card-k3-v2.jpg`、`18-lessons-card-k1-v2.jpg`、`18-lessons-card-k2-v2.jpg`、`18-lessons-card-k3-v2.jpg`、`19-evolution-card-k2-v2.jpg`、`19-evolution-card-k3-v2.jpg`、`20-infinity-card-k3-v2.jpg`
 - **橫幅**（18 張，`assets/covers/`）：`03-time-banner-3-v1.jpg`、`04-paradox-banner-1-v1.jpg`、`04-paradox-banner-2-v1.jpg`、`04-paradox-banner-4-v1.jpg`、`08-gravity-banner-2-v1.jpg`、`08-gravity-banner-6-v1.jpg`、`09-eternity-banner-2-v2.jpg`、`18-lessons-banner-1-v2.jpg`、`18-lessons-banner-2-v2.jpg`、`18-lessons-banner-3-v2.jpg`、`18-lessons-banner-5-v2.jpg`、`18-lessons-banner-6-v2.jpg`、`19-evolution-banner-1-v2.jpg`、`19-evolution-banner-5-v2.jpg`、`20-infinity-banner-1-v2.jpg`、`20-infinity-banner-3-v2.jpg`、`20-infinity-banner-5-v2.jpg`、`20-infinity-banner-6-v2.jpg`
-- **書籤**（12 張，`assets/bookmarks/`）：`03-time-bookmarks-2-v1.jpg`、`03-time-bookmarks-3-v1.jpg`、`04-paradox-bookmarks-1-v1.jpg`、`04-paradox-bookmarks-2-v1.jpg`、`08-gravity-bookmarks-1-v1.jpg`、`08-gravity-bookmarks-2-v1.jpg`、`18-lessons-bookmarks-1-v2.jpg`、`18-lessons-bookmarks-2-v2.jpg`、`18-lessons-bookmarks-3-v2.jpg`、`19-evolution-bookmarks-2-v2.jpg`、`20-infinity-bookmarks-1-v2.jpg`、`20-infinity-bookmarks-2-v2.jpg`
+- **書籤**（13 張，`assets/bookmarks/`）：`03-time-bookmarks-2-v1.jpg`、`03-time-bookmarks-3-v1.jpg`、`04-paradox-bookmarks-1-v1-s1.jpg`、`04-paradox-bookmarks-1-v1-s2.jpg`、`04-paradox-bookmarks-2-v1.jpg`、`08-gravity-bookmarks-1-v1.jpg`、`08-gravity-bookmarks-2-v1.jpg`、`18-lessons-bookmarks-1-v2.jpg`、`18-lessons-bookmarks-2-v2.jpg`、`18-lessons-bookmarks-3-v2.jpg`、`19-evolution-bookmarks-2-v2.jpg`、`20-infinity-bookmarks-1-v2.jpg`、`20-infinity-bookmarks-2-v2.jpg`
 
 ### 數學
 

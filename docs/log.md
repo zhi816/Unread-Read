@@ -459,3 +459,13 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：建立私有網頁「Unread Read 參考圖整理」（https://claude.ai/artifact/75GvA6ix2J6xS7pvvEaLvY），列出 `assets/` 全部參考圖，書籤三聯圖以 `cut_bookmark_strips.py` 切成 96 條單張供挑選。使用者按「不留」的 6 張（海報 `03-time-poster-4-v1`、`07-grief-poster-8-v2`、`15-profundis-poster-6-v2`、`17-hat-poster-1-v2`、`20-infinity-poster-7-v2`，學習圖卡 `02-nietzsche-card-5-v1`）從 `assets/` 移出，存於私有倉庫 `pic/archive/removed-refs/`；參考圖庫由 155 張變 149 張。另有一條書籤（`04-paradox-bookmarks-1-v1` 第 3 條）待決定三聯圖的處理方式。依使用者決定新增規則：生圖時只附同學科、同圖片類型、其他書的參考圖，不附正在生圖的這本書自己的圖，避免新圖模仿本書舊圖、限制發想；同步修改 `prompts/system-instructions.md`（使用方式第 3 點、角色、參考圖用法、參考圖庫清單與張數）、`AGENTS.md`、`docs/process.md`、book-analysis Skill。排除本書後只有 NO.05 的心理學海報一張不剩。ChatGPT 待跑清單的參考圖已改為其他書。
+
+## [2026-12-10 21:13] rule | 悖論書籤三聯圖改成兩條單張；心理學不再畫螺旋頭；第五輪不要的圖移出
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：
+  - 使用者選擇：`04-paradox-bookmarks-1-v1.jpg` 第 3 條不留，整張切成單條，第 1、2 條存為 `assets/bookmarks/04-paradox-bookmarks-1-v1-s1.jpg`、`-s2.jpg`，原三聯圖移到私有倉庫 `pic/archive/removed-refs/bookmarks/`。參考圖庫 149 → 150 張，同步 `prompts/system-instructions.md` 清單、`AGENTS.md`、`docs/process.md`。
+  - `prompts/tools/cut_bookmark_strips.py`：寬不到高六成的圖視為已切好的單條，原樣複製不再切。
+  - 使用者已自行刪去通則第 5 條「頭部是一組同心圓或螺旋」；經確認，心理學段落「頭由指紋般的同心螺旋構成」一併刪除。ChatGPT 待跑的提示詞同步改好。
+  - 全平台選圖網頁第五輪新標「不要」的 38 張圖連同提示詞移入各工具 `rejected/`（私有倉庫提交 c974b6d）。
+  - 使用者決定新圖暫不複製進 `assets/` 當參考圖，等選定作業圖再說。
