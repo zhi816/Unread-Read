@@ -34,6 +34,6 @@
 - **來源**：2026-12-06 登記，Claude Code。使用者同意整理建議第 3 項，排在四本書正式生圖時做。
 
 ### TD-010 | doing | assets | 新版提示詞全平台補圖，等使用者選作業用圖
-- **內容**：2026-12-08 起使用者指示各平台能跑的都先跑、缺的自行補。2026-12-10 使用者在選圖網頁（https://claude.ai/artifact/95d7YPJDyhWBsKnqtqVMn7，db `choices`）選了一部分，「不要」的已移入各工具 `rejected/`；依保留數量補第五輪（悲傷幾何學為主，指定素材 M1/M4/M5/M6、學習圖卡知識 2 與 3），AI 模式、Flow、即夢、ChatGPT 共補 52 張新圖並已上選圖網頁。尚缺：即夢 4 張下載不到（悲傷 `banner3a/b/c`、帽子 `card3k2`）；ChatGPT 附件上限，待跑 23 張（清單 `~/.cache/unread-read-gpt/order.txt`，從 `07-grief-banner3a` 起）。使用者還要繼續選圖，選完把「不要」的移入 `rejected/`。
+- **內容**：2026-12-08 起使用者指示各平台能跑的都先跑、缺的自行補。2026-12-10 使用者在選圖網頁（https://claude.ai/artifact/95d7YPJDyhWBsKnqtqVMn7，db `choices`）選了一部分，「不要」的已移入各工具 `rejected/`；依保留數量補第五輪（悲傷幾何學為主，指定素材 M1/M4/M5/M6、學習圖卡知識 2 與 3），AI 模式、Flow、即夢、ChatGPT 共補 52 張新圖並已上選圖網頁。尚缺：即夢 4 張下載不到（悲傷 `banner3a/b/c`、帽子 `card3k2`）；ChatGPT 附件上限，待跑 23 張（清單 `~/.cache/unread-read-gpt/order.txt`，從 `07-grief-banner3a` 起）。2026-12-10 晚第五輪新圖選過一次，「不要」的 38 張已移入 `rejected/`，約 24 張尚未選。ChatGPT 的 `gen.js` 已修好輸入框點擊（ChatGPT 改版），附件上限要到 2026-12-11 19:00 才解除；提示詞已同步使用者刪掉螺旋頭的修改。即夢積分為 0；2026-12-10 21:30 重試下載 4 張仍全數逾時（瀏覽器內圖片也載不出來），改天再試 `~/.cache/unread-read-scripts/session-1210/regen/dlconv3.js`；`07-grief-bookmark5-L1` 等積分重置。依保留數量，下一輪優先補帽子海報（剩 3 張）。
 - **完成條件**：各平台能跑的都跑完並逐字核對；使用者選定作業用圖，未選的移入 `rejected/`，選定的依規則升格到 `assets/`。
 - **來源**：2026-12-08 登記，Claude Code。
