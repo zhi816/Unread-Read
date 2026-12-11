@@ -478,3 +478,8 @@
   - Flow 下載會被 Chrome 直接存進 `~/Downloads`，`subagent-dispatch` 的 `flow.js` 改成下載失敗時從 Downloads 取最新檔；ChatGPT `gen.js` 改成直接聚焦輸入框（ChatGPT 改版後點擊會被外層擋住）。
   - 全平台選圖網頁更新：移除已丟棄的圖，新圖 17 張標「新」。
   - 即夢重試下載 4 張仍全數逾時；ChatGPT 附件額度要等 2026-12-11 19:00（TD-010）。
+
+## [2026-12-11 19:17] asset | ChatGPT 第三輪：附件上限解除後補 9 張（不附本書參考圖）
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：19:02 依 `~/.cache/unread-read-gpt/order.txt` 接著跑，參考圖只附同學科、同圖片類型的其他書。生 9 張後附件上傳再度失敗（免費方案附件上限），停在 `15-profundis-card3k3`，其餘 14 張待下次解除。新圖存 `pic/chatgpt/`（附提示詞與參考圖清單），`pic/chatgpt/README.md` 加第三輪核對表：文字 9 / 9 無錯字或多字；橫幅常漏 `en` 或 author_en；書籤版式 2、3 未照指定；吹氣側臉兩張有鼻唇輪廓。選圖網頁加入 9 張並標「新」。更新 TD-010。
