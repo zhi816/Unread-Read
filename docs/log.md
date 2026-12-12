@@ -488,3 +488,12 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：依使用者要求「其他書也先寫成 md 再大量跑圖」，新增 `books/` 下 02-nietzsche、03-time、04-paradox、05-freewill、08-gravity、09-eternity、10-bigpicture、11-calculus、12-shape、13-executioner、14-reasons、16-dorian、18-lessons、19-evolution、20-infinity、21-poincare、22-friendship、23-beauty 共 18 份 md（06 韋伯已放棄做圖）。以 git 歷史中的封存舊 md 為底改成新格式：開頭 yaml 加 `theme` 巨字候選與 `split`；第二節素材改成書中真的有的物件、場景、實驗與數字，不寫畫法；第三節學習圖卡去掉版位與小圖說明，21、22、23 補上原理與步驟兩則。簡體版譯者以 Google AI 模式查證（05、08 依書名為臺灣繁體版；16 版本多，待依手上版本補上）。步驟四自我檢查：畫法用語命中的都是內容本身，圖卡每行 12 字以內。更新 TD-008。
+
+## [2026-12-12 14:45] rule | 生圖流程做成專案內的 image-gen Skill
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：
+  - 依使用者建議，把散在暫存資料夾的生圖腳本整合成 `.agents/skills/image-gen/`（`.claude/skills/image-gen/` 為轉介檔）：`gen.py plan` 從單書 md 排任務（每本書海報 2、學習圖卡每則知識 1、橫幅 1、書籤版式 1–3 各 1，素材輪流分配）；`gen.py run aimode|flow|chatgpt` 組提示詞（通用提示詞指示區塊＋本次任務＋參考圖說明＋單書 md）、附同學科同類型參考圖但排除本書自己的圖、送平台、存進 `pic/<平台>/` 並附提示詞與參考圖清單，已有圖就跳過、可續跑；`build_picker.py` 重建選片網頁縮圖與資料。
+  - Flow 已沒有 Nano Banana Pro，海報、圖卡、橫幅改用 Nano Banana 3，書籤仍用 2.1（1:4）。
+  - book-analysis Skill 步驟五改為指向 image-gen；`AGENTS.md` 目錄表加一列。更新 TD-009 進度（生圖部分完成，選片後匯出工具待做）。
+  - 同時開始用新 Skill 替 18 本書跑圖（每平台 162 張任務），結果另記。

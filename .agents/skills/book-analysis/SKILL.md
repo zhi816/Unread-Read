@@ -92,20 +92,7 @@ yaml 下方一行引言：使用者還沒讀完時寫「依……整理，尚未
 
 ## 步驟五：生圖
 
-1. **組合提示詞**：通用提示詞 `prompts/system-instructions.md` ＋ 本書 md 的內容（開頭 yaml 與第二、三節）＋ 該學科、該圖片類型的參考圖（清單寫在通用提示詞裡），但不附這本書自己的圖（2026-12-10 起，避免新圖模仿本書舊圖）。組合腳本在 TD-002 定稿通用提示詞時一併改寫；舊的 `prompts/tools/gen_prompts.py` 依舊格式 md（視覺隱喻庫、motifs）產生提示詞，已不適用。
-2. 跑圖：
-   - **通道**：先用 Plus（CDP 9333）；Plus 額度用完才用 Pro（9335）。Pro 每週 75% 停，保留給使用者。
-   - AI Mode 通道附他書參考圖時會照抄文字與版面，不附參考圖；附參考圖只用 Gemini 網頁版。
-   - **輸出位置**：圖先進 `pic/archive/tests-09/<key>/`。
-3. 逐字核對每一張：
-   - 有錯字、缺字、重複字：移到 `pic/archive/tests-09/rejected/`，檔名寫出錯處，例如 `paradox-card-k2-缺02.png`。不刪除。
-   - 抓圖異常（兩張檔案完全相同）：只留一份，該張重跑。
-4. 分類：`python3 prompts/tools/sort_images.py`，歸到 `版型/書/版本`。
-   - 圖卡依檔名分新版（card-k）與舊版（card-N）。
-   - 同名重跑會加 `-r2`。
-5. 更新總覽：`python3 prompts/tools/make_gallery.py`。
-6. 重建選片網頁縮圖，並以同一網址重新發布（網址與資料庫見記憶 picker-artifact）。
-7. 提交 pic：`safe_commit_push.py --pic`，逐一列出路徑。
+照 [`image-gen` Skill](../image-gen/SKILL.md) 執行：排任務、組提示詞（通用提示詞＋本書 md＋同學科同類型參考圖，不附本書自己的圖）、送 AI 模式／Flow／ChatGPT、逐字核對、上選片網頁、提交 pic。
 
 ## 步驟六：使用者選片之後
 
