@@ -36,7 +36,7 @@ python3 .agents/skills/image-gen/scripts/gen.py run flow   <暫存>/jobs.tsv > <
 
 - 三個平台各用自己的 Chrome，可以同時跑。即夢目前暫停（2026-12-10 使用者決定；下載常逾時）。
 - 每張圖存 `pic/<平台>/<書>-<標籤>-<平台>-ref<N>-1.png|jpg`，旁邊附 `-prompt.md`（實際送出的提示詞）與 `-refs.txt`（附了哪些參考圖）。
-- 同書、同標籤、同平台已有圖（包含 `rejected/` 裡的）就跳過，所以中斷後重下同一行指令會接著跑。要重生一張：`--only <書-標籤> --redo`，存成 `-r2`、`-r3`。
+- 同書、同標籤、同平台已有圖就跳過，所以中斷後重下同一行指令會接著跑；核對後移到 `rejected/` 的圖不算，重下指令會補一張。要重生一張：`--only <書-標籤> --redo`，存成 `-r2`、`-r3`。
 - 連續 3 次失敗會停下（多半是額度用完），log 最後一行寫 `STOP`。
 - `--dry-run` 只組提示詞，寫到 `~/.cache/unread-read-scripts/runs/dry/`，不碰 `pic/`。
 

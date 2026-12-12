@@ -7,7 +7,7 @@
   gen.py refs <NN-key> <poster|card|banner|bookmark> [--plat aimode]   # 只列參考圖
 
 jobs.tsv 每行：書（NN-key）<TAB>標籤<TAB>本次任務（一句）。可手改後再跑。
-同一書、同標籤、同平台已有圖（含 rejected/）就跳過，--redo 才另存 -r2、-r3。
+同一書、同標籤、同平台已有圖就跳過（移到 rejected/ 的不算，重跑會補），--redo 才另存 -r2、-r3。
 """
 import argparse, glob, json, os, re, subprocess, sys, time
 from pathlib import Path
@@ -195,8 +195,15 @@ def run_aimode(base, prompt_file, refs, key, tag):
     if refs:
         cmd += ['--attach', ','.join(str(ROOT / r) for r in refs)]
     subprocess.run(cmd, capture_output=True, text=True, env=env)
-    r = subprocess.run(['node', str(HERE / 'aimode_grab.js'), str(base)], capture_output=True, text=True, env=env)
-    print('   ', (r.stdout + r.stderr).strip().replace('\n', ' | ')[-300:], flush=True)
+    for wait in (0, 30, 60):  # 回覆文字寫完時圖可能還在生成，抓不到就再等
+        time.sleep(wait)
+        r = subprocess.run(['node', str(HERE / 'aimode_grab.js'), str(base)], capture_output=True, text=True, env=env)
+        print('   ', (r.stdout + r.stderr).strip().replace('\n', ' | ')[-300:], flush=True)
+        if glob.glob(f'{base}-*.png'):
+            break
+    reply = (s / 'reply.md').read_text() if (s / 'reply.md').exists() else ''
+    if '每日上限' in reply or '用量已達上限' in reply:
+        print('    LIMIT', reply.strip().splitlines()[1:2], flush=True)
     # 用完即刪對話（使用者規則）
     subprocess.run(['node', str(DISPATCH / 'ai-mode/aimode-delete.js'), '--task', task, '--keep-missing'],
                    capture_output=True, text=True, env=env)
@@ -219,6 +226,10 @@ def run_flow(base, prompt_file, refs, key, tag, new_project):
         print('   ', (tail or r.stderr.strip())[-300:], flush=True)
         if r.returncode == 0:
             break
+        rp = Path(f'{base}-reply.md')
+        if rp.exists() and '剩餘額度為 0' in rp.read_text():
+            print('    LIMIT', model, '額度用完', flush=True)
+            return 'LIMIT'
         if '--new-project' not in cmd:
             cmd.append('--new-project')
     return glob.glob(f'{base}-*.jpg') + glob.glob(f'{base}-*.png')
@@ -237,7 +248,7 @@ def run_chatgpt(base, prompt_file, refs, key, tag):
 
 def existing(plat, key, tag):
     pat = f'{key}-{tag}-{plat}-ref*-1.*'
-    return glob.glob(str(PIC / plat / pat)) + glob.glob(str(PIC / plat / 'rejected' / '**' / pat), recursive=True)
+    return glob.glob(str(PIC / plat / pat))  # 移到 rejected/ 的不算，重跑時會補一張
 
 
 def run(plat, jobs_file, only, redo, dry):
@@ -268,8 +279,12 @@ def run(plat, jobs_file, only, redo, dry):
         elif plat == 'flow':
             got = run_flow(base, prompt_file, refs, key, tag, key not in new_books)
             new_books.add(key)
+            if got == 'LIMIT':
+                print(f'STOP：flow 模型額度用完（可設 MODEL="Nano Banana 2.1" 改用其他模型）', flush=True); break
         else:
             got = run_chatgpt(base, prompt_file, refs, key, tag)
+        if not got and plat == 'aimode' and '上限' in ((RUNS / f'{key}-{tag}' / 'reply.md').read_text() if (RUNS / f'{key}-{tag}' / 'reply.md').exists() else ''):
+            print(f'STOP：{plat} 每日額度用完（換帳號：AM_CDP=http://127.0.0.1:9334）', flush=True); break
         if got:
             fails = 0; made += 1
             print('   OK', ' '.join(Path(g).name for g in got), flush=True)
