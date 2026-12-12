@@ -483,3 +483,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：19:02 依 `~/.cache/unread-read-gpt/order.txt` 接著跑，參考圖只附同學科、同圖片類型的其他書。生 9 張後附件上傳再度失敗（免費方案附件上限），停在 `15-profundis-card3k3`，其餘 14 張待下次解除。新圖存 `pic/chatgpt/`（附提示詞與參考圖清單），`pic/chatgpt/README.md` 加第三輪核對表：文字 9 / 9 無錯字或多字；橫幅常漏 `en` 或 author_en；書籤版式 2、3 未照指定；吹氣側臉兩張有鼻唇輪廓。選圖網頁加入 9 張並標「新」。更新 TD-010。
+
+## [2026-12-12 13:07] update | 其餘 18 本有編號的書照 book-analysis Skill 寫成單書 md
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：依使用者要求「其他書也先寫成 md 再大量跑圖」，新增 `books/` 下 02-nietzsche、03-time、04-paradox、05-freewill、08-gravity、09-eternity、10-bigpicture、11-calculus、12-shape、13-executioner、14-reasons、16-dorian、18-lessons、19-evolution、20-infinity、21-poincare、22-friendship、23-beauty 共 18 份 md（06 韋伯已放棄做圖）。以 git 歷史中的封存舊 md 為底改成新格式：開頭 yaml 加 `theme` 巨字候選與 `split`；第二節素材改成書中真的有的物件、場景、實驗與數字，不寫畫法；第三節學習圖卡去掉版位與小圖說明，21、22、23 補上原理與步驟兩則。簡體版譯者以 Google AI 模式查證（05、08 依書名為臺灣繁體版；16 版本多，待依手上版本補上）。步驟四自我檢查：畫法用語命中的都是內容本身，圖卡每行 12 字以內。更新 TD-008。
