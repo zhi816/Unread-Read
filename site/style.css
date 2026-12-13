@@ -157,6 +157,9 @@ ol, ul { list-style: none; }
 .facts { display: flex; flex-wrap: wrap; gap: 14px clamp(20px, 3vw, 48px); margin-top: 28px; }
 .facts dt { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
 .facts dd { font-size: 13px; margin-top: 4px; display: flex; align-items: center; min-height: 22px; }
+.book-cover { margin-top: clamp(28px, 3.5vw, 48px); }
+.book-cover img { width: 100%; height: auto; box-shadow: 0 0 0 1px var(--hair); }
+.book-cover .g:hover img { transform: none; }
 .book-body { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 88px); padding-top: clamp(40px, 5vw, 64px); }
 .book-text { position: sticky; top: 92px; align-self: start; }
 .question { font-size: clamp(22px, 2.3vw, 32px); font-weight: 600; line-height: 1.4; letter-spacing: .03em; }

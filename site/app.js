@@ -196,6 +196,7 @@
           </dl>
         </div>
       </header>
+      ${imgById[b.banner] ? `<figure class="book-cover"><button class="g" data-id="${b.banner}"><img src="${L(b.banner)}" width="${imgById[b.banner].w}" height="${imgById[b.banner].h}" alt="${esc(zh1)} Banner"></button></figure>` : ''}
       <div class="book-body">
         <aside class="book-text">
           ${b.question ? `<p class="question">${esc(b.question)}</p>` : ''}

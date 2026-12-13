@@ -23,6 +23,30 @@ EXTS = {'.png', '.jpg', '.jpeg', '.webp'}
 ASSET_DIRS = {'posters': 'poster', 'cards': 'card', 'covers': 'banner', 'bookmarks': 'bookmark'}
 PLATFORMS = ['aimode', 'flow', 'chatgpt', 'jimeng']
 TYPE_ORDER = ['poster', 'card', 'banner', 'bookmark']
+BANNER_PICK = {  # 單書頁封面用的橫幅（2026-12-13 Claude Code 挑：巨字與線場張力夠、圖上狀態與現況一致）
+    '01': '01-chaos-banner3a-aimode-ref9-1',
+    '02': '02-nietzsche-banner-m3-aimode-ref4-1',
+    '03': '03-time-banner-m3-flow-ref17-1',
+    '04': 'a-04-paradox-banner-1-v1',
+    '05': '05-freewill-banner-m3-aimode-ref5-1',
+    '07': '07-grief-banner3a-chatgpt-ref6-1',
+    '08': '08-gravity-banner-m3-aimode-ref9-1',
+    '09': '09-eternity-banner-m3-flow-ref17-1',
+    '10': '10-bigpicture-banner-m3-aimode-ref7-1',
+    '11': 'a-11-calculus-banner-3-v2',
+    '12': 'a-12-shape-banner-3-v2',
+    '13': '13-executioner-banner-m3-flow-ref6-1',
+    '14': '14-reasons-banner-m3-flow-ref6-1',
+    '15': '15-profundis-banner2-aimode-ref8-1',
+    '16': 'a-16-dorian-banner-2-v2',
+    '17': '17-hat-banner2-aimode-ref8-1',
+    '18': '18-lessons-banner-m3-aimode-ref9-1',
+    '19': 'a-19-evolution-banner-1-v2',
+    '20': '20-infinity-banner-m3-aimode-ref9-1',
+    '21': '21-poincare-banner-m3-flow-ref9-1',
+    '22': '22-friendship-banner-m3-flow-ref9-1',
+    '23': '23-beauty-banner-m3-aimode-ref9-1',
+}
 
 
 def parse_book(md: Path) -> dict:
@@ -151,6 +175,9 @@ def main():
         posters = [x['id'] for x in images if x['book'] == b['no'] and x['type'] == 'poster']
         anyimg = [x['id'] for x in images if x['book'] == b['no']]
         b['cover'] = (posters or anyimg or [''])[0]
+        banners = [x['id'] for x in images if x['book'] == b['no'] and x['type'] == 'banner']
+        pick = BANNER_PICK.get(b['no'])
+        b['banner'] = pick if pick in banners else (banners or [''])[0]
     data = {'books': list(books.values()), 'images': images}
     (SITE / 'data.js').write_text(
         '// 由 prompts/tools/build_site.py 產生，請勿手改\nwindow.UR = '
