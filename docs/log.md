@@ -558,3 +558,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：使用者問作業怎麼寫。`docs/process.md`（作業步驟三）原本只寫到 12/07 階段 H，補上：二之 2「下指令」改由 image-gen Skill 自動完成；階段 I（18 本新書泛化驗證，第一輪 257 張可用 225，退件原因 UR-006）；階段 J（展示網站 https://zhi816.github.io/Unread-Read/ ）；第四節漂移表補 UR-006 三列；第五節現況與下一步重寫。同時在背景補跑 Flow（`prompts/jobs/2026-12-12-18books.tsv`）。
+
+## [2026-12-13 21:03] docs | 作業不另建 Gemini Gem，TD-002 結案
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：使用者決定不另建 Gemini Gem 補截圖（風格規則已集中在一份通用提示詞，由 image-gen Skill 每次送出，效果相同）。作業繳交內容為通用提示詞 `prompts/system-instructions.md`、展示網站 https://zhi816.github.io/Unread-Read/ 與製作流程說明 `docs/process.md`；「至少 3 種風格一致的圖片類型」與「步驟三流程說明」皆已完成，刪除 TD-002。
