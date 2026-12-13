@@ -563,3 +563,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：使用者決定不另建 Gemini Gem 補截圖（風格規則已集中在一份通用提示詞，由 image-gen Skill 每次送出，效果相同）。作業繳交內容為通用提示詞 `prompts/system-instructions.md`、展示網站 https://zhi816.github.io/Unread-Read/ 與製作流程說明 `docs/process.md`；「至少 3 種風格一致的圖片類型」與「步驟三流程說明」皆已完成，刪除 TD-002。
+
+## [2026-12-13 23:53] asset | Flow 額度重置後補跑 75 張，核對後 64 張上網站
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：依 `prompts/jobs/2026-12-12-18books.tsv` 補跑 Flow（Nano Banana 3 跑海報、學習圖卡、橫幅，Nano Banana 2.1 跑書籤），20:55 到 23:42 產出 75 張（書籤 51、學習圖卡 17、海報 6、橫幅 1），最後三張書籤因額度用完沒生成。逐字核對：書籤 51 張全部可用；學習圖卡可用 9、退件 8（04、05、10、12 知識 1 與 2、13、16、22）；海報可用 4、退件 2（02、10 的 M2 又畫成裸身人像）；橫幅 16 退件（寫實五官）。退件圖連同提示詞移到 `pic/flow/rejected/`，核對表寫在 `pic/flow/README.md` 第六輪。Flow 現有 130 / 162 有可用圖。重跑 `prompts/tools/build_site.py`，網站圖片由 524 張增為 588 張。TD-008 進度已更新。
