@@ -4,3 +4,6 @@ Thumbs.db
 
 # 私有圖片層：pic/ 是獨立的私有倉庫 zhi816/Unread-Read-pic（參考圖、候選圖、實測輸出），不進公開主倉庫
 pic/
+
+# 本機預覽設定
+.claude/launch.json

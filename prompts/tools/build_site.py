@@ -1,0 +1,163 @@
+"""產生展示網站（site/）用的縮圖與資料檔。
+
+讀 books/NN-key.md 的 yaml 與第一節、books/all-books.md 的閱讀狀態，
+掃 assets/（定稿參考圖庫）與 pic/<平台>/ 頂層（不含 rejected/），
+把每張圖轉成兩種大小的 WebP（site/img/t/ 網格用、site/img/l/ 放大用），
+再寫出 site/data.js（window.UR）。已轉過的圖會略過。
+
+用法（系統 python3 沒有 Pillow）：
+    uv run --quiet --with pillow python prompts/tools/build_site.py
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+SITE = ROOT / 'site'
+THUMB_BOX, LARGE_BOX = 640, 1400
+EXTS = {'.png', '.jpg', '.jpeg', '.webp'}
+
+ASSET_DIRS = {'posters': 'poster', 'cards': 'card', 'covers': 'banner', 'bookmarks': 'bookmark'}
+PLATFORMS = ['aimode', 'flow', 'chatgpt', 'jimeng']
+TYPE_ORDER = ['poster', 'card', 'banner', 'bookmark']
+
+
+def parse_book(md: Path) -> dict:
+    text = md.read_text(encoding='utf-8')
+    y = re.search(r'```yaml\n(.*?)```', text, re.S).group(1)
+    meta = {}
+    for line in y.splitlines():
+        m = re.match(r'^(\w+):\s*("[^"]*"|\[[^\]]*\]|[^#]*?)\s*(?:#.*)?$', line)
+        if not m:
+            continue
+        k, v = m.group(1), m.group(2).strip()
+        if v.startswith('['):
+            v = [s.strip().strip('"') for s in v.strip('[]').split(',') if s.strip()]
+        else:
+            v = v.strip('"')
+        meta[k] = v
+    sec = re.search(r'## 一、這本書在講什麼\n(.*?)\n---', text, re.S)
+    body = sec.group(1) if sec else ''
+    intro = ''
+    for para in body.strip().split('\n\n'):
+        if para.strip() and not re.match(r'^\d+\.', para.strip()):
+            intro = para.strip()
+            break
+    ideas = re.findall(r'^\d+\.\s+\*\*(.+?)\*\*', body, re.M)
+    num = meta['no'].replace('NO.', '')
+    return {
+        'no': num,
+        'key': meta.get('key', ''),
+        'slug': md.stem,
+        'zh': meta.get('zh', ''),
+        'en': meta.get('en', ''),
+        'author': meta.get('author_en', ''),
+        'year': meta.get('year', ''),
+        'subject': meta.get('subject_en', ''),
+        'color': meta.get('color', '#0A0A0A'),
+        'status': meta.get('status', 'UNREAD'),
+        'thesis': meta.get('thesis', ''),
+        'question': meta.get('question', ''),
+        'split': meta.get('split', []),
+        'intro': re.sub(r'\*\*(.+?)\*\*', r'\1', intro),
+        'ideas': ideas,
+    }
+
+
+def statuses() -> dict:
+    out = {}
+    for line in (ROOT / 'books/all-books.md').read_text(encoding='utf-8').splitlines():
+        m = re.search(r'\|\s*NO\.(\d+)\s*\|\s*(READ|UNREAD)\s*\|', line)
+        if m:
+            out[m.group(1)] = m.group(2)
+    return out
+
+
+def collect(books: dict) -> list:
+    items = []
+    for d, typ in ASSET_DIRS.items():
+        for f in sorted((ROOT / 'assets' / d).iterdir()):
+            if f.suffix.lower() in EXTS:
+                items.append((f, typ, 'archive'))
+    for plat in PLATFORMS:
+        folder = ROOT / 'pic' / plat
+        if not folder.is_dir():
+            continue
+        for f in sorted(folder.iterdir()):
+            if f.suffix.lower() not in EXTS:
+                continue
+            m = re.search(r'-(poster|card|banner|bookmark)', f.stem)
+            if m:
+                items.append((f, m.group(1), plat))
+    out = []
+    for f, typ, plat in items:
+        num = f.name.split('-')[0]
+        if num not in books:
+            continue
+        out.append({'src': f, 'book': num, 'type': typ, 'platform': plat})
+    return out
+
+
+def convert(src: Path, dst: Path, box: int, quality: int):
+    with Image.open(src) as im:
+        size = im.size
+        if dst.exists():
+            return size
+        if im.mode in ('RGBA', 'LA', 'P'):
+            im = im.convert('RGBA')
+            bg = Image.new('RGB', im.size, (255, 255, 255))
+            bg.paste(im, mask=im.split()[-1])
+            im = bg
+        else:
+            im = im.convert('RGB')
+        im.thumbnail((box, box), Image.LANCZOS)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        im.save(dst, 'WEBP', quality=quality, method=4)
+        return size
+
+
+def main():
+    st = statuses()
+    books = {}
+    for md in sorted((ROOT / 'books').glob('[0-9][0-9]-*.md')):
+        b = parse_book(md)
+        b['status'] = st.get(b['no'], b['status'])
+        books[b['no']] = b
+    images = []
+    items = collect(books)
+    for i, it in enumerate(items, 1):
+        stem = it['src'].stem
+        if it['platform'] == 'archive':
+            stem = 'a-' + stem
+        t = SITE / 'img/t' / f'{stem}.webp'
+        l = SITE / 'img/l' / f'{stem}.webp'
+        w, h = convert(it['src'], l, LARGE_BOX, 78)
+        convert(it['src'], t, THUMB_BOX, 74)
+        images.append({'id': stem, 'book': it['book'], 'type': it['type'],
+                       'platform': it['platform'], 'w': w, 'h': h})
+        if i % 50 == 0:
+            print(f'{i}/{len(items)}', flush=True)
+    images.sort(key=lambda x: (x['book'], TYPE_ORDER.index(x['type']),
+                               (['archive'] + PLATFORMS).index(x['platform']), x['id']))
+    keep = {f"{x['id']}.webp" for x in images}
+    for sub in ('t', 'l'):
+        for f in (SITE / 'img' / sub).glob('*.webp'):
+            if f.name not in keep:
+                f.unlink()
+    for b in books.values():
+        posters = [x['id'] for x in images if x['book'] == b['no'] and x['type'] == 'poster']
+        anyimg = [x['id'] for x in images if x['book'] == b['no']]
+        b['cover'] = (posters or anyimg or [''])[0]
+    data = {'books': list(books.values()), 'images': images}
+    (SITE / 'data.js').write_text(
+        '// 由 prompts/tools/build_site.py 產生，請勿手改\nwindow.UR = '
+        + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n',
+        encoding='utf-8')
+    print(f'books={len(books)} images={len(images)}')
+
+
+if __name__ == '__main__':
+    sys.exit(main())

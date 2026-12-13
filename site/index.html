@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unread / Read — 四學科藏書視覺誌</title>
+<meta name="description" content="買過的書不一定都讀完了，但每一本都值得被好好建檔。物理、數學、心理學、哲學藏書的統一風格視覺檔案。">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M9 27 23 5' stroke='%230A0A0A' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="mark" href="#top">UNREAD / READ</a>
+  <nav class="mono">
+    <a href="#index">Index</a>
+    <a href="#archive">Archive</a>
+    <a href="#method">Method</a>
+  </nav>
+</header>
+
+<main id="home">
+  <section class="hero" id="top">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <h1 class="sr">Unread / Read</h1>
+    <div class="hero-meta">
+      <p class="lede">買過的書不一定都讀完了，<br>但每一本都值得被好好建檔。</p>
+      <p class="mono hero-sub">A visual archive of books — bought, read, and not yet read.</p>
+      <dl class="hero-stats">
+        <div><dt class="mono">Books</dt><dd id="s-books">—</dd></div>
+        <div><dt class="mono">Images</dt><dd id="s-images">—</dd></div>
+        <div><dt class="mono">Read</dt><dd id="s-read">—</dd></div>
+      </dl>
+      <ul class="legend mono" id="legend"></ul>
+    </div>
+    <a class="hero-cue mono" href="#index">Scroll ↓</a>
+  </section>
+
+  <section class="block" id="index">
+    <div class="sec-head">
+      <h2><small>01</small>Index<span class="zh">書目</span></h2>
+      <div class="filters" id="index-filters"></div>
+    </div>
+    <div class="wall" id="wall"></div>
+    <div class="list" id="list" hidden></div>
+    <p class="empty mono" id="index-empty" hidden>No books match.</p>
+  </section>
+
+  <section class="block" id="archive">
+    <div class="sec-head">
+      <h2><small>02</small>Archive<span class="zh">圖庫</span></h2>
+      <div class="filters" id="archive-filters"></div>
+    </div>
+    <div class="just" id="just"></div>
+    <div class="more"><button class="mono" id="more">Load more</button></div>
+  </section>
+
+  <section class="block" id="method">
+    <div class="sec-head">
+      <h2><small>03</small>Method<span class="zh">方法</span></h2>
+      <p class="mono">One prompt · Four formats · Four disciplines</p>
+    </div>
+    <p class="statement">一份通用提示詞，加上一本書的內容、<br>同學科的參考圖，生出同一種風格。</p>
+    <p class="mono statement-en">One system prompt + one book + same-discipline references = one consistent visual language.</p>
+
+    <div class="m-grid">
+      <div class="m-block m-budget">
+        <h3 class="mono">Colour budget<span>65 / 25 / 10</span></h3>
+        <div id="budget"></div>
+        <p class="note">純白 65%、純黑 25%、單一學科色 10%。每張圖只用一種學科色，綜合總覽用電光紫。</p>
+      </div>
+      <div class="m-block m-formats">
+        <h3 class="mono">Formats<span>版式</span></h3>
+        <div class="formats" id="formats"></div>
+      </div>
+      <div class="m-block m-steps">
+        <h3 class="mono">Process<span>流程</span></h3>
+        <ol class="steps">
+          <li><span class="mono">01 / Read</span><b>讀</b><p>上網查書，寫出只含內容素材的單書筆記：概念、意象、數字、圖卡文字，不寫畫法。</p></li>
+          <li><span class="mono">02 / Compose</span><b>組</b><p>通用提示詞的指示加上單書筆記，附同學科、同類型的參考圖，不附本書自己的圖。</p></li>
+          <li><span class="mono">03 / Generate</span><b>生</b><p>送 Google AI 模式、Google Flow、ChatGPT、即夢批次生圖。</p></li>
+          <li><span class="mono">04 / Check</span><b>核</b><p>逐字核對書名、作者、編號與內文，錯的退件重跑；留下的就是這裡展示的圖。</p></li>
+        </ol>
+      </div>
+      <div class="m-block m-engines">
+        <h3 class="mono">Engines<span>生圖平台</span></h3>
+        <div class="engines" id="engines"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="foot-mark" aria-hidden="true"><span class="hollow">UNREAD</span> / READ</p>
+    <div class="foot-row mono">
+      <span>Physics · Mathematics · Psychology · Philosophy</span>
+      <a href="https://github.com/zhi816/Unread-Read" target="_blank" rel="noopener">GitHub ↗</a>
+      <span>© 2026</span>
+    </div>
+  </footer>
+</main>
+
+<main id="book" class="book" hidden></main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-top mono">
+    <span id="lb-cap"></span>
+    <button id="lb-close" aria-label="Close">Close ✕</button>
+  </div>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-nav mono">
+    <button id="lb-prev">← Prev</button>
+    <a id="lb-book" href="#"></a>
+    <button id="lb-next">Next →</button>
+  </div>
+</div>
+
+<img id="peek" alt="" aria-hidden="true">
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

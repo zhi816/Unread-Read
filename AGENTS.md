@@ -18,10 +18,11 @@
 | `AGENTS.md` | 專案總規範、目錄架構、追蹤格式與 Git 協作鐵律（全專案唯一的目錄架構說明） | 規範變更須寫日誌並經使用者確認 |
 | `README.md` | 給人看的短總覽，不重複目錄架構 | 定位或規範大改時同步 |
 | `prompts/system-instructions.md` | 唯一通用提示詞：風格、四種圖片類型骨架、學科 > 圖片類型、參考圖用法；文末列參考圖庫（150 張，不附本書自己的圖） | 每次微調須記錄版本與原因 |
-| `prompts/tools/` | 輔助腳本（書籤三聯圖切單條、選片匯出與分類；舊腳本待 TD-009 取代） | 路徑或流程改變時同步 Skill |
+| `prompts/tools/` | 輔助腳本（書籤三聯圖切單條、選片匯出與分類；舊腳本待 TD-009 取代）；`build_site.py` 產生展示網站的縮圖與 `site/data.js` | 路徑或流程改變時同步 Skill |
 | `books/all-books.md` | 唯一書單：全部藏書、英文書名、作者、編號 `NO.XX`、閱讀狀態 | 依實際購書與閱讀狀態更新 |
 | `books/NN-key.md` | 單書內容 md（只寫內容，不寫畫法），由 book-analysis Skill 寫出 | 要改格式先改 Skill，再照 Skill 套用 |
 | `assets/` | 定稿成品，也是參考圖庫：`posters/`（2:3）、`cards/`（3:4）、`covers/`（16:9 橫幅）、`bookmarks/`（三張並排書籤） | 只收使用者選定的圖 |
+| `site/` | 展示網站（靜態，可本機雙擊開啟）：`index.html`、`style.css`、`app.js`；`data.js` 與 `img/`（網頁用 WebP）由 `prompts/tools/build_site.py` 從單書 md、`books/all-books.md`、`assets/` 與 `pic/<平台>/` 頂層產生，不手改 | 加書、加圖或改閱讀狀態後重跑 `build_site.py` |
 | `docs/process.md` | 製作流程說明（作業步驟三）：Agent 組成、下指令方式、風格修正過程 | 流程有重大改變時補充 |
 | `docs/log.md` | 操作歷史紀錄（只追加，不刪改） | 寫入前先執行 `log_time.py`，寫完即提交 |
 | `docs/issues.md` | 問題與風格漂移追蹤清單（`UR-NNN`） | 就地改狀態，不得刪除條目 |

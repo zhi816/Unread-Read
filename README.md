@@ -18,6 +18,7 @@
 
 ## 從哪裡看起
 
+- 展示網站：[`site/index.html`](site/index.html)（書目、圖庫、方法與單書頁）
 - 通用提示詞：[`prompts/system-instructions.md`](prompts/system-instructions.md)
 - 製作流程說明：[`docs/process.md`](docs/process.md)
 - 書單：[`books/all-books.md`](books/all-books.md)
