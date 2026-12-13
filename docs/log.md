@@ -534,3 +534,12 @@
   - 依使用者提議，單書頁封面改成可切換同一本書的全部橫幅：預設顯示 `BANNER_PICK` 挑的那張，其餘依圖庫順序排在後面。
   - 圖下一列細線段標示第幾張（目前這張用學科色），左右箭頭與「03 / 11 — 平台」計數；不自動輪播。手機可左右滑，電腦可按鍵盤左右鍵；封面框固定 16:9，換圖淡入淡出，版面不跳動；點圖放大。
   - 改 `site/app.js`、`site/style.css`；桌機與手機版已預覽，主控台無錯誤。
+
+## [2026-12-13 20:42] update | 展示網站上線 GitHub Pages
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：
+  - 使用者問過自訂網址：只用 GitHub Pages 一定帶 `github.io`，要拿掉得自購網域（`unreadread.com` 等 5 個名稱 2026-12-13 查詢時未被註冊），免費替代是 Cloudflare Pages 的 `pages.dev`；使用者決定先用 GitHub Pages。
+  - 開啟主倉庫 GitHub Pages（來源為 GitHub Actions），新增 `.github/workflows/pages.yml`：`site/` 或本檔有變動推送到 main 時，只發布 `site/` 資料夾。部署元件已用目前的主版本（checkout v7、configure-pages v6、upload-pages-artifact v5、deploy-pages v5），兩次部署皆成功。
+  - 公開網址 https://zhi816.github.io/Unread-Read/ 已實際開啟確認：22 本書、524 張圖載入正常，無壞圖、主控台無錯誤。README 與 `AGENTS.md` 補上網址與發布方式。
+  - 完成並刪除 TD-003（本機雙擊開啟靠相對路徑、不用 fetch，未另在實體瀏覽器測試）；TD-008、TD-010 的網站參照改為網址。
