@@ -400,7 +400,7 @@
       const meta = $('.hero-meta').getBoundingClientRect();
       const top = meta.bottom - r.top + (W < 700 ? 28 : 40);
       const base = H - m - (W < 700 ? 40 : 34);
-      fs = Math.min((W - 2 * m) / w100 * 100 * 0.995, (base - top) / 1.56);
+      fs = Math.min((W - 2 * m) / w100 * 100 * 0.995, H * 0.255, (base - top) / 1.56);
       font = `700 ${fs}px ${fam}`;
       tx0 = m - fs * 0.04;
       y2 = base;
