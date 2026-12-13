@@ -543,3 +543,8 @@
   - 開啟主倉庫 GitHub Pages（來源為 GitHub Actions），新增 `.github/workflows/pages.yml`：`site/` 或本檔有變動推送到 main 時，只發布 `site/` 資料夾。部署元件已用目前的主版本（checkout v7、configure-pages v6、upload-pages-artifact v5、deploy-pages v5），兩次部署皆成功。
   - 公開網址 https://zhi816.github.io/Unread-Read/ 已實際開啟確認：22 本書、524 張圖載入正常，無壞圖、主控台無錯誤。README 與 `AGENTS.md` 補上網址與發布方式。
   - 完成並刪除 TD-003（本機雙擊開啟靠相對路徑、不用 fetch，未另在實體瀏覽器測試）；TD-008、TD-010 的網站參照改為網址。
+
+## [2026-12-13 20:47] update | 拿掉「買過的書不一定都讀完了…」標語
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：依使用者指示，標語從展示網站首屏資訊框、網頁描述與 README 開頭移除；README 開頭改放線上網址，「從哪裡看起」改指向 `site/` 原始檔。首屏資訊框變小後巨字自動放大，桌機與手機版已預覽。

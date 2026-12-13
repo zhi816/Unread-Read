@@ -1,6 +1,6 @@
 # Unread / Read
 
-> **「買過的書不一定都讀完了，但每一本都值得被好好建檔。」**
+> 線上展示：<https://zhi816.github.io/Unread-Read/>
 
 `Unread / Read` 是一個結合 **統一風格 AI 圖像生成 Agent** 與 **個人四學科藏書紀錄（物理、數學、心理學、哲學）** 的專案，同時作為「第十二週作業：統一風格圖像產生的 Agent（11/24）」的企劃與提示詞資產庫。
 
@@ -18,7 +18,7 @@
 
 ## 從哪裡看起
 
-- 展示網站：<https://zhi816.github.io/Unread-Read/>（原始檔在 [`site/`](site/index.html)：書目、圖庫、方法與單書頁）
+- 展示網站原始檔：[`site/`](site/index.html)（書目、圖庫、方法與單書頁；資料與縮圖由 `prompts/tools/build_site.py` 產生）
 - 通用提示詞：[`prompts/system-instructions.md`](prompts/system-instructions.md)
 - 製作流程說明：[`docs/process.md`](docs/process.md)
 - 書單：[`books/all-books.md`](books/all-books.md)
