@@ -158,8 +158,18 @@ ol, ul { list-style: none; }
 .facts dt { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
 .facts dd { font-size: 13px; margin-top: 4px; display: flex; align-items: center; min-height: 22px; }
 .book-cover { margin-top: clamp(28px, 3.5vw, 48px); }
-.book-cover img { width: 100%; height: auto; box-shadow: 0 0 0 1px var(--hair); }
-.book-cover .g:hover img { transform: none; }
+.cover-stage { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--paper); box-shadow: 0 0 0 1px var(--hair); cursor: zoom-in; }
+.book-cover .cover-stage img { width: 100%; height: 100%; object-fit: contain; box-shadow: none; transition: opacity .3s; }
+.book-cover .cover-stage:hover img { transform: none; }
+.cover-stage img.fade { opacity: 0; }
+.cover-nav { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.cv-step { font-size: 15px; line-height: 1; padding: 6px 4px; }
+.cv-step:hover { color: var(--c); }
+.cv-dots { flex: 1; display: flex; gap: 4px; }
+.cv-dots button { flex: 1; max-width: 56px; height: 14px; background: linear-gradient(var(--hair), var(--hair)) center / 100% 2px no-repeat; }
+.cv-dots button:hover { background-image: linear-gradient(var(--ink), var(--ink)); }
+.cv-dots button.on { background-image: linear-gradient(var(--c), var(--c)); background-size: 100% 3px; }
+.cv-count { white-space: nowrap; }
 .book-body { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 88px); padding-top: clamp(40px, 5vw, 64px); }
 .book-text { position: sticky; top: 92px; align-self: start; }
 .question { font-size: clamp(22px, 2.3vw, 32px); font-weight: 600; line-height: 1.4; letter-spacing: .03em; }

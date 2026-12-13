@@ -164,10 +164,14 @@
 
   /* ---------- book view ---------- */
   const home = $('#home'), bookEl = $('#book');
-  let homeScroll = 0, view = 'home', bookImgs = [];
+  let homeScroll = 0, view = 'home', bookImgs = [], covers = [], coverI = 0;
   function renderBook(b) {
     const ims = imgsOf(b.no);
     bookImgs = ims;
+    const bans = ims.filter(i => i.type === 'banner');
+    const first = bans.find(i => i.id === b.banner) || bans[0];
+    covers = first ? [first, ...bans.filter(i => i !== first)] : [];
+    coverI = 0;
     const [zh1, zh2] = zhMain(b);
     const k = books.indexOf(b);
     const prev = books[(k - 1 + books.length) % books.length], next = books[(k + 1) % books.length];
@@ -196,7 +200,15 @@
           </dl>
         </div>
       </header>
-      ${imgById[b.banner] ? `<figure class="book-cover"><button class="g" data-id="${b.banner}"><img src="${L(b.banner)}" width="${imgById[b.banner].w}" height="${imgById[b.banner].h}" alt="${esc(zh1)} Banner"></button></figure>` : ''}
+      ${covers.length ? `<figure class="book-cover">
+        <button class="g cover-stage" data-id="${covers[0].id}" aria-label="Open banner"><img src="${L(covers[0].id)}" alt="${esc(zh1)} Banner"></button>
+        ${covers.length > 1 ? `<figcaption class="cover-nav mono">
+          <button class="cv-step" data-d="-1" aria-label="Previous banner">←</button>
+          <span class="cv-dots">${covers.map((c, n) => `<button data-i="${n}" aria-label="Banner ${n + 1}"${n ? '' : ' class="on"'}></button>`).join('')}</span>
+          <span class="cv-count"></span>
+          <button class="cv-step" data-d="1" aria-label="Next banner">→</button>
+        </figcaption>` : ''}
+      </figure>` : ''}
       <div class="book-body">
         <aside class="book-text">
           ${b.question ? `<p class="question">${esc(b.question)}</p>` : ''}
@@ -211,8 +223,38 @@
         <a href="#/book/${next.slug}"><span class="mono">NO.${next.no} →</span><b>${esc(zhMain(next)[0])}</b></a>
       </nav>`;
     document.title = `NO.${b.no} ${zh1} — Unread / Read`;
+    updateCoverCount();
   }
+  function setCover(n) {
+    if (!covers.length) return;
+    coverI = (n + covers.length) % covers.length;
+    const c = covers[coverI], stage = $('.cover-stage', bookEl);
+    if (!stage) return;
+    const img = $('img', stage);
+    stage.dataset.id = c.id;
+    img.classList.add('fade');
+    const pre = new Image();
+    pre.onload = pre.onerror = () => { if (covers[coverI] !== c) return; img.src = pre.src; img.classList.remove('fade'); };
+    pre.src = L(c.id);
+    bookEl.querySelectorAll('.cv-dots button').forEach((d, k) => d.classList.toggle('on', k === coverI));
+    updateCoverCount();
+    [1, -1].forEach(d => { const nb = covers[(coverI + d + covers.length) % covers.length]; new Image().src = L(nb.id); });
+  }
+  function updateCoverCount() {
+    const el = $('.cv-count', bookEl); if (!el) return;
+    const pad = x => String(x).padStart(2, '0');
+    el.textContent = `${pad(coverI + 1)} / ${pad(covers.length)} — ${PLAT[covers[coverI].platform].en}`;
+  }
+  let cvx = null;
+  bookEl.addEventListener('touchstart', e => { cvx = e.target.closest('.cover-stage') ? e.touches[0].clientX : null; }, { passive: true });
+  bookEl.addEventListener('touchend', e => {
+    if (cvx === null) return;
+    const dx = e.changedTouches[0].clientX - cvx; cvx = null;
+    if (Math.abs(dx) > 40) { setCover(coverI + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+  });
   bookEl.addEventListener('click', e => {
+    const st = e.target.closest('.cv-step'); if (st) { setCover(coverI + Number(st.dataset.d)); return; }
+    const dot = e.target.closest('.cv-dots button'); if (dot) { setCover(Number(dot.dataset.i)); return; }
     const g = e.target.closest('.g'); if (!g) return;
     openLB(bookImgs, bookImgs.findIndex(i => i.id === g.dataset.id), false);
   });
@@ -278,7 +320,13 @@
   $('#lb-book').onclick = () => closeLB();
   $('#lb-stage').addEventListener('click', e => { if (e.target === e.currentTarget) closeLB(); });
   addEventListener('keydown', e => {
-    if (lb.hidden) return;
+    if (lb.hidden) {
+      if (view === 'book' && covers.length > 1 && !e.metaKey && !e.altKey && !e.ctrlKey) {
+        if (e.key === 'ArrowRight') setCover(coverI + 1);
+        else if (e.key === 'ArrowLeft') setCover(coverI - 1);
+      }
+      return;
+    }
     if (e.key === 'Escape') closeLB();
     else if (e.key === 'ArrowRight') step(1);
     else if (e.key === 'ArrowLeft') step(-1);
