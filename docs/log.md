@@ -573,3 +573,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：使用者比較三個版本後，偏好去掉標語之前的首頁版面（資訊框較高、巨字較小），但覺得舊標語太土。改用使用者選定的新標語「書架上的每一本，讀過，與還沒。」：放回 `site/index.html` 資訊框的 `.lede` 與 meta description，`site/style.css` 補回 `.lede` 樣式；`site/app.js` 巨字字級拿掉 `H * 0.255` 上限，回到當時依資訊框計算的版本；README 開頭加上新標語。
+
+## [2026-12-14 21:00] fix | 網站 CSS、JS 連結加版本號，避免瀏覽器沿用舊樣式
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：換上新標語後，瀏覽器沿用快取的舊 `style.css`（沒有 `.lede` 樣式），標語變成 15px、字重 400，看起來比舊版細又小。`site/index.html` 的 `style.css`、`data.js`、`app.js` 連結加上 `?v=20261214`；之後改 CSS 或 JS 時要一起改這個版本號。
