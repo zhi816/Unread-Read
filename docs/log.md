@@ -583,3 +583,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：提交另一個對話在 2026-12-14 完成的優化（使用者確認提交）：`aimode_grab.js`、`chatgpt_gen.js` 連線前先呼叫 `~/.claude/skills/subagent-dispatch/scripts/lib/chrome-lease.js`，專用 Chrome 沒開就自動在背景開、閒置約 45 秒後正常關閉；`SKILL.md` 補上說明。修改時留下的 `.bak-20261214` 備份檔不提交。
+
+## [2026-12-14 21:09] update | 首頁書目封面統一成 2:3，改用使用者選定的海報
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：首頁卡片框是 2:3，但 7 本書（01、13、14、17、21、22、23）的封面是 AI 模式的 3:4 海報，顯得比較矮。`prompts/tools/build_site.py` 改成封面優先取 2:3 海報，並新增 `COVER_PICK`：使用者在本機選封面網頁從 93 張 2:3 海報中選定 22 本的封面（改了 13 本）。`site/style.css` 讓卡片圖片以 `object-fit: cover` 填滿框（部分舊海報比例 0.671，裁切不到 1%），22 張卡片尺寸完全一致；CSS、JS 版本號改為 `20261214c`。選封面網頁只在本機使用，未提交。

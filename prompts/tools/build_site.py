@@ -23,6 +23,30 @@ EXTS = {'.png', '.jpg', '.jpeg', '.webp'}
 ASSET_DIRS = {'posters': 'poster', 'cards': 'card', 'covers': 'banner', 'bookmarks': 'bookmark'}
 PLATFORMS = ['aimode', 'flow', 'chatgpt', 'jimeng']
 TYPE_ORDER = ['poster', 'card', 'banner', 'bookmark']
+COVER_PICK = {  # 首頁書目封面的指定海報（2:3，2026-12-14 使用者在選封面網頁選定）；沒列或檔案不在的書自動取第一張 2:3 海報
+    '01': '01-chaos-poster4b-jimeng-ref5-1',
+    '02': '02-nietzsche-poster-m1-flow-ref11-1',
+    '03': 'a-03-time-poster-7-v1',
+    '04': 'a-04-paradox-poster-2-v2',
+    '05': 'a-05-freewill-poster-7-v1',
+    '07': '07-grief-poster-flow-ref8-1',
+    '08': '08-gravity-poster-m1-flow-ref13-1',
+    '09': 'a-09-eternity-poster-2-v2',
+    '10': '10-bigpicture-poster-m1-flow-ref11-1',
+    '11': 'a-11-calculus-poster-3-v2',
+    '12': '12-shape-poster-m1-flow-ref6-1',
+    '13': '13-executioner-poster-m2-flow-ref6-1',
+    '14': '14-reasons-poster-m1-flow-ref6-1',
+    '15': 'a-15-profundis-poster-1-v2',
+    '16': '16-dorian-poster-m2-flow-ref7-1',
+    '17': '17-hat-poster4c-flow-ref6-1',
+    '18': 'a-18-lessons-poster-2-v2',
+    '19': '19-evolution-poster-m1-flow-ref13-1',
+    '20': 'a-20-infinity-poster-2-v2',
+    '21': '21-poincare-poster-m1-flow-ref7-1',
+    '22': '22-friendship-poster-m1-flow-ref7-1',
+    '23': '23-beauty-poster-m1-flow-ref7-1',
+}
 BANNER_PICK = {  # 單書頁封面用的橫幅（2026-12-13 Claude Code 挑：巨字與線場張力夠、圖上狀態與現況一致）
     '01': '01-chaos-banner3a-aimode-ref9-1',
     '02': '02-nietzsche-banner-m3-aimode-ref4-1',
@@ -172,9 +196,13 @@ def main():
             if f.name not in keep:
                 f.unlink()
     for b in books.values():
-        posters = [x['id'] for x in images if x['book'] == b['no'] and x['type'] == 'poster']
+        posters = [x for x in images if x['book'] == b['no'] and x['type'] == 'poster']
         anyimg = [x['id'] for x in images if x['book'] == b['no']]
-        b['cover'] = (posters or anyimg or [''])[0]
+        # 首頁書目卡片框是 2:3：優先用 2:3 的海報當封面，避免 3:4 的海報顯得比較矮
+        exact = [x['id'] for x in posters if abs(x['w'] / x['h'] - 2 / 3) < 0.01]
+        b['cover'] = (exact or [x['id'] for x in posters] or anyimg or [''])[0]
+        if COVER_PICK.get(b['no']) in exact:
+            b['cover'] = COVER_PICK[b['no']]
         banners = [x['id'] for x in images if x['book'] == b['no'] and x['type'] == 'banner']
         pick = BANNER_PICK.get(b['no'])
         b['banner'] = pick if pick in banners else (banners or [''])[0]
