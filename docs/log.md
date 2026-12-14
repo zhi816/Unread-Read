@@ -593,3 +593,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：使用者在 Windows 上看網站覺得哪裡怪。原因是 Windows 沒有 Helvetica Neue、蘋方、SF Mono／Menlo，改用 Arial、微軟正黑體、Consolas 顯示，巨字差異最明顯。新增 `site/fonts/`：TeX Gyre Heros 一般與粗體（Helvetica 複刻，GUST Font License，從 CTAN 下載並轉成 woff2）、DejaVu Sans Mono 拉丁字子集（Menlo 的原型，DejaVu 授權，取自官方 GitHub 2.37 版），附授權檔。`style.css` 的字型順序把它們排在 Mac 字型之後（加 `unicode-range`，Mac 不會下載）；中文接 Google Fonts 的 Noto Sans TC；`app.js` 畫巨字前先 `document.fonts.load`。用拿掉 Mac 字型的模擬版確認 Windows 外觀與 Mac 幾乎一致。CSS、JS 版本號改為 `20261214d`。AGENTS.md 的 `site/` 一列補上「改字型或版面時要一併確認 Windows」與版本號規則（使用者要求以後都要考慮這個情況）。
+
+## [2026-12-14 21:33] fix | 首頁在大螢幕上等比放大，比例與 Mac 一致
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：使用者在 Windows（1920×1080、縮放 100%）上覺得巨字比較大。原因不是字型：巨字依畫面高度計算，資訊框與標題列卻是固定尺寸，畫面越大巨字越顯得大（1860×975 時巨字約佔畫面高度 27%，Mac 1512×860 約 23.5%）。使用者選「整體等比放大」：`app.js` 依畫面大小算出縮放係數 `--k`（以 1440×860 為準，最小 1、最大 1.6，手機寬度不變），資訊框、標題列、Scroll 以 `transform: scale` 放大，巨字上下間距也乘 k。實測 1860×975 時巨字佔畫面高度 23.8%，資訊框與畫面高度比和 1512×860 完全相同。CSS、JS 版本號改為 `20261214e`。

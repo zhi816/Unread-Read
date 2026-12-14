@@ -394,12 +394,15 @@
       cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
       vals = new Float32Array((cols + 1) * (rows + 1));
       const m = Math.max(20, Math.min(W * 0.04, 64));
+      // 大螢幕等比放大（以 1440×860 的畫面為準）：資訊框等元素放大 k 倍，巨字的上下間距也乘 k
+      const k = W < 700 ? 1 : Math.min(1.6, Math.max(1, Math.min(W / 1440, H / 860)));
+      document.documentElement.style.setProperty('--k', k.toFixed(4));
       const fam = '"Helvetica Neue", Helvetica, "UR Heros", Arial, sans-serif';
       ctx.font = `700 100px ${fam}`;
       const w100 = ctx.measureText('UNREAD').width;
       const meta = $('.hero-meta').getBoundingClientRect();
-      const top = meta.bottom - r.top + (W < 700 ? 28 : 40);
-      const base = H - m - (W < 700 ? 40 : 34);
+      const top = meta.bottom - r.top + (W < 700 ? 28 : 40 * k);
+      const base = H - m - (W < 700 ? 40 : 34 * k);
       fs = Math.min((W - 2 * m) / w100 * 100 * 0.995, (base - top) / 1.56);
       font = `700 ${fs}px ${fam}`;
       tx0 = m - fs * 0.04;
