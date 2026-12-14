@@ -394,7 +394,7 @@
       cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
       vals = new Float32Array((cols + 1) * (rows + 1));
       const m = Math.max(20, Math.min(W * 0.04, 64));
-      const fam = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+      const fam = '"Helvetica Neue", Helvetica, "UR Heros", Arial, sans-serif';
       ctx.font = `700 100px ${fam}`;
       const w100 = ctx.measureText('UNREAD').width;
       const meta = $('.hero-meta').getBoundingClientRect();
@@ -494,7 +494,8 @@
     let rt = 0;
     addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(redraw, 120); });
     const start = () => { redraw(); kick(); };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+    // 畫布不會觸發網頁字型下載：先載入巨字字型（Windows 用 UR Heros），再開始畫
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 100px "UR Heros"', 'UNREAD'), document.fonts.ready]).then(start, start); else start();
     return {
       pause() { paused = true; },
       resume() { paused = document.hidden; if (!W) redraw(); kick(); },

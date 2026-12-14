@@ -588,3 +588,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：首頁卡片框是 2:3，但 7 本書（01、13、14、17、21、22、23）的封面是 AI 模式的 3:4 海報，顯得比較矮。`prompts/tools/build_site.py` 改成封面優先取 2:3 海報，並新增 `COVER_PICK`：使用者在本機選封面網頁從 93 張 2:3 海報中選定 22 本的封面（改了 13 本）。`site/style.css` 讓卡片圖片以 `object-fit: cover` 填滿框（部分舊海報比例 0.671，裁切不到 1%），22 張卡片尺寸完全一致；CSS、JS 版本號改為 `20261214c`。選封面網頁只在本機使用，未提交。
+
+## [2026-12-14 21:27] fix | 網站在 Windows 上改用網頁字型，外觀與 Mac 一致
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：使用者在 Windows 上看網站覺得哪裡怪。原因是 Windows 沒有 Helvetica Neue、蘋方、SF Mono／Menlo，改用 Arial、微軟正黑體、Consolas 顯示，巨字差異最明顯。新增 `site/fonts/`：TeX Gyre Heros 一般與粗體（Helvetica 複刻，GUST Font License，從 CTAN 下載並轉成 woff2）、DejaVu Sans Mono 拉丁字子集（Menlo 的原型，DejaVu 授權，取自官方 GitHub 2.37 版），附授權檔。`style.css` 的字型順序把它們排在 Mac 字型之後（加 `unicode-range`，Mac 不會下載）；中文接 Google Fonts 的 Noto Sans TC；`app.js` 畫巨字前先 `document.fonts.load`。用拿掉 Mac 字型的模擬版確認 Windows 外觀與 Mac 幾乎一致。CSS、JS 版本號改為 `20261214d`。AGENTS.md 的 `site/` 一列補上「改字型或版面時要一併確認 Windows」與版本號規則（使用者要求以後都要考慮這個情況）。

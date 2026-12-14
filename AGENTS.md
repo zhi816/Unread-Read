@@ -22,7 +22,7 @@
 | `books/all-books.md` | 唯一書單：全部藏書、英文書名、作者、編號 `NO.XX`、閱讀狀態 | 依實際購書與閱讀狀態更新 |
 | `books/NN-key.md` | 單書內容 md（只寫內容，不寫畫法），由 book-analysis Skill 寫出 | 要改格式先改 Skill，再照 Skill 套用 |
 | `assets/` | 定稿成品，也是參考圖庫：`posters/`（2:3）、`cards/`（3:4）、`covers/`（16:9 橫幅）、`bookmarks/`（三張並排書籤） | 只收使用者選定的圖 |
-| `site/` | 展示網站（靜態，可本機雙擊開啟）：`index.html`、`style.css`、`app.js`；`data.js` 與 `img/`（網頁用 WebP）由 `prompts/tools/build_site.py` 從單書 md、`books/all-books.md`、`assets/` 與 `pic/<平台>/` 頂層產生，不手改 | 加書、加圖或改閱讀狀態後重跑 `build_site.py`；推送後由 `.github/workflows/pages.yml` 自動發布到 https://zhi816.github.io/Unread-Read/ |
+| `site/` | 展示網站（靜態，可本機雙擊開啟）：`index.html`、`style.css`、`app.js`；`data.js` 與 `img/`（網頁用 WebP）由 `prompts/tools/build_site.py` 從單書 md、`books/all-books.md`、`assets/` 與 `pic/<平台>/` 頂層產生，不手改 | 加書、加圖或改閱讀狀態後重跑 `build_site.py`；推送後由 `.github/workflows/pages.yml` 自動發布到 https://zhi816.github.io/Unread-Read/；改字型或版面時要一併確認 Windows 的顯示（Mac 字型之後接 `site/fonts/` 的網頁字型與 Noto Sans TC），改 CSS、JS 要同步更新 `index.html` 的 `?v=` 版本號 |
 | `docs/process.md` | 製作流程說明（作業步驟三）：Agent 組成、下指令方式、風格修正過程 | 流程有重大改變時補充 |
 | `docs/log.md` | 操作歷史紀錄（只追加，不刪改） | 寫入前先執行 `log_time.py`，寫完即提交 |
 | `docs/issues.md` | 問題與風格漂移追蹤清單（`UR-NNN`） | 就地改狀態，不得刪除條目 |
