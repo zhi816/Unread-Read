@@ -57,6 +57,8 @@ python3 .agents/skills/image-gen/scripts/gen.py run flow   <暫存>/jobs.tsv > <
 | Flow | 9337 | 海報、圖卡、橫幅用 Nano Banana 3（2026-12-12 Flow 已無 Pro），書籤用 Nano Banana 2.1（才有 1:4）。每本書第一張開新專案。可用環境變數 `MODEL` 改模型。 |
 | ChatGPT | 9339 | 免費方案附件有額度，用完會顯示「上傳失敗」，要等數小時到一天才解除。 |
 
+專用 Chrome（9336、9337、9339 等）不必先手動開：`gen.py` 呼叫的腳本需要時會在背景自己開，用完閒置約 45 秒後正常關閉，登入狀態保留（2026-12-14 起，共用模組 `~/.claude/skills/subagent-dispatch/scripts/lib/chrome-lease.js`）。`aimode.js --keep-tab` 留下的分頁保留 30 分鐘給 `aimode_grab.js`。想先開好：`node ~/.claude/skills/subagent-dispatch/scripts/lib/chrome-lease.js ensure 9339`。第一次登入仍由使用者在該視窗自己做。
+
 ## 步驟三：逐字核對
 
 一張一張打開看（不要只看縮圖），對照單書 md：

@@ -578,3 +578,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：換上新標語後，瀏覽器沿用快取的舊 `style.css`（沒有 `.lede` 樣式），標語變成 15px、字重 400，看起來比舊版細又小。`site/index.html` 的 `style.css`、`data.js`、`app.js` 連結加上 `?v=20261214`；之後改 CSS 或 JS 時要一起改這個版本號。
+
+## [2026-12-14 21:03] skill | image-gen 腳本改用 chrome-lease 自動開關專用 Chrome
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：提交另一個對話在 2026-12-14 完成的優化（使用者確認提交）：`aimode_grab.js`、`chatgpt_gen.js` 連線前先呼叫 `~/.claude/skills/subagent-dispatch/scripts/lib/chrome-lease.js`，專用 Chrome 沒開就自動在背景開、閒置約 45 秒後正常關閉；`SKILL.md` 補上說明。修改時留下的 `.bak-20261214` 備份檔不提交。

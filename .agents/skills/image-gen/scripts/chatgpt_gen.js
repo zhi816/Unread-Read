@@ -1,7 +1,9 @@
 // node gen.js <prompt.md> <refs.txt(abs paths)> <out.png>
 const fs=require('fs');
 const { chromium } = require(process.env.HOME + '/.claude/skills/subagent-dispatch/scripts/gemini-web/node_modules/playwright-core');
+const lease = require(process.env.HOME + '/.claude/skills/subagent-dispatch/scripts/lib/chrome-lease'); // 專用 Chrome 沒開就自動開、閒置自動關（2026-12-14）
 (async()=>{const [pf,rf,out]=process.argv.slice(2);
+await lease.acquire('http://127.0.0.1:9339');
 const b=await chromium.connectOverCDP('http://127.0.0.1:9339');const ctx=b.contexts()[0];
 const p=ctx.pages().find(p=>p.url().includes('chatgpt'))||ctx.pages()[0];
 await p.goto('https://chatgpt.com/',{waitUntil:'domcontentloaded'}); await p.waitForTimeout(6000);
