@@ -17,14 +17,14 @@
 | 七堂極簡物理課 | Seven Brief Lessons on Physics | Carlo Rovelli | NO.18 | READ |  |
 | 物理學的進化 | The Evolution of Physics | Albert Einstein、Leopold Infeld | NO.19 | UNREAD |  |
 | 從一到無窮大 | One Two Three... Infinity | George Gamow | NO.20 | READ | 買了兩個版本（當當平裝、化學工業出版社精裝彩圖版）；前半講數數與無窮，也可歸數學 |
-| 島上尋星 | | Alan Lightman |  | READ | 尚未做圖；萊特曼宇宙三部曲 |
-| 偶然的宇宙 | | Alan Lightman |  | READ | 尚未做圖；萊特曼宇宙三部曲 |
-| 宇宙的無限與虛無 | | Alan Lightman |  | READ | 尚未做圖；萊特曼宇宙三部曲 |
-| 共時性：因果的量子本性 | | Paul Halpern |  | READ | 尚未做圖 |
-| 把宇宙作為方法：天體物理學家寫給所有人的101封信 | | Neil deGrasse Tyson |  | UNREAD | 尚未做圖 |
-| 群星的法則：普林斯頓天文學家的宇宙通識課 | | Jo Dunkley |  | UNREAD | 尚未做圖 |
-| 虛無：從絕對零度到宇宙中被遺忘的角落 | | Jeremy Webb 編 |  | READ | 尚未做圖 |
-| 直到時間的盡頭 | | Brian Greene |  | READ | 尚未做圖 |
+| 島上尋星 | Searching for Stars on an Island in Maine | Alan Lightman | NO.24 | READ | 萊特曼宇宙三部曲 |
+| 偶然的宇宙 | The Accidental Universe | Alan Lightman | NO.25 | READ | 萊特曼宇宙三部曲 |
+| 宇宙的無限與虛無 | Probable Impossibilities | Alan Lightman | NO.26 | READ | 萊特曼宇宙三部曲 |
+| 共時性：因果的量子本性 | Synchronicity | Paul Halpern | NO.27 | READ | |
+| 把宇宙作為方法：天體物理學家寫給所有人的101封信 | Letters from an Astrophysicist | Neil deGrasse Tyson | NO.28 | UNREAD | |
+| 群星的法則：普林斯頓天文學家的宇宙通識課 | Our Universe: An Astronomer's Guide | Jo Dunkley | NO.29 | UNREAD | |
+| 虛無：從絕對零度到宇宙中被遺忘的角落 | Nothing: From Absolute Zero to Cosmic Oblivion | Jeremy Webb 編 | NO.30 | READ | |
+| 直到時間的盡頭 | Until the End of Time | Brian Greene | NO.31 | READ | |
 
 ## 數學 Mathematics
 
@@ -35,12 +35,12 @@
 | 幾何學的力量 | Shape | Jordan Ellenberg | NO.12 | UNREAD | 書單誤寫作者為斯托加茲 |
 | 微積分的人生哲學 | The Calculus of Friendship | Steven Strogatz | NO.22 | READ |  |
 | 數學之美（第3版） | 第三版 | 吳軍 | NO.23 | READ |  |
-| 數學與生活（修訂版） | | 遠山啟 |  | UNREAD | 尚未做圖；原書《數學入門》上下冊 |
+| 數學與生活（修訂版） | Introduction to Mathematics | 遠山啟 | NO.32 | UNREAD | 原書《數學入門》上下冊 |
 | 龐加萊猜想：追尋宇宙的形狀 | 100年の難問はなぜ解けたのか | 春日真人（Masato Kasuga） | NO.21 | UNREAD | 改編自 NHK 紀錄片 |
-| 機器學習的數學基礎 | | Marc Peter Deisenroth 等 |  | READ | 尚未做圖 |
-| 微積分之屠龍寶刀 | | Colin Adams、Joel Hass、Abigail Thompson |  | READ | 尚未做圖；微積分寶刀系列，口語化 |
-| 微積分之倚天寶劍 | | Colin Adams、Joel Hass、Abigail Thompson |  | READ | 尚未做圖；微積分寶刀系列，口語化 |
-| 普林斯頓微積分讀本 | | Adrian Banner |  | UNREAD | 尚未做圖 |
+| 機器學習的數學基礎 | Mathematics for Machine Learning | Marc Peter Deisenroth 等 | NO.33 | READ | |
+| 微積分之屠龍寶刀 | How to Ace Calculus: The Streetwise Guide | Colin Adams、Joel Hass、Abigail Thompson | NO.34 | READ | 微積分寶刀系列，口語化 |
+| 微積分之倚天寶劍 | How to Ace the Rest of Calculus | Colin Adams、Joel Hass、Abigail Thompson | NO.35 | READ | 微積分寶刀系列，口語化 |
+| 普林斯頓微積分讀本 | The Calculus Lifesaver | Adrian Banner | NO.36 | UNREAD | |
 
 ## 心理學 Psychology
 
@@ -50,15 +50,15 @@
 | 愛情劊子手 | Love's Executioner | Irvin D. Yalom | NO.13 | READ |  |
 | 活下去的理由 | Reasons to Stay Alive | Matt Haig | NO.14 | UNREAD | 十週年紀念版 |
 | 錯把妻子當帽子 | The Man Who Mistook His Wife for a Hat | Oliver Sacks | NO.17 | READ |  |
-| 模糊的喪失 | | Pauline Boss |  | UNREAD | 尚未做圖 |
-| 在生命最深處與人相遇 | | Ruthellen Josselson |  | UNREAD | 尚未做圖；寫亞隆的心理治療 |
-| 瘋癲羅曼史：關於情感和欲望的11個心理怪談 | | Frank Tallis |  | UNREAD | 尚未做圖 |
-| 診療椅上的謊言 | | Irvin D. Yalom |  | READ | 尚未做圖 |
-| 媽媽及生命的意義 | | Irvin D. Yalom |  | UNREAD | 尚未做圖 |
-| 日常生活的心理分析 | | Sigmund Freud |  | READ | 尚未做圖 |
-| 弗洛伊德論抑鬱 | | Sigmund Freud |  | READ | 尚未做圖 |
-| 頓悟時刻 | | Gabor Csepregi |  | UNREAD | 尚未做圖 |
-| 心智：大腦的預測與意識 | | E. Bruce Goldstein |  | UNREAD | 尚未做圖 |
+| 模糊的喪失 | Ambiguous Loss | Pauline Boss | NO.37 | UNREAD | |
+| 在生命最深處與人相遇 | Irvin D. Yalom: On Psychotherapy and the Human Condition | Ruthellen Josselson | NO.38 | UNREAD | 寫亞隆的心理治療 |
+| 瘋癲羅曼史：關於情感和欲望的11個心理怪談 | The Incurable Romantic | Frank Tallis | NO.39 | UNREAD | |
+| 診療椅上的謊言 | Lying on the Couch | Irvin D. Yalom | NO.40 | READ | |
+| 媽媽及生命的意義 | Momma and the Meaning of Life | Irvin D. Yalom | NO.41 | UNREAD | |
+| 日常生活的心理分析 | The Psychopathology of Everyday Life | Sigmund Freud | NO.42 | READ | |
+| 弗洛伊德論抑鬱 | Freud on Depression | Sigmund Freud | NO.43 | READ | |
+| 頓悟時刻 | In Vivo: A Phenomenology of Life-Defining Moments | Gabor Csepregi | NO.44 | UNREAD | |
+| 心智：大腦的預測與意識 | The Mind: Consciousness, Prediction, and the Brain | E. Bruce Goldstein | NO.45 | UNREAD | |
 
 ## 哲學 Philosophy
 
@@ -68,7 +68,7 @@
 | 大圖景 | The Big Picture | Sean Carroll | NO.10 | UNREAD | 與從永恆到此刻同買 |
 | 自深深處 | De Profundis | Oscar Wilde | NO.15 | READ | 書單備註：超級好奇的一本書 |
 | 道林・格雷的畫像 | The Picture of Dorian Gray | Oscar Wilde | NO.16 | UNREAD |  |
-| 尼采：在世紀的轉折點上 | | 周國平 |  | UNREAD | 尚未做圖 |
+| 尼采：在世紀的轉折點上 | Nietzsche: At the Turn of the Century | 周國平 | NO.46 | UNREAD | |
 
 ## 其他（不在四學科內）
 
