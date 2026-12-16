@@ -12,7 +12,9 @@ description: >-
 > - `gen.py`：排任務（plan）、組提示詞並送平台（run）、列參考圖（refs）。
 > - `aimode_grab.js`：從 AI 模式分頁抓圖。
 > - `chatgpt_gen.js`：ChatGPT 單張生圖。
-> - `build_picker.py`：重建選片網頁的縮圖與資料。
+> - `build_review.py`：產生「選圖與封面」網頁要發布的檔案（取代舊的 `build_picker.py`）。
+> - `apply_review.py`：把網頁上的否決與封面選擇套用到專案。
+> - `review/index.html`：「選圖與封面」網頁本身。
 
 ---
 
@@ -71,14 +73,17 @@ python3 .agents/skills/image-gen/scripts/gen.py run flow   <暫存>/jobs.tsv > <
 
 在 `pic/<平台>/README.md` 加一節「第 N 輪（日期）」核對表：檔名、主角、文字、問題。
 
-## 步驟四：選片網頁
+## 步驟四：選圖與封面網頁（固定網址，2026-12-16 起一律用這個）
 
-```bash
-python3 .agents/skills/image-gen/scripts/build_picker.py <選片網頁工作資料夾> --new <這輪新圖清單>
-```
+使用者在 https://claude.ai/artifact/TSWSbntvKu127KKKoMSgxD（slug `d61d57e2-b0fa-45a1-945e-81d7d38a6266`，「Unread Read 選圖與封面」）看展示網站上的每一張圖，依書、圖片類型、來源分類，自己決定否決哪些、每本書用哪張海報當封面。使用者要求之後都用這個網頁，不再另開新網頁。舊的「全平台選圖」網頁與 `build_picker.py` 不再使用。
 
-- 工作資料夾裡要有選片網頁的 `index.html`（從 artifact 下載），腳本重建 `img/` 縮圖並把圖片資料寫回 `index.html` 的 `<script id="imgdata">`。
-- 再用同一個 artifact 重新發布（網址與資料庫見記憶 picker-artifact），新圖標「新」。
+- **資料庫**：`rejects/<圖片 id>` 存在表示否決；`covers/b<書號>` 的 `img` 是選定的封面（沒有就用網站預設）。只有擁有者能寫入。
+- **更新網頁**（新圖上網站之後）：
+  1. `uv run --quiet --with pillow python prompts/tools/build_site.py`
+  2. `python3 .agents/skills/image-gen/scripts/build_review.py .review-build`：在主倉庫的 `.review-build/`（已 gitignore）寫出 `data.json`、每本書的縮圖包 `t-NN.json` 與大圖包 `l-NN.json`，最後列出 `CHANGED` 的檔案。
+  3. 只用 `publish_files` 重新發布 `CHANGED` 的檔案到同一個 slug（每次最多 256 個檔、64 MiB）。
+- **套用選擇**：用 `db_list` 讀 `rejects` 與 `covers`，存成 `{"rejects": [...], "covers": {"24": "..."}}`，再執行
+  `python3 .agents/skills/image-gen/scripts/apply_review.py <檔案>`（先加 `--dry-run` 看一次）。否決的平台圖連同提示詞移到 `pic/<平台>/rejected/`（檔名加「-使用者否決」），參考圖庫的圖移到 `pic/archive/assets-rejected/`；封面寫進 `prompts/tools/cover_pick.json`，`build_site.py` 優先採用。之後重建網站與網頁、兩個倉庫都提交推送，已套用的 `rejects` 文件可以留著（圖已不在清單裡，網頁不會顯示）。
 
 ## 步驟五：提交
 

@@ -613,3 +613,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：Flow 改用加註後的任務清單重跑：補失敗與退件的海報 12 張，逐字核對可用 7、退件 5（自編刻度 4、NO.37 第二次仍畫成裸身人體）；接著學習圖卡連續三張沒出圖，腳本判定額度用完而停止。核對表補在 `pic/flow/README.md` 第七輪補跑。整理退件時，比對腳本按檔名把 4 張重跑後可用的圖（29、33、36、39 海報）誤移進 `rejected/`，已移回並核對是新圖。網站重建為 45 本、744 張。TD-011 進度同步更新。
+
+## [2026-12-16 23:07] skill | 新增固定網址的「選圖與封面」網頁，由使用者決定否決與封面
+- **執行代理**：Claude Code
+- **模型版本**：claude-opus-5-5
+- **具體變更**：使用者要一個網頁，把展示網站上目前所有圖片分類列出，自己決定哪些否決，並自己挑每本書的封面，之後都用這個網頁不再換。發布 artifact「Unread Read 選圖與封面」（https://claude.ai/artifact/TSWSbntvKu127KKKoMSgxD），列出 45 本書、744 張圖，可依書、圖片類型、來源（參考圖庫、AI 模式、Flow、ChatGPT、即夢）與否決狀態篩選，點圖看 1400px 大圖、左右切換。選擇存在網頁資料庫（`rejects`、`covers`，只有擁有者能寫）。網頁不能載入外部圖片，所以圖片依書打包成 base64 JSON（縮圖包 `t-NN.json`、大圖包 `l-NN.json`），由新腳本 `.agents/skills/image-gen/scripts/build_review.py` 產生到主倉庫的 `.review-build/`（已 gitignore），網頁原始檔在 `scripts/review/index.html`。新腳本 `apply_review.py` 把選擇套用到專案：否決的圖移到 `pic/<平台>/rejected/` 或 `pic/archive/assets-rejected/`，封面寫進 `prompts/tools/cover_pick.json`，`prompts/tools/build_site.py` 改為優先採用（任何海報都可）。image-gen SKILL.md 步驟四改寫，舊的全平台選圖網頁與 `build_picker.py` 不再使用。

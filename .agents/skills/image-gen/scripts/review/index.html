@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unread Read 選圖與封面</title>
+<meta name="claude:search" content="Unread / Read 藏書視覺誌的選圖頁：網站上每一張圖依書、圖片類型與生圖平台分類排列，逐張標記否決，並為每本書挑一張海報當封面。白底黑字，學科色小圓點標示學科，點圖放大看細節。也叫選片頁、審圖頁、封面挑選頁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0d);--ink:light-dark(#0a0a0a,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e4e4e4,#2a2a2c);--soft:light-dark(#f4f4f4,#18181a);--rej:#d7263d;--ok:#0a0a0a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{max-width:1320px;margin:0 auto;padding:14px 16px 10px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+h1{font-size:22px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.01em}
+.stats{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.stats b{color:var(--ink);font-size:18px;margin-right:4px}
+.stats .r b{color:var(--rej)}
+#save{margin-left:auto;font-size:13px;color:var(--mute)}
+#save.err{color:var(--rej)}
+.bar{max-width:1320px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select{font:inherit;font-size:15px;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:260px}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips button{height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:var(--bg);font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sep{width:1px;height:24px;background:var(--line)}
+#note{max-width:1320px;margin:0 auto;padding:10px 16px 0;font-size:14px;color:var(--mute)}
+#note.err{color:var(--rej)}
+main{max-width:1320px;margin:0 auto;padding:8px 16px 80px}
+.book{padding:28px 0 8px;border-bottom:1px solid var(--line)}
+.bhead{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.cover{width:64px;aspect-ratio:2/3;flex:none;background:var(--soft);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.bt{flex:1}
+.bt h2{margin:0;font-size:24px;line-height:1.15;font-weight:700}
+.bt h2 .no{font-family:Inter,sans-serif;font-weight:800;margin-right:10px}
+.bt p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.coverlab{font-size:13px;color:var(--mute)}
+h3{font-size:15px;font-weight:600;margin:18px 0 8px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.grid.banner{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.grid.bookmark{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.tile{margin:0;display:flex;flex-direction:column;gap:6px}
+.pic{position:relative;display:block;width:100%;padding:0;border:0;background:var(--soft);border-radius:4px;overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:contain}
+.tile.rej .pic{outline:3px solid var(--rej);outline-offset:-3px}
+.tile.rej .pic img{opacity:.3}
+.tag{position:absolute;left:6px;top:6px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--rej);color:#fff;display:none}
+.tile.rej .tag.r{display:block}
+.tile.cov .tag.c{display:block;background:#0a0a0a;left:auto;right:6px}
+.cap{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.plat{font-size:12px;color:var(--mute);flex:1 1 100%}
+.cap button{flex:1}
+.cap button{height:32px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:13px}
+.cap .x[aria-pressed=true]{background:var(--rej);border-color:var(--rej);color:#fff}
+.cap .cv[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+#lb{position:fixed;inset:0;z-index:20;background:light-dark(rgba(255,255,255,.97),rgba(8,8,9,.97));display:grid;grid-template-rows:auto 1fr auto}
+#lb[hidden]{display:none}
+.lbtop,.lbbot{display:flex;gap:10px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+.lbtop span{flex:1;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.lbstage{display:flex;align-items:center;justify-content:center;padding:0 12px;overflow:hidden}
+.lbstage img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 0 0 1px var(--line)}
+.lbbot{justify-content:center}
+.lbbot button,.lbtop button{height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px}
+.lbbot .x[aria-pressed=true]{background:var(--rej);border-color:var(--rej);color:#fff}
+.lbbot .cv[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lbstage.rej img{outline:4px solid var(--rej)}
+@media(max-width:700px){.top{padding:10px 12px 6px;gap:4px 14px}h1{font-size:19px}.stats{font-size:13px;gap:10px}.stats b{font-size:16px}.bar{flex-wrap:nowrap;overflow-x:auto;padding:0 12px 10px;scrollbar-width:none}.bar>*{flex:none}.chips{flex-wrap:nowrap}.chips button{white-space:nowrap}select{max-width:200px}#note{padding:8px 12px 0}main{padding:4px 12px 80px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid.banner{grid-template-columns:minmax(0,1fr)}.grid.bookmark{grid-template-columns:repeat(3,minmax(0,1fr))}.bt h2{font-size:19px}#save{margin-left:0}}
+@media(prefers-reduced-motion:no-preference){.pic img{transition:opacity .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>選圖與封面</h1>
+    <div class="stats"><span><b id="s-all">—</b>張</span><span class="r"><b id="s-rej">—</b>否決</span><span><b id="s-cov">—</b>本選了封面</span></div>
+    <span id="save">連線中…</span>
+  </div>
+  <div class="bar">
+    <select id="f-book" aria-label="書"></select>
+    <div class="chips" id="f-type" role="group" aria-label="圖片類型"></div>
+    <span class="sep"></span>
+    <div class="chips" id="f-plat" role="group" aria-label="來源"></div>
+    <span class="sep"></span>
+    <div class="chips" id="f-state" role="group" aria-label="狀態"></div>
+  </div>
+</header>
+<p id="note">點圖放大；「否決」的圖之後會從網站移除，「封面」決定首頁書目卡用哪張海報。選擇會自動保存。</p>
+<main id="main"><p class="empty">載入圖片清單…</p></main>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="看大圖">
+  <div class="lbtop"><span id="lb-cap"></span><button id="lb-close">關閉 ✕</button></div>
+  <div class="lbstage" id="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lbbot">
+    <button id="lb-prev">← 上一張</button>
+    <button id="lb-x" class="x" aria-pressed="false">否決</button>
+    <button id="lb-cv" class="cv" aria-pressed="false" hidden>設為封面</button>
+    <button id="lb-next">下一張 →</button>
+  </div>
+</div>
+
+<script>
+{
+const TYPES=[['all','全部'],['poster','海報'],['card','學習圖卡'],['banner','橫幅'],['bookmark','書籤']];
+const PLATS={archive:'參考圖庫',aimode:'AI 模式',flow:'Flow',chatgpt:'ChatGPT',jimeng:'即夢'};
+const STATES=[['all','全部'],['keep','未否決'],['rej','已否決']];
+const TYPE_ZH={poster:'海報',card:'學習圖卡',banner:'橫幅',bookmark:'書籤'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let books=[],images=[],byId={},bookOf={};
+const rejects=new Set(), covers={};
+const blobs={t:{},l:{}}, packs={t:{},l:{}};
+let db=null, ready=false;
+let F={book:'all',type:'all',plat:'all',state:'all'};
+try{Object.assign(F,JSON.parse(localStorage.getItem('ur-review-f')||'{}'))}catch(e){}
+let view=[];
+
+function saveF(){try{localStorage.setItem('ur-review-f',JSON.stringify(F))}catch(e){}}
+function chips(el,list,key){
+  el.innerHTML=list.map(([v,l])=>`<button data-v="${esc(v)}" aria-pressed="${F[key]===v}">${esc(l)}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;F[key]=b.dataset.v;saveF();chips(el,list,key);render()};
+}
+function setNote(t,err){const n=$('#note');n.textContent=t;n.className=err?'err':''}
+function setSave(t,err){const s=$('#save');s.textContent=t;s.className=err?'err':''}
+
+function coverOf(no){const c=covers[no];if(c&&byId[c])return c;return (bookOf[no]||{}).cover||''}
+function stats(){
+  $('#s-all').textContent=images.length;
+  $('#s-rej').textContent=[...rejects].filter(id=>byId[id]).length;
+  $('#s-cov').textContent=`${Object.keys(covers).filter(n=>bookOf[n]).length} / ${books.length}`;
+}
+
+function pass(i){
+  if(F.book!=='all'&&i.book!==F.book)return false;
+  if(F.type!=='all'&&i.type!==F.type)return false;
+  if(F.plat!=='all'&&i.platform!==F.plat)return false;
+  if(F.state==='rej'&&!rejects.has(i.id))return false;
+  if(F.state==='keep'&&rejects.has(i.id))return false;
+  return true;
+}
+
+function tile(i){
+  const isP=i.type==='poster', src=blobs.t[i.id]||'';
+  return `<figure class="tile${rejects.has(i.id)?' rej':''}${isP&&coverOf(i.book)===i.id?' cov':''}" data-id="${esc(i.id)}">
+<button class="pic" style="aspect-ratio:${i.w}/${i.h}" aria-label="放大 ${esc(i.id)}"><img alt="" ${src?`src="${src}"`:''}><span class="tag r">否決</span><span class="tag c">封面</span></button>
+<figcaption class="cap"><span class="plat">${esc(PLATS[i.platform]||i.platform)}</span>${isP?`<button class="cv" aria-pressed="${coverOf(i.book)===i.id}" ${ready?'':'disabled'}>封面</button>`:''}<button class="x" aria-pressed="${rejects.has(i.id)}" ${ready?'':'disabled'}>${rejects.has(i.id)?'恢復':'否決'}</button></figcaption></figure>`;
+}
+
+function render(){
+  view=images.filter(pass);
+  const nos=[...new Set(view.map(i=>i.book))];
+  if(!nos.length){$('#main').innerHTML='<p class="empty">沒有符合條件的圖。</p>';stats();return}
+  $('#main').innerHTML=nos.map(no=>{
+    const b=bookOf[no]||{no,zh:''}, mine=view.filter(i=>i.book===no);
+    const all=images.filter(i=>i.book===no), nr=all.filter(i=>rejects.has(i.id)).length;
+    const cv=coverOf(no);
+    const groups=['poster','card','banner','bookmark'].map(t=>{const g=mine.filter(i=>i.type===t);return g.length?`<h3>${TYPE_ZH[t]}　${g.length}</h3><div class="grid ${t}">${g.map(tile).join('')}</div>`:''}).join('');
+    return `<section class="book" data-book="${esc(no)}"><div class="bhead"><div class="cover" data-cv="${esc(cv)}">${blobs.t[cv]?`<img alt="" src="${blobs.t[cv]}">`:''}</div><div class="bt"><h2><span class="no">NO.${esc(no)}</span>${esc(b.zh)}</h2><p><span class="dot" style="background:${esc(b.color||'#0a0a0a')}"></span>${esc(b.subject||'')}・${all.length} 張・否決 ${nr}　<span class="coverlab">${covers[no]&&byId[covers[no]]?'封面：你選的':'封面：網站預設'}</span></p></div></div>${groups}</section>`;
+  }).join('');
+  stats();observe();
+}
+
+let io=null;
+function observe(){
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);loadPack('t',e.target.dataset.book).then(()=>fill(e.target))}},{rootMargin:'1200px 0px'});
+  document.querySelectorAll('.book').forEach(s=>blobsReady('t',s.dataset.book)?fill(s):io.observe(s));
+}
+function blobsReady(size,no){return packs[size][no]==='done'}
+function loadPack(size,no){
+  if(packs[size][no]instanceof Promise||packs[size][no]==='done')return Promise.resolve(packs[size][no]);
+  const p=fetch(`${size}-${no}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+    for(const [id,b64] of Object.entries(j)){const bin=atob(b64),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);blobs[size][id]=URL.createObjectURL(new Blob([u],{type:'image/webp'}))}
+    packs[size][no]='done';
+  }).catch(e=>{packs[size][no]=null;setNote(`NO.${no} 的圖載入失敗，請重新整理。`,true)});
+  packs[size][no]=p;return p;
+}
+function fill(sec){
+  sec.querySelectorAll('.tile').forEach(t=>{const im=t.querySelector('img'),u=blobs.t[t.dataset.id];if(u&&!im.src)im.src=u});
+  const c=sec.querySelector('.cover');const u=blobs.t[c.dataset.cv];if(u&&!c.firstChild)c.innerHTML=`<img alt="" src="${u}">`;
+}
+function refreshTile(id){
+  const i=byId[id];if(!i)return;
+  document.querySelectorAll(`.tile[data-id="${CSS.escape(id)}"]`).forEach(t=>{const n=document.createElement('div');n.innerHTML=tile(i);t.replaceWith(n.firstElementChild)});
+  const sec=document.querySelector(`.book[data-book="${CSS.escape(i.book)}"]`);if(sec&&blobsReady('t',i.book))fill(sec);
+}
+function refreshBook(no){
+  const sec=document.querySelector(`.book[data-book="${CSS.escape(no)}"]`);if(!sec)return;
+  images.filter(i=>i.book===no&&i.type==='poster').forEach(i=>refreshTile(i.id));
+  const all=images.filter(i=>i.book===no), nr=all.filter(i=>rejects.has(i.id)).length, cv=coverOf(no), c=sec.querySelector('.cover');
+  c.dataset.cv=cv;c.innerHTML=blobs.t[cv]?`<img alt="" src="${blobs.t[cv]}">`:'';
+  const p=sec.querySelector('.bt p');const b=bookOf[no]||{};
+  p.innerHTML=`<span class="dot" style="background:${esc(b.color||'#0a0a0a')}"></span>${esc(b.subject||'')}・${all.length} 張・否決 ${nr}　<span class="coverlab">${covers[no]&&byId[covers[no]]?'封面：你選的':'封面：網站預設'}</span>`;
+}
+
+const queue={};
+function write(key,fn){
+  const prev=queue[key]||Promise.resolve();
+  setSave('儲存中…');
+  const p=prev.then(fn).then(()=>{if(queue[key]===p){delete queue[key];if(!Object.keys(queue).length)setSave('已儲存')}}).catch(e=>{delete queue[key];setSave('儲存失敗：'+(e&&e.code||'錯誤'),true)});
+  queue[key]=p;return p;
+}
+function toggleReject(id){
+  if(!ready)return;const i=byId[id];
+  if(rejects.has(id)){rejects.delete(id);write('r'+id,()=>db.collection('rejects').doc(id).delete())}
+  else{rejects.add(id);write('r'+id,()=>db.collection('rejects').doc(id).set({book:i.book,type:i.type,platform:i.platform,at:Date.now()}))}
+  refreshTile(id);refreshBook(i.book);stats();if(lbIdx>=0)lbShow();
+}
+function toggleCover(id){
+  if(!ready)return;const i=byId[id],no=i.book;
+  if(covers[no]===id){delete covers[no];write('c'+no,()=>db.collection('covers').doc('b'+no).delete())}
+  else{covers[no]=id;write('c'+no,()=>db.collection('covers').doc('b'+no).set({img:id,at:Date.now()}))}
+  refreshBook(no);stats();if(lbIdx>=0)lbShow();
+}
+
+$('#main').addEventListener('click',e=>{
+  const t=e.target.closest('.tile');if(!t)return;const id=t.dataset.id;
+  if(e.target.closest('.x'))return toggleReject(id);
+  if(e.target.closest('.cv'))return toggleCover(id);
+  if(e.target.closest('.pic')){lbList=view.slice();lbIdx=lbList.findIndex(i=>i.id===id);lbShow()}
+});
+
+let lbList=[],lbIdx=-1;
+async function lbShow(){
+  const i=lbList[lbIdx];if(!i)return;const lb=$('#lb');lb.hidden=false;
+  const b=bookOf[i.book]||{};
+  $('#lb-cap').textContent=`NO.${i.book} ${b.zh||''}・${TYPE_ZH[i.type]}・${PLATS[i.platform]||i.platform}・${lbIdx+1} / ${lbList.length}・${i.id}`;
+  const img=$('#lb-img');img.src=blobs.l[i.id]||blobs.t[i.id]||'';
+  $('#lb-stage').className='lbstage'+(rejects.has(i.id)?' rej':'');
+  const x=$('#lb-x');x.setAttribute('aria-pressed',rejects.has(i.id));x.textContent=rejects.has(i.id)?'恢復（X）':'否決（X）';x.disabled=!ready;
+  const cv=$('#lb-cv');cv.hidden=i.type!=='poster';cv.setAttribute('aria-pressed',coverOf(i.book)===i.id);cv.textContent=coverOf(i.book)===i.id?'是封面（C）':'設為封面（C）';cv.disabled=!ready;
+  if(!blobs.l[i.id]){await loadPack('l',i.book);if(lbList[lbIdx]===i&&blobs.l[i.id])img.src=blobs.l[i.id]}
+  const n=lbList[lbIdx+1];if(n&&n.book!==i.book)loadPack('l',n.book);
+}
+function lbMove(d){if(lbIdx<0)return;lbIdx=Math.max(0,Math.min(lbList.length-1,lbIdx+d));lbShow()}
+function lbClose(){$('#lb').hidden=true;lbIdx=-1}
+$('#lb-prev').onclick=()=>lbMove(-1);$('#lb-next').onclick=()=>lbMove(1);$('#lb-close').onclick=lbClose;
+$('#lb-x').onclick=()=>{const i=lbList[lbIdx];if(i)toggleReject(i.id)};
+$('#lb-cv').onclick=()=>{const i=lbList[lbIdx];if(i)toggleCover(i.id)};
+document.addEventListener('keydown',e=>{
+  if($('#lb').hidden)return;
+  if(e.key==='ArrowLeft')lbMove(-1);else if(e.key==='ArrowRight')lbMove(1);else if(e.key==='Escape')lbClose();
+  else if(e.key==='x'||e.key==='X'){const i=lbList[lbIdx];if(i)toggleReject(i.id)}
+  else if((e.key==='c'||e.key==='C')){const i=lbList[lbIdx];if(i&&i.type==='poster')toggleCover(i.id)}
+});
+let tx=null;$('#lb-stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('#lb-stage').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)lbMove(d<0?1:-1)});
+
+function enable(){ready=true;document.querySelectorAll('.cap button').forEach(b=>b.disabled=false);if(lbIdx>=0)lbShow()}
+
+async function connect(){
+  const timer=setTimeout(()=>setSave('還連不到資料庫，先瀏覽；選擇暫時不能保存',true),10000);
+  try{db=await window.claude.use('db')}catch(e){db=null}
+  if(!db){clearTimeout(timer);setSave('沒有資料庫，選擇無法保存',true);return}
+  let got=0;
+  const done=()=>{if(++got===2){clearTimeout(timer);setSave('已同步');enable()}};
+  let r1=false,r2=false;
+  db.collection('rejects').onSnapshot(s=>{
+    rejects.clear();s.docs.forEach(d=>rejects.add(d.id));
+    if(!s.metadata.fromCache&&!r1){r1=true;done()}
+    if(images.length)render();
+  },e=>{clearTimeout(timer);setSave('資料庫錯誤：'+e.code,true)});
+  db.collection('covers').onSnapshot(s=>{
+    for(const k in covers)delete covers[k];
+    s.docs.forEach(d=>{const v=d.data();if(v&&typeof v.img==='string')covers[d.id.replace(/^b/,'')]=v.img});
+    if(!s.metadata.fromCache&&!r2){r2=true;done()}
+    if(images.length)render();
+  },e=>{clearTimeout(timer);setSave('資料庫錯誤：'+e.code,true)});
+}
+
+fetch('data.json').then(r=>r.json()).then(d=>{
+  books=d.books;images=d.images;
+  for(const b of books)bookOf[b.no]=b;for(const i of images)byId[i.id]=i;
+  if(F.book!=='all'&&!bookOf[F.book])F.book='all';
+  const sel=$('#f-book');
+  sel.innerHTML=`<option value="all">全部的書（${books.length}）</option>`+books.map(b=>`<option value="${esc(b.no)}">NO.${esc(b.no)} ${esc(b.zh)}</option>`).join('');
+  sel.value=F.book;sel.onchange=()=>{F.book=sel.value;saveF();render()};
+  chips($('#f-type'),TYPES,'type');
+  chips($('#f-plat'),[['all','全部來源'],...Object.entries(PLATS).filter(([k])=>images.some(i=>i.platform===k))],'plat');
+  chips($('#f-state'),STATES,'state');
+  render();
+}).catch(()=>{$('#main').innerHTML='<p class="empty">圖片清單載入失敗，請重新整理。</p>'});
+if(window.claude&&window.claude.use)connect();else setSave('沒有資料庫，選擇無法保存',true);
+}
+</script>
+</body>
+</html>

@@ -73,6 +73,11 @@ BANNER_PICK = {  # 單書頁封面用的橫幅（2026-12-13 Claude Code 挑：�
 }
 
 
+# 「選圖與封面」網頁的封面選擇，由 .agents/skills/image-gen/scripts/apply_review.py 寫入
+_cp = ROOT / 'prompts/tools/cover_pick.json'
+USER_COVER = json.loads(_cp.read_text(encoding='utf-8')) if _cp.exists() else {}
+
+
 def parse_book(md: Path) -> dict:
     text = md.read_text(encoding='utf-8')
     y = re.search(r'```yaml\n(.*?)```', text, re.S).group(1)
@@ -203,6 +208,9 @@ def main():
         b['cover'] = (exact or [x['id'] for x in posters] or anyimg or [''])[0]
         if COVER_PICK.get(b['no']) in exact:
             b['cover'] = COVER_PICK[b['no']]
+        # 使用者在「選圖與封面」網頁選的封面優先（任何一張海報都可以，卡片框用 object-fit 裁切）
+        if USER_COVER.get(b['no']) in [x['id'] for x in posters]:
+            b['cover'] = USER_COVER[b['no']]
         banners = [x['id'] for x in images if x['book'] == b['no'] and x['type'] == 'banner']
         pick = BANNER_PICK.get(b['no'])
         b['banner'] = pick if pick in banners else (banners or [''])[0]

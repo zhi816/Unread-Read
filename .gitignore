@@ -7,3 +7,6 @@ pic/
 
 # 本機預覽設定
 .claude/launch.json
+
+# 選圖與封面網頁的發布檔（build_review.py 產生，約 140 MB，不進倉庫）
+.review-build/
