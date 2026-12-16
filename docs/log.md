@@ -618,3 +618,8 @@
 - **執行代理**：Claude Code
 - **模型版本**：claude-opus-5-5
 - **具體變更**：使用者要一個網頁，把展示網站上目前所有圖片分類列出，自己決定哪些否決，並自己挑每本書的封面，之後都用這個網頁不再換。發布 artifact「Unread Read 選圖與封面」（https://claude.ai/artifact/TSWSbntvKu127KKKoMSgxD），列出 45 本書、744 張圖，可依書、圖片類型、來源（參考圖庫、AI 模式、Flow、ChatGPT、即夢）與否決狀態篩選，點圖看 1400px 大圖、左右切換。選擇存在網頁資料庫（`rejects`、`covers`，只有擁有者能寫）。網頁不能載入外部圖片，所以圖片依書打包成 base64 JSON（縮圖包 `t-NN.json`、大圖包 `l-NN.json`），由新腳本 `.agents/skills/image-gen/scripts/build_review.py` 產生到主倉庫的 `.review-build/`（已 gitignore），網頁原始檔在 `scripts/review/index.html`。新腳本 `apply_review.py` 把選擇套用到專案：否決的圖移到 `pic/<平台>/rejected/` 或 `pic/archive/assets-rejected/`，封面寫進 `prompts/tools/cover_pick.json`，`prompts/tools/build_site.py` 改為優先採用（任何海報都可）。image-gen SKILL.md 步驟四改寫，舊的全平台選圖網頁與 `build_picker.py` 不再使用。
+
+## [2026-12-16 23:07] update | 主頁等高線的重點線改為輪流使用書目的四個學科色
+- **執行代理**：Claude Code（Claude Duet 執行緒）
+- **模型版本**：（依執行平台規定不寫入檔案）
+- **具體變更**：使用者反映主頁等高線是電光紫，與書目的學科色對不上。`site/app.js` 的 hero 等高線原本只有一條重點線用 `ARC.color`（`#8843DB`），改成直接取 `SUBJECTS` 的四個學科色（物理、數學、心理學、哲學）輪流：每色停留 4 秒，再用 0.9 秒漸變到下一色，同一時間只有一種顏色，維持「每張圖只用一種學科色」。滑過圖例仍固定為該學科色，離開後恢復輪流；系統設定減少動態時，每次載入固定隨機一色。`ARC` 仍保留給色彩預算表與找不到學科時的備用色。`index.html` 的 `app.js?v=` 改為 `20261216a`。先放在分支 `claude/contour-book-colors`，使用者確認後合併進 main。
