@@ -383,7 +383,19 @@
     const ACC = LEVELS.findIndex(v => v > 0.05);
     let W = 0, H = 0, dpr = 1, cell = 9, cols = 0, rows = 0, vals = null;
     let font = '', fs = 0, tx0 = 0, y1 = 0, y2 = 0;
-    let accent = ARC.color, onScreen = true, paused = false, raf = 0, last = 0;
+    let pinned = null, onScreen = true, paused = false, raf = 0, last = 0;
+    // 重點等高線輪流換成書目的四個學科色：每色停留 HOLD 毫秒，再用 FADE 毫秒漸變到下一色；
+    // 一次只有一種顏色，維持「每張圖只用一種學科色」的規則。滑過圖例時固定為該學科色。
+    const HOLD = 4000, FADE = 900, CYC = SUBJECTS.map(s => s.color);
+    const CYC_RGB = CYC.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+    const still = Math.floor(Math.random() * CYC.length); // 減少動態時：每次載入固定一色
+    function cycleColor(t) {
+      if (reduce) return CYC[still];
+      const n = CYC.length, k = Math.floor(t / (HOLD + FADE)), f = t - k * (HOLD + FADE);
+      if (f < HOLD) return CYC[k % n];
+      const a = CYC_RGB[k % n], b = CYC_RGB[(k + 1) % n], u = (f - HOLD) / FADE, e = u * u * (3 - 2 * u);
+      return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * e)).join(',')})`;
+    }
     const mouse = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 };
 
     function layout() {
@@ -454,7 +466,7 @@
       ctx.lineCap = 'round';
       for (let k = 0; k < LEVELS.length; k++) {
         ctx.beginPath(); march(LEVELS[k]);
-        if (k === ACC) { ctx.strokeStyle = accent; ctx.lineWidth = 1.8; }
+        if (k === ACC) { ctx.strokeStyle = pinned || cycleColor(t); ctx.lineWidth = 1.8; }
         else { ctx.strokeStyle = INK; ctx.lineWidth = 0.8; }
         ctx.stroke();
       }
@@ -487,9 +499,9 @@
     });
     hero.addEventListener('pointerleave', () => { mouse.ta = 0; });
     $('#legend').addEventListener('mouseover', e => {
-      const li = e.target.closest('li'); accent = li ? li.dataset.color : ARC.color; if (reduce) draw(0);
+      const li = e.target.closest('li'); pinned = li ? li.dataset.color : null; if (reduce) draw(0);
     });
-    $('#legend').addEventListener('mouseleave', () => { accent = ARC.color; if (reduce) draw(0); });
+    $('#legend').addEventListener('mouseleave', () => { pinned = null; if (reduce) draw(0); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(es => { onScreen = es[0].isIntersecting; kick(); }).observe(hero);
     }
